@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "context",
+  "title": "Context Engineering",
+  "decision": "Which evidence belongs in the prompt?",
+  "summary": "Select current records and exclude irrelevant customer data.",
+  "requirementId": "BR-03",
+  "ownerRole": "AgentAtlas editorial team",
+  "reviewedOn": "2026-12-29",
+  "sections": [
+    {
+      "heading": "How it works",
+      "kind": "explanation",
+      "paragraphs": [
+        "Context engineering includes selecting the information available at each model step. Retrieving a narrow record when needed can avoid carrying an entire history through every turn."
+      ],
+      "sourceIds": [
+        "reference"
+      ]
+    },
+    {
+      "heading": "Northline in practice",
+      "kind": "example",
+      "paragraphs": [
+        "Include — Shipment NL-42, its latest carrier event, the active delay policy and the instruction to request review.",
+        "Exclude — Payment details, unrelated orders and the full support transcript. None establishes delivery status.",
+        "Refresh — Yesterday’s cached “in transit” event conflicts with today’s delay notice. Fetch the current carrier record and retain its timestamp. With no current result, report uncertainty and escalate."
+      ],
+      "sourceIds": []
+    },
+    {
+      "heading": "Decision rule",
+      "kind": "recommendation",
+      "paragraphs": [
+        "For each field, name the decision it changes. Remove fields that cannot change the draft or the handoff."
+      ],
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "title": "Effective context engineering for AI agents",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "accessedOn": "2026-12-29"
+    }
+  ],
+  "related": [
+    {
+      "guideId": "mcp",
+      "reason": "Define the tool boundary for a fresh lookup."
+    }
+  ]
+}

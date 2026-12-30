@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "finops",
+  "title": "AI FinOps",
+  "decision": "Did cheaper calls improve outcomes?",
+  "summary": "Calculate cost per successful task, including failures.",
+  "requirementId": "BR-09",
+  "ownerRole": "AgentAtlas editorial team",
+  "reviewedOn": "2026-12-29",
+  "sections": [
+    {
+      "heading": "How it works",
+      "kind": "explanation",
+      "paragraphs": [
+        "Unit economics connects spend to an outcome. Define a successful resolution once and use the same time window for spend and completed tickets."
+      ],
+      "sourceIds": [
+        "reference"
+      ]
+    },
+    {
+      "heading": "Northline in practice",
+      "kind": "example",
+      "paragraphs": [
+        "Ten tickets cost $9 for initial calls, $2 for retries and $1 for failed processing. Eight distinct tickets were resolved. Total spend is $12, so $12 ÷ 8 = $1.50 per resolution.",
+        "A stricter retry limit costs $10 but resolves only six tickets. That is $1.67 per resolution, rounded to cents. Lower spend bought fewer outcomes.",
+        "With zero resolutions, report “No successful tasks” alongside total spend. The ratio is undefined."
+      ],
+      "sourceIds": []
+    },
+    {
+      "heading": "Decision rule",
+      "kind": "recommendation",
+      "paragraphs": [
+        "Remove duplicate reads first. Keep the change only if at least eight of ten comparable tickets still resolve and no unauthorized payment is promised."
+      ],
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "title": "Unit Economics",
+      "publisher": "FinOps Foundation",
+      "url": "https://www.finops.org/framework/capabilities/unit-economics/",
+      "accessedOn": "2026-12-29"
+    }
+  ],
+  "related": [
+    {
+      "guideId": "agentops",
+      "reason": "Inspect which attempts can be removed safely."
+    }
+  ]
+}

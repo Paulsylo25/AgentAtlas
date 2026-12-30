@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "mcp",
+  "title": "Model Context Protocol (MCP)",
+  "decision": "What happens when a tool request is denied?",
+  "summary": "Follow a lookup across host, client and server.",
+  "requirementId": "BR-07",
+  "ownerRole": "AgentAtlas editorial team",
+  "reviewedOn": "2026-12-29",
+  "sections": [
+    {
+      "heading": "How it works",
+      "kind": "explanation",
+      "paragraphs": [
+        "An MCP host manages clients. Each client maintains a connection to a server that can expose tools. The host coordinates how the application uses those capabilities."
+      ],
+      "sourceIds": [
+        "reference"
+      ]
+    },
+    {
+      "heading": "Northline in practice",
+      "kind": "example",
+      "paragraphs": [
+        "Host — Northline’s support application permits shipment reads for the selected order. It checks the proposed operation against its allowlist.",
+        "Client — The carrier client sends a lookup for NL-42 to its connected server. The server independently checks the caller’s shipment access before returning a status.",
+        "Denial — A payment request falls outside the host allowlist. No call is sent. If a shipment fails the server check, return no record and route the ticket to review."
+      ],
+      "sourceIds": []
+    },
+    {
+      "heading": "Decision rule",
+      "kind": "recommendation",
+      "paragraphs": [
+        "Test both denial paths with synthetic records. Record which boundary stopped the request without exposing the shipment details."
+      ],
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "title": "Architecture overview",
+      "publisher": "MCP",
+      "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "accessedOn": "2026-12-29"
+    }
+  ],
+  "related": [
+    {
+      "guideId": "control",
+      "reason": "Identify who reviews exceptions and what evidence they need."
+    }
+  ]
+}

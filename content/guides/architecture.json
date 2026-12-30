@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "architecture",
+  "title": "Agent Architecture",
+  "decision": "Who can authorize a refund?",
+  "summary": "Separate model reasoning from permission to act.",
+  "requirementId": "BR-01",
+  "ownerRole": "AgentAtlas editorial team",
+  "reviewedOn": "2026-12-29",
+  "sections": [
+    {
+      "heading": "How it works",
+      "kind": "explanation",
+      "paragraphs": [
+        "A model can use retrieved context and tools inside a predefined workflow. Draw the boundary around each operation before deciding how much discretion the model needs."
+      ],
+      "sourceIds": [
+        "reference"
+      ]
+    },
+    {
+      "heading": "Northline in practice",
+      "kind": "example",
+      "paragraphs": [
+        "Intake — A signed-in customer selects the delayed parcel. The application checks ownership before passing a shipment reference to the workflow.",
+        "Read — A carrier lookup supplies the latest delivery event. The model combines that event with a policy excerpt and drafts a response.",
+        "Act — The assistant can create a review ticket. The payment service rejects its identity. A supervisor reviews the evidence and uses a separate authorized process."
+      ],
+      "sourceIds": []
+    },
+    {
+      "heading": "Decision rule",
+      "kind": "recommendation",
+      "paragraphs": [
+        "Ask what would happen if the model requested payment immediately. If a written instruction is the only obstacle, keep the payment tool disconnected."
+      ],
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "title": "Building effective agents",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "accessedOn": "2026-12-29"
+    }
+  ],
+  "related": [
+    {
+      "guideId": "patterns",
+      "reason": "Choose which decisions require model judgment."
+    }
+  ]
+}

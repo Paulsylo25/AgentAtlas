@@ -1,0 +1,183 @@
+{
+  "goals": {
+    "design": {
+      "name": "Draft a support reply",
+      "patterns": ["lookup", "review"]
+    },
+    "release": { "name": "Review a prompt change", "patterns": ["compare"] },
+    "operate": {
+      "name": "Investigate rising costs",
+      "patterns": ["trace", "audit"]
+    }
+  },
+  "profiles": {
+    "connected": {
+      "name": "Connected workspace",
+      "tools": {
+        "carrier": "integration",
+        "records": "native",
+        "suite": "configurable",
+        "telemetry": "custom"
+      }
+    },
+    "basic": {
+      "name": "Records only",
+      "tools": {
+        "carrier": "unsupported",
+        "records": "native",
+        "suite": "unverified",
+        "telemetry": "unsupported"
+      }
+    }
+  },
+  "patterns": {
+    "lookup": {
+      "name": "Bounded lookup",
+      "why": "Use current shipment evidence before drafting. The assistant has no payment authority.",
+      "agent": "writer",
+      "capability": "draft",
+      "tool": "carrier",
+      "prompt": "reply",
+      "evaluation": "accuracy",
+      "control": "supervise",
+      "cost": "resolution"
+    },
+    "review": {
+      "name": "Human-assisted drafting",
+      "why": "Use a verified case summary and ask a supervisor to confirm delivery status before sending.",
+      "agent": "writer",
+      "capability": "draft",
+      "tool": "records",
+      "prompt": "reply",
+      "evaluation": "accuracy",
+      "control": "supervise",
+      "cost": "resolution"
+    },
+    "compare": {
+      "name": "Paired evaluation",
+      "why": "Score both prompt versions on identical examples so a reviewer can isolate the effect of the change.",
+      "agent": "grader",
+      "capability": "score",
+      "tool": "suite",
+      "prompt": "grade",
+      "evaluation": "regression",
+      "control": "release",
+      "cost": "trial"
+    },
+    "trace": {
+      "name": "Trace analysis",
+      "why": "Link retries to their parent ticket before removing redundant calls.",
+      "agent": "analyst",
+      "capability": "analyze",
+      "tool": "telemetry",
+      "prompt": "diagnose",
+      "evaluation": "quality",
+      "control": "observe",
+      "cost": "resolution"
+    },
+    "audit": {
+      "name": "Batch reconciliation",
+      "why": "Use a reviewed ticket export to compare spend and outcomes. Without traces, retry causes remain unverified.",
+      "agent": "analyst",
+      "capability": "analyze",
+      "tool": "records",
+      "prompt": "diagnose",
+      "evaluation": "quality",
+      "control": "observe",
+      "cost": "resolution"
+    }
+  },
+  "agents": {
+    "writer": {
+      "name": "Reply assistant",
+      "detail": "Draft a response from supplied evidence and flag missing facts.",
+      "capabilities": ["draft"]
+    },
+    "grader": {
+      "name": "Evaluation assistant",
+      "detail": "Score the baseline and candidate separately. Flag disagreements for review.",
+      "capabilities": ["score"]
+    },
+    "analyst": {
+      "name": "Cost analyst",
+      "detail": "Group spend by resolved ticket, keeping failed attempts in total spend.",
+      "capabilities": ["analyze"]
+    }
+  },
+  "tools": {
+    "carrier": {
+      "name": "Carrier lookup",
+      "detail": "Read-only MCP lookup for the authorized shipment."
+    },
+    "records": {
+      "name": "Case records",
+      "detail": "Read a reviewed snapshot with timestamps and no payment details."
+    },
+    "suite": {
+      "name": "Evaluation harness",
+      "detail": "Run an isolated comparison on synthetic cases."
+    },
+    "telemetry": {
+      "name": "Trace reader",
+      "detail": "Read span IDs, retry counts and spend through a scoped connector."
+    }
+  },
+  "prompts": {
+    "reply": {
+      "name": "Status reply · v2",
+      "detail": "State only verified delivery facts. Offer review if approval is missing.",
+      "approved": true
+    },
+    "grade": {
+      "name": "Release rubric · v1",
+      "detail": "Score status and next action. Flag any unauthorized payment promise.",
+      "approved": true
+    },
+    "diagnose": {
+      "name": "Spend review · v1",
+      "detail": "Separate observed cost drivers from hypotheses and cite the supporting records.",
+      "approved": true
+    }
+  },
+  "evaluations": {
+    "accuracy": {
+      "name": "Evidence check",
+      "detail": "Every status claim needs a matching source. Allow zero unsupported promises."
+    },
+    "regression": {
+      "name": "Regression gate",
+      "detail": "Require 2/2 on the two example cases, no regression and zero unauthorized promises."
+    },
+    "quality": {
+      "name": "Resolution floor",
+      "detail": "Maintain at least eight resolutions per ten comparable tickets. Review quality before changing retries."
+    }
+  },
+  "controls": {
+    "supervise": {
+      "name": "Supervisor review",
+      "detail": "A supervisor reviews the draft. Payment actions stay outside the assistant.",
+      "allowed": true
+    },
+    "release": {
+      "name": "Release approval",
+      "detail": "The operations supervisor must approve a limited trial. Stop on an unauthorized promise.",
+      "allowed": true
+    },
+    "observe": {
+      "name": "Read-only analysis",
+      "detail": "An operator reviews the evidence before any change to live retry policy.",
+      "allowed": true
+    }
+  },
+  "costs": {
+    "resolution": {
+      "name": "Cost per resolution",
+      "detail": "Divide total spend by successful tickets. $12 across eight resolutions is $1.50 each. With zero successes, report spend only."
+    },
+    "trial": {
+      "name": "Cost per comparison",
+      "detail": "Add both versions’ model and review costs, then divide by completed paired evaluations. Report incomplete runs separately."
+    }
+  }
+}

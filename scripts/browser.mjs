@@ -1,0 +1,127 @@
+import { chromium, firefox, webkit } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import assert from "node:assert/strict";
+const engine = process.argv[2] || "chrome";
+assert(["chrome", "firefox", "webkit", "msedge"].includes(engine));
+const browser =
+  engine === "firefox"
+    ? await firefox.launch()
+    : engine === "webkit"
+      ? await webkit.launch()
+      : await chromium.launch({ channel: engine });
+const base = "http://127.0.0.1:4173/AgentAtlas/";
+try {
+  for (const width of [320, 1366]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(base);
+    if (width === 1366 && engine === "chrome")
+      await page.screenshot({ path: "test-results/home.png", fullPage: true });
+    const map = page.locator("#recommendations");
+    const visible = map.locator(".decision:visible");
+    for (const [profile, names] of [
+      [
+        "basic",
+        [
+          "Human-assisted drafting",
+          "Manual review required",
+          "Batch reconciliation",
+        ],
+      ],
+      ["connected", ["Bounded lookup", "Paired evaluation", "Trace analysis"]],
+    ]) {
+      await map.locator("[name=profiles]").selectOption(profile);
+      for (const [i, id] of ["design", "release", "operate"].entries()) {
+        await map.locator("[name=goals]").selectOption(id);
+        assert.equal(await visible.count(), 1);
+        assert((await visible.textContent()).includes(names[i]));
+        if (names[i].startsWith("Manual")) continue;
+        assert.equal(await visible.locator("summary").count(), 7);
+        const tool = visible.locator("summary").nth(2);
+        await tool.press("Enter");
+        assert(await visible.locator("details[open] a").isVisible());
+        await tool.press("Enter");
+      }
+    }
+    await map.locator("[name=goals]").selectOption("design");
+    if (width === 1366 && engine === "chrome")
+      await map.screenshot({ path: "test-results/explorer.png" });
+    const links = await page
+      .locator("main .card, main .list a")
+      .evaluateAll((nodes) => nodes.map((a) => a.href));
+    for (const url of [base, ...links]) {
+      assert.equal((await page.goto(url)).status(), 200);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        width,
+        url,
+      );
+      const result = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      for (const v of result.violations)
+        errors.push([url, v.id, v.nodes[0].target]);
+    }
+    await page.goto(base + "guides/architecture/");
+    const count = page.locator("#progress .count");
+    await page.locator("[data-mark]").click();
+    assert.equal(await count.textContent(), "1 of 9 complete");
+    await page.reload();
+    assert.equal(await count.textContent(), "1 of 9 complete");
+    await page.locator("#progress a").click();
+    assert(page.url().endsWith("/patterns/"));
+    await page.locator("#progress input").check();
+    const tab = await ctx.newPage();
+    await tab.goto(base);
+    assert.equal(
+      await tab.locator("#progress .count").textContent(),
+      "1 of 9 complete",
+    );
+    await tab.close();
+    await page.locator("[data-mark]").click();
+    await page.locator("[data-mark]").click();
+    assert.equal(await count.textContent(), "1 of 9 complete");
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.locator("#progress button").click();
+    await page.reload();
+    assert.equal(await count.textContent(), "0 of 9 complete");
+    await page.goto(base + "guides/agentops/");
+    await page.locator("[data-mark]").click();
+    await page.goto(base);
+    await page.locator("#progress a").click();
+    assert(page.url().endsWith("/finops/"));
+    for (const id of (
+      await page.locator("#progress").getAttribute("data-ids")
+    ).split(" ")) {
+      if (id === "agentops") continue;
+      await page.goto(base + "guides/" + id + "/");
+      await page.locator("[data-mark]").click();
+    }
+    assert(await page.locator(".all-done").isVisible());
+    assert(await page.locator("#progress a").isHidden());
+    console.log(browser.version(), width, links.length + 1, "pages", errors);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+} finally {
+  await browser.close();
+}
+for (const mount of [base, new URL("/", base).href]) {
+  const pending = new Set([mount]);
+  for (const url of pending) {
+    const response = await fetch(url);
+    assert.equal(response.status, 200, url);
+    const html = await response.text();
+    for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+      if (href.startsWith("https:")) continue;
+      const resolved = new URL(href, url);
+      resolved.hash = "";
+      assert(resolved.href.startsWith(mount));
+      pending.add(resolved.href);
+    }
+  }
+  console.log(mount, pending.size, "resources");
+}
+assert.equal((await fetch(base + "guides/unknown/")).status, 404);

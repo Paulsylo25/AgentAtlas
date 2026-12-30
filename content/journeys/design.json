@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "design",
+  "title": "Design",
+  "scenario": "Choose a workflow and decide which actions need human approval.",
+  "steps": [
+    {
+      "guideId": "architecture",
+      "purpose": "Map the authority boundary"
+    },
+    {
+      "guideId": "patterns",
+      "purpose": "Compare three approaches"
+    },
+    {
+      "guideId": "context",
+      "purpose": "Select current evidence"
+    },
+    {
+      "guideId": "mcp",
+      "purpose": "Follow a tool request"
+    }
+  ],
+  "checklist": [
+    "Explain why the workflow fits the request.",
+    "List the evidence needed for a draft.",
+    "Identify who can approve payment."
+  ]
+}

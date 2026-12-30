@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "agentops",
+  "title": "AgentOps",
+  "decision": "Where did the retry start?",
+  "summary": "Trace a failed tool call and choose a recovery path.",
+  "requirementId": "BR-08",
+  "ownerRole": "AgentAtlas editorial team",
+  "reviewedOn": "2026-12-29",
+  "sections": [
+    {
+      "heading": "How it works",
+      "kind": "explanation",
+      "paragraphs": [
+        "A distributed trace connects spans of work across services. Compare the parent request with each child operation to separate one slow task from repeated work."
+      ],
+      "sourceIds": [
+        "reference"
+      ]
+    },
+    {
+      "heading": "Northline in practice",
+      "kind": "example",
+      "paragraphs": [
+        "Trace NL-42 · 0 ms — The assistant requests delivery status. The parent ticket remains open.",
+        "120 ms — Lookup attempt 1 times out. The carrier response is unknown.",
+        "420 ms — Attempt 2 reads the same shipment and returns “delayed” at 510 ms. A duplicate timer starts attempt 3 at 540 ms despite success.",
+        "The extra read adds cost without resolving another ticket. Cancel pending timers on success and check that the next trace contains only two attempts."
+      ],
+      "sourceIds": []
+    },
+    {
+      "heading": "Decision rule",
+      "kind": "recommendation",
+      "paragraphs": [
+        "Allow one bounded retry for this read. If it fails, hand off with the trace ID. For an uncertain payment result, reconcile the existing request before any further action."
+      ],
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "title": "Traces",
+      "publisher": "OpenTelemetry",
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "accessedOn": "2026-12-29"
+    }
+  ],
+  "related": [
+    {
+      "guideId": "finops",
+      "reason": "Measure the impact of redundant calls on cost per resolution."
+    }
+  ]
+}

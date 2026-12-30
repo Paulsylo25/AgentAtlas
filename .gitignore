@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.demo/
+test-results/
+.DS_Store
+
+# Local project planning and review records
+/AGENTS.md
+/BRD*.md
+/DEVELOPMENT_PLAN.md
+/TECHNICAL_DESIGN.md
+/RELEASE_REVIEW.md
+/evidence/
+.env
+.env.*

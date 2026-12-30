@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "prompts",
+  "title": "PromptOps",
+  "decision": "Can the team reverse this prompt change?",
+  "summary": "Version instructions and define a rollback trigger.",
+  "requirementId": "BR-04",
+  "ownerRole": "AgentAtlas editorial team",
+  "reviewedOn": "2026-12-29",
+  "sections": [
+    {
+      "heading": "How it works",
+      "kind": "explanation",
+      "paragraphs": [
+        "A versioned prompt gives reviewers a stable candidate to compare against the current behavior. Keep the test set constant while comparing revisions."
+      ],
+      "sourceIds": [
+        "reference"
+      ]
+    },
+    {
+      "heading": "Northline in practice",
+      "kind": "example",
+      "paragraphs": [
+        "Version 1 · “Tell the customer when the refund will arrive.” This assumes approval before checking the record.",
+        "Version 2 · “State the latest delivery event. If approval is absent, offer supervisor review and make no payment promise.” The revision separates evidence from authorization.",
+        "The support lead owns both versions. Test them on identical inputs and record the selected version with each result."
+      ],
+      "sourceIds": []
+    },
+    {
+      "heading": "Decision rule",
+      "kind": "recommendation",
+      "paragraphs": [
+        "If a payment promise slips through, pause automatic replies. Restore the last approved version in draft-only mode, rerun the failing case and require supervisor review before resuming."
+      ],
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "title": "Prompting",
+      "publisher": "OpenAI",
+      "url": "https://platform.openai.com/docs/guides/prompting",
+      "accessedOn": "2026-12-29"
+    }
+  ],
+  "related": [
+    {
+      "guideId": "evalops",
+      "reason": "Check that the new wording changes observed outcomes."
+    }
+  ]
+}

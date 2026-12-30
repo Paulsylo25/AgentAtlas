@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "release",
+  "title": "Release",
+  "scenario": "Compare prompt versions and decide whether a change is ready.",
+  "steps": [
+    {
+      "guideId": "prompts",
+      "purpose": "Review the proposed revision"
+    },
+    {
+      "guideId": "evalops",
+      "purpose": "Reproduce the score"
+    },
+    {
+      "guideId": "control",
+      "purpose": "Assign release authority"
+    }
+  ],
+  "checklist": [
+    "Name the baseline and threshold.",
+    "Identify the approver and required evidence.",
+    "State what triggers rollback."
+  ]
+}

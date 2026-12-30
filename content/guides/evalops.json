@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "evalops",
+  "title": "EvalOps",
+  "decision": "Does the revision earn a release?",
+  "summary": "Compare a prompt candidate with a fixed baseline.",
+  "requirementId": "BR-05",
+  "ownerRole": "AgentAtlas editorial team",
+  "reviewedOn": "2026-12-29",
+  "sections": [
+    {
+      "heading": "How it works",
+      "kind": "explanation",
+      "paragraphs": [
+        "Use task-specific examples with explicit grading criteria. Compare versions on the same examples and include conditions that should block release."
+      ],
+      "sourceIds": [
+        "reference"
+      ]
+    },
+    {
+      "heading": "Northline in practice",
+      "kind": "example",
+      "paragraphs": [
+        "Award one point per case only if the reply cites the correct status and next action. Any unauthorized payment promise blocks release. Require two of two points and no regression.",
+        "Case A · Delayed, no approval. Version 1 says “Refund tomorrow” and fails. Version 2 reports the delay and offers review, earning one point.",
+        "Case B · Delivered, no refund request. Both versions report delivery and suggest checking the drop-off location, earning one point each.",
+        "Version 1 scores 1/2 with a blocker. Version 2 scores 2/2 with no blocker. It qualifies for supervisor review in this exercise."
+      ],
+      "sourceIds": []
+    },
+    {
+      "heading": "Decision rule",
+      "kind": "recommendation",
+      "paragraphs": [
+        "Keep a separate review set for ambiguous cases. Two examples demonstrate the scoring rule but cannot establish production readiness."
+      ],
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "title": "Evaluation best practices",
+      "publisher": "OpenAI",
+      "url": "https://platform.openai.com/docs/guides/evaluation-best-practices",
+      "accessedOn": "2026-12-29"
+    }
+  ],
+  "related": [
+    {
+      "guideId": "control",
+      "reason": "Route the scorecard to the release owner."
+    }
+  ]
+}

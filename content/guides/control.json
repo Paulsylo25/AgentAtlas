@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "control",
+  "title": "AI Control Tower",
+  "decision": "Who signs off on the release?",
+  "summary": "Assign risk, evidence and escalation responsibilities.",
+  "requirementId": "BR-06",
+  "ownerRole": "AgentAtlas editorial team",
+  "reviewedOn": "2026-12-29",
+  "sections": [
+    {
+      "heading": "How it works",
+      "kind": "explanation",
+      "paragraphs": [
+        "The NIST AI Risk Management Framework organizes risk work around governing, mapping, measuring and managing. Here the control tower is a proposed review process for the fictional assistant."
+      ],
+      "sourceIds": [
+        "reference"
+      ]
+    },
+    {
+      "heading": "Northline in practice",
+      "kind": "example",
+      "paragraphs": [
+        "Classify — A draft about payments carries elevated risk because an incorrect promise could mislead a customer. Payment authority stays outside the assistant.",
+        "Review — The support lead submits the version diff, 2/2 example score, denial trace and rollback plan. The operations supervisor may approve a limited draft-only trial and record scope and expiry.",
+        "Escalate — A payment promise stops the trial. The supervisor routes the trace to the risk owner and keeps replies under manual review until a corrected version passes."
+      ],
+      "sourceIds": []
+    },
+    {
+      "heading": "Decision rule",
+      "kind": "recommendation",
+      "paragraphs": [
+        "Record a named decision maker, evidence links, expiry and stop condition. A passing test alone does not authorize release."
+      ],
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "title": "AI Risk Management Framework",
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "accessedOn": "2026-12-29"
+    }
+  ],
+  "related": [
+    {
+      "guideId": "agentops",
+      "reason": "Check live trial traces against the stop condition."
+    }
+  ]
+}

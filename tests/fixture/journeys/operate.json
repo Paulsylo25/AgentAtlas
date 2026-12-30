@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "operate",
+  "title": "Operate",
+  "scenario": "Investigate rising spend without sacrificing resolution quality.",
+  "steps": [
+    {
+      "guideId": "agentops",
+      "purpose": "Find the redundant attempt"
+    },
+    {
+      "guideId": "finops",
+      "purpose": "Compare cost per resolution"
+    }
+  ],
+  "checklist": [
+    "Identify the failed lookup and extra retry.",
+    "Recalculate total spend per successful ticket.",
+    "Choose a change and a quality threshold."
+  ]
+}

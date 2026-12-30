@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "caseId": "support",
+  "id": "patterns",
+  "title": "Agentic Patterns",
+  "decision": "How much autonomy does this task need?",
+  "summary": "Compare three ways to handle the same refund inquiry.",
+  "requirementId": "BR-02",
+  "ownerRole": "AgentAtlas editorial team",
+  "reviewedOn": "2026-12-29",
+  "sections": [
+    {
+      "heading": "How it works",
+      "kind": "explanation",
+      "paragraphs": [
+        "In a fixed workflow, code chooses the sequence. An agent can instead select its next tool or delegate subtasks based on intermediate results."
+      ],
+      "sourceIds": [
+        "reference"
+      ]
+    },
+    {
+      "heading": "Northline in practice",
+      "kind": "example",
+      "paragraphs": [
+        "Fixed workflow — Check eligibility, read tracking, then draft. Predictable call counts make this a good default. It stalls when a split shipment needs an unplanned investigation.",
+        "Tool-using agent — Choose between shipment and order history after each result. This handles ambiguity but may repeat calls. Avoid it for a single deterministic lookup.",
+        "Coordinator with specialist agents — Delegate conflicting warehouse and carrier records to separate investigators. Reconciliation adds latency and cost. Avoid it for a routine delay."
+      ],
+      "sourceIds": []
+    },
+    {
+      "heading": "Decision rule",
+      "kind": "recommendation",
+      "paragraphs": [
+        "Start with the fixed route for Northline. Escalate inconsistent records to a bounded investigation with a named reviewer and a call limit."
+      ],
+      "sourceIds": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "title": "Building effective agents",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "accessedOn": "2026-12-29"
+    }
+  ],
+  "related": [
+    {
+      "guideId": "context",
+      "reason": "Determine which facts each step may see."
+    }
+  ]
+}

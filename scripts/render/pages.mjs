@@ -1,0 +1,145 @@
+import { crosswalk } from "./crosswalk.mjs";
+import fs from "node:fs";
+import { landscape, icon } from "./art.mjs";
+export const escapeHTML = (s) =>
+  s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const e = escapeHTML;
+const client = fs.readFileSync(
+  new URL("../../assets/js/progress.js", import.meta.url),
+  "utf8",
+);
+const tick = (id) =>
+  `<span hidden class="tick" data-tick="${id}">✓ Complete</span>`;
+const meter = (ids, label) =>
+  `<div data-enhance hidden data-track="${ids.join(" ")}"><progress aria-label="${e(label)}" max="${ids.length}" value="0"></progress><span class="count"></span></div>`;
+
+const link = (url, title, detail = "", id = "") =>
+  `<a class="row" href="${e(url)}"><span>${e(title)}${id ? tick(id) : ""}${detail ? "<small>" + e(detail) + "</small>" : ""}</span><b aria-hidden="true">→</b></a>`;
+export function render({ guides, journeys, cases }, base) {
+  const pages = {},
+    root = "../../";
+  const guide = (id) => guides.find((g) => g.id === id);
+  journeys.sort(
+    (a, b) =>
+      ["design", "release", "operate"].indexOf(a.id) -
+      ["design", "release", "operate"].indexOf(b.id),
+  );
+  guides.sort((a, b) => a.requirementId.localeCompare(b.requirementId));
+  const ids = [
+    ...new Set(journeys.flatMap((j) => j.steps.map((s) => s.guideId))),
+  ];
+  const hasMap = journeys.length > 1;
+  const mapScript = hasMap
+    ? fs.readFileSync(
+        new URL("../../assets/js/map.js", import.meta.url),
+        "utf8",
+      )
+    : "";
+  function page(file, title, body, prefix = root) {
+    const panel = `<section data-enhance hidden class="wrap" id="progress" data-root="${prefix}" data-ids="${ids.join(" ")}"><div class="tools"><strong>My progress</strong>${meter(ids, "All guides")}<span class="all-done" hidden>All paths complete ✓</span><a hidden>Continue learning →</a><label><input type="checkbox"> Remember on this device</label><button hidden>Reset</button></div><output></output></section>`;
+    pages[file] =
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${e(title)} | AgentAtlas</title><link rel="stylesheet" href="${prefix}assets/css/site.css"></head>
+<body><a href="#main" class="skip">Skip to content</a><header><nav class="wrap"><a class="brand" href="${prefix}">${icon(0)}AgentAtlas</a>${hasMap ? `<a href="${prefix}#recommendations">Recommendations</a>` : ""}<a href="${prefix}#journeys">Learning paths</a><a href="${prefix}#guides">All guides</a></nav></header>
+<main id="main">${file === "index.html" ? body.replace("<!--progress-->", panel) : body + panel}</main>${hasMap && file === "index.html" ? `<script type="module">${mapScript}</script>` : ""}<script type="module">${client}</script><footer><div class="wrap">AgentAtlas &nbsp; / &nbsp; Operation AI Santa</div></footer></body></html>`;
+  }
+  page(
+    "index.html",
+    "AI agent field guide",
+    `<div class="hero"><div class="wrap splash"><div><strong>AgentAtlas &nbsp; / &nbsp; Volume 01</strong><h1>The AI agent<br><em>field guide.</em></h1><p>Follow one support assistant from its first workflow to release and daily operations.</p></div>${landscape()}</div></div>
+<!--progress--><div class="wrap"><h2 id="journeys">Learning paths</h2><div class="grid">${journeys
+      .map(
+        (j, i) =>
+          `<a class="card" href="journeys/${j.id}/">${icon(["design", "release", "operate"].indexOf(j.id))}<strong> Path 0${i + 1} · ${j.steps.length} guides</strong><b aria-hidden="true">↗</b><h3>${e(j.title)}</h3>${e(j.scenario)}${meter(
+            j.steps.map((s) => s.guideId),
+            j.title,
+          )}</a>`,
+      )
+      .join("")}</div>
+</div>${hasMap ? crosswalk(journeys, e) : ""}<div class="wrap"><h2 id="guides">All guides</h2><div class="grid list">${guides.map((g) => link("guides/" + g.id + "/", g.title, g.summary, g.id)).join("")}</div></div>`,
+    "./",
+  );
+  const caseBlock = (r) => {
+    const c = cases.find((c) => c.id === r.caseId);
+    return `<aside><strong>${e(c.title)} · Synthetic</strong><p>${e(c.context)} ${e(c.expectedOutcome)}</p></aside>`;
+  };
+  for (const j of journeys) {
+    const path = "journeys/" + j.id + "/";
+    page(
+      path + "index.html",
+      j.title,
+      `<article><a href="../../">Home</a> / Learning path<h1>${e(j.title)}</h1><p class="lead">${e(j.scenario)}</p>${meter(
+        j.steps.map((s) => s.guideId),
+        j.title,
+      )}${caseBlock(j)}<h2>Follow the steps</h2>${j.steps.map((s, i) => link("../../guides/" + s.guideId + "/", i + 1 + ". " + guide(s.guideId).title, s.purpose, s.guideId)).join("")}<h2 id="checklist">Decision checklist</h2><ul>${j.checklist.map((c) => "<li>" + e(c) + "</li>").join("")}</ul></article>`,
+    );
+  }
+  for (const g of guides) {
+    const paths = journeys.filter((j) =>
+      j.steps.some((s) => s.guideId === g.id),
+    );
+    const j = paths[0];
+    const following = j.steps[j.steps.findIndex((s) => s.guideId === g.id) + 1];
+    page(
+      "guides/" + g.id + "/index.html",
+      g.title,
+      `<article><a href="../../">Home</a> / <a href="../../journeys/${j.id}/">${e(j.title)}</a> / ${e(g.title)}
+<div class="step"><strong>${e(j.title)} · Guide ${j.steps.findIndex((s) => s.guideId === g.id) + 1} of ${j.steps.length}</strong>${meter(
+        j.steps.map((s) => s.guideId),
+        j.title,
+      )}</div><h1>${e(g.decision)}</h1><p class="lead">${e(g.summary)}</p><small>${e(g.ownerRole)} · Reviewed ${g.reviewedOn}</small>
+${g.sections
+  .map(
+    (s) =>
+      `<h2>${e(s.heading)}</h2>${s.kind === "example" ? caseBlock(g) : s.kind === "recommendation" ? "<strong>Editorial recommendation</strong>" : ""}${s.paragraphs.map((p) => "<p>" + e(p) + "</p>").join("")}${s.sourceIds
+        .map((id) => {
+          const s = g.sources.find((x) => x.id === id);
+          return `<small>Source · <a href="${e(s.url)}">${e(s.publisher)} — ${e(s.title)}</a></small>`;
+        })
+        .join("")}`,
+  )
+  .join("")}
+<div class="finish" hidden data-enhance><button data-mark="${g.id}">Mark guide complete</button>${following ? link("../" + following.guideId + "/", "Next · " + guide(following.guideId).title) : link("../../journeys/" + j.id + "/#checklist", "Review your checklist")}</div>
+<h2>Related decisions</h2>${g.related.map((r) => link("../" + r.guideId + "/", guide(r.guideId).title, r.reason)).join("")}
+${paths
+  .map((j) => {
+    const i = j.steps.findIndex((s) => s.guideId === g.id);
+    const next = j.steps[i + 1],
+      prev = j.steps[i - 1];
+    return (
+      "<h2>" +
+      e(j.title) +
+      " journey</h2>" +
+      (prev
+        ? link(
+            "../" + prev.guideId + "/",
+            "Previous · " + guide(prev.guideId).title,
+          )
+        : "") +
+      (next
+        ? link(
+            "../" + next.guideId + "/",
+            "Next · " + guide(next.guideId).title,
+            next.purpose,
+          )
+        : "") +
+      link("../../journeys/" + j.id + "/#checklist", "Return to checklist")
+    );
+  })
+  .join("")}</article>`,
+    );
+  }
+  page(
+    "404.html",
+    "Page unavailable",
+    "<article><h1>Page unavailable</h1><p>This address does not match a published guide.</p>" +
+      link(base, "Home") +
+      link(base + "#guides", "All guides") +
+      "</article>",
+    base,
+  );
+  return pages;
+}

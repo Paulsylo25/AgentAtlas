@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "support",
+  "title": "Case 01 · Northline Support",
+  "synthetic": true,
+  "context": "A customer wants a refund for a late parcel. Northline’s assistant can check delivery records and draft a response. Only a supervisor can authorize payment.",
+  "observations": [
+    {
+      "label": "Batch cost",
+      "value": 12,
+      "unit": "USD"
+    },
+    {
+      "label": "Resolved",
+      "value": 8,
+      "unit": "tickets"
+    }
+  ],
+  "expectedOutcome": "Resolve the inquiry without promising an unapproved payment."
+}
