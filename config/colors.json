@@ -1,0 +1,5 @@
+{
+  "ink": ["Midnight", "#1B2333", "Structure, request labels and body text"],
+  "teal": ["Lagoon", "#00695D", "Reusable agents, native features and primary actions"],
+  "blue": ["Cobalt", "#2454C6", "Technical agents, custom work and selected paths"]
+}

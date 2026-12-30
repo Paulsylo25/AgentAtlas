@@ -1,0 +1,163 @@
+{
+  "servicenow": {
+    "name": "ServiceNow",
+    "product": "IT Service Management (ITSM)",
+    "process": "Incident Management",
+    "reviewed": "2026-12-30",
+    "sources": {
+      "summary": {
+        "name": "Incident summarization",
+        "description": "Review a concise handoff from incident history. Compare the summary with the underlying record.",
+        "url": "https://www.servicenow.com/docs/r/it-service-management/now-assist-for-it-service-management-itsm/summarize-incident-now-assist.html"
+      },
+      "notes": {
+        "name": "Resolution notes",
+        "description": "Draft a record of the fix using the root cause and work already performed.",
+        "url": "https://www.servicenow.com/docs/r/it-service-management/now-assist-for-it-service-management-itsm/resolve-incident-now-assist.html"
+      },
+      "assign": {
+        "name": "Predictive Intelligence",
+        "description": "Predict incident fields such as assignment group from historical examples.",
+        "url": "https://www.servicenow.com/docs/r/it-service-management/predictive-intelligence-for-incident.html"
+      },
+      "search": {
+        "name": "AI Search",
+        "description": "Find relevant content from configured search sources.",
+        "url": "https://www.servicenow.com/docs/r/platform-administration/ai-search/overview-ais.html"
+      },
+      "kb": {
+        "name": "Knowledge Management",
+        "description": "Maintain articles that service teams can review and reuse.",
+        "url": "https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/knowledge-management.html"
+      },
+      "virtual": {
+        "name": "Virtual Agent",
+        "description": "Offer search results in a conversational experience.",
+        "url": "https://www.servicenow.com/docs/r/conversational-interfaces/virtual-agent/va-ai-search.html"
+      },
+      "studio": {
+        "name": "AI Agent Studio",
+        "description": "Create and test an AI agent or a workflow involving agents.",
+        "url": "https://www.servicenow.com/docs/r/intelligent-experiences/ai-agent-studio.html"
+      },
+      "orchestrator": {
+        "name": "AI Agent Orchestrator",
+        "description": "Consider coordination when multiple agents must work toward a shared goal.",
+        "url": "https://www.servicenow.com/docs/r/intelligent-experiences/now-assist-glossary.html"
+      },
+      "flow": {
+        "name": "Flow Designer",
+        "description": "Model a predictable sequence of steps, decisions and approvals.",
+        "url": "https://www.servicenow.com/docs/r/application-development/flow-designer.html"
+      },
+      "hub": {
+        "name": "Integration Hub",
+        "description": "Check subscription terms before using a spoke for an external system.",
+        "url": "https://www.servicenow.com/docs/r/integrate-applications/integration-hub/subscription-usage.html"
+      },
+      "mcp": {
+        "name": "Model Context Protocol",
+        "description": "Review which server tools an agent can access before enabling them.",
+        "url": "https://www.servicenow.com/docs/r/intelligent-experiences/add-mcp-server-tool.html"
+      },
+      "cmdb": {
+        "name": "Configuration Management Database",
+        "description": "Use configuration items and relationships as context for affected infrastructure.",
+        "url": "https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cnfig-mgmt-and-cmdb.html"
+      },
+      "csdm": {
+        "name": "Common Service Data Model",
+        "description": "Map services to a consistent service model.",
+        "url": "https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html"
+      },
+      "skills": {
+        "name": "Now Assist Skill Kit",
+        "description": "Evaluate a custom skill when built-in generation misses a documented need.",
+        "url": "https://www.servicenow.com/docs/r/intelligent-experiences/now-assist-skill-kit/using-now-assist-skill-kit.html"
+      },
+      "control": {
+        "name": "AI Control Tower",
+        "description": "Review AI assets, ownership, risk and business impact.",
+        "url": "https://www.servicenow.com/docs/r/intelligent-experiences/aict-landing.html"
+      },
+      "usage": {
+        "name": "AI usage and performance",
+        "description": "Compare activity and adoption with service outcomes before claiming savings.",
+        "url": "https://www.servicenow.com/docs/r/intelligent-experiences/now-assist-center-view-ai-usage.html"
+      }
+    },
+    "inputs": {
+      "ticket": "Incident description and work notes",
+      "articles": "Approved knowledge articles",
+      "history": "Reviewed historical assignments",
+      "fix": "Verified resolution steps",
+      "cmdb": "Service and configuration records"
+    },
+    "tasks": {
+      "search": {
+        "name": "Find a fix faster",
+        "example": "Help analysts resolve recurring VPN issues using approved articles and similar closed tickets.",
+        "pattern": "Retrieval with human review",
+        "role": "Knowledge assistant",
+        "inputs": [
+          "ticket",
+          "articles"
+        ],
+        "sources": [
+          "search",
+          "kb"
+        ],
+        "prompt": "Return relevant article links with the matching symptoms. Flag conflicts and missing evidence.",
+        "test": "Measure accepted suggestions and unsupported claims. Check article permissions with different user roles.",
+        "tip": "Compare answer quality with and without historical examples. Never treat previous ticket text as an approved fix."
+      },
+      "summary": {
+        "name": "Summarize a handoff",
+        "example": "Give the next shift a concise summary of actions already taken and open questions.",
+        "pattern": "Evidence-based summary",
+        "role": "Handoff assistant",
+        "inputs": [
+          "ticket"
+        ],
+        "sources": [
+          "summary"
+        ],
+        "prompt": "Extract the latest status, actions taken and unresolved questions. Distinguish observations from guesses.",
+        "test": "Check whether the summary preserves the latest status and every unresolved blocker.",
+        "tip": "Validate that work notes contain timestamps and no restricted detail crosses roles."
+      },
+      "assign": {
+        "name": "Route a ticket",
+        "example": "Reduce reassignments by suggesting the right support group for a new ticket.",
+        "pattern": "Classification with abstention",
+        "role": "Routing advisor",
+        "inputs": [
+          "ticket",
+          "history"
+        ],
+        "sources": [
+          "assign"
+        ],
+        "prompt": "Use reviewed assignment labels. No language-model prompt is required for classification.",
+        "test": "Measure first-assignment accuracy and reassignment rate by group on held-out incidents.",
+        "tip": "Review label quality and group changes. Send ambiguous predictions to manual triage."
+      },
+      "notes": {
+        "name": "Draft resolution notes",
+        "example": "Turn the verified fix and work notes into a draft for the resolving analyst.",
+        "pattern": "Grounded drafting",
+        "role": "Resolution writer",
+        "inputs": [
+          "ticket",
+          "fix"
+        ],
+        "sources": [
+          "notes"
+        ],
+        "prompt": "Describe only confirmed actions and results. Flag missing root cause instead of inventing it.",
+        "test": "Count corrections and invented steps. Check the reopen rate after review.",
+        "tip": "Confirm the issue was resolved before drafting. Keep ticket closure with the analyst."
+      }
+    }
+  }
+}

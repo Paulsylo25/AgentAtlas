@@ -1,0 +1,246 @@
+{
+  "roles": {
+    "intent": [
+      "Intent router",
+      "Clarify the request and select one specialist. Escalate ambiguous requests."
+    ],
+    "verify": [
+      "Identity verifier",
+      "Use an approved verification service. Accept only its signed result, never a password or code."
+    ],
+    "policy": [
+      "Policy checker",
+      "Confirm entitlement and preapproval. Deny privileged exceptions and hand them to an owner."
+    ],
+    "device": [
+      "Device resolver",
+      "Match the authenticated user to a managed device. Check freshness before reading telemetry."
+    ],
+    "search": [
+      "Knowledge retriever",
+      "Retrieve current articles the requester is allowed to read. Cite the source."
+    ],
+    "record": [
+      "Record resolver",
+      "Check the requester’s read permissions and retrieve only the matching record."
+    ],
+    "health": [
+      "Health checker",
+      "Read current health indicators and compare with the service baseline."
+    ],
+    "catalog": [
+      "Catalog matcher",
+      "Match the requested item to a published, entitled catalog item and its fulfillment rules."
+    ],
+    "evidence": [
+      "Evidence checker",
+      "Compare the proposed outcome with current evidence. Withhold closure on uncertainty."
+    ]
+  },
+  "agents": [
+    {
+      "name": "SAP password reset",
+      "category": "Identity & access",
+      "pattern": "Verified recovery",
+      "roles": ["intent", "verify", "policy"],
+      "technical": "SAP recovery coordinator",
+      "tools": "ServiceNow Password Reset · Integration Hub · SAP ECC RFC Spoke",
+      "action": "For a verified, eligible ECC user, hand off to the approved credential service. Keep secrets out of the model. If SSO owns the password, route to the identity provider instead.",
+      "proof": "Require a confirmed recovery event. Do not count a redirect as a reset.",
+      "owner": "Identity operations",
+      "stop": "Confirm the credential owner and a supported reset action. A licensed spoke alone does not establish that action.",
+      "input": 1350,
+      "output": 250,
+      "calls": 2,
+      "native": [
+        "Request flow",
+        "Verification",
+        "Policy routing",
+        "Licensed transport"
+      ],
+      "custom": ["SAP account matching", "Outcome adapter"]
+    },
+    {
+      "name": "VPN connectivity",
+      "category": "Network support",
+      "pattern": "Guided diagnostics",
+      "roles": ["intent", "device", "health"],
+      "technical": "VPN diagnostic agent",
+      "tools": "Endpoint inventory · VPN health API",
+      "action": "Check gateway status and client version. Present the approved reconnect procedure without changing security settings.",
+      "proof": "Confirm a healthy tunnel and user access.",
+      "owner": "Network operations",
+      "stop": "Stop if a certificate or access policy needs intervention.",
+      "input": 1800,
+      "output": 350,
+      "calls": 3,
+      "native": ["Case intake", "Knowledge search", "Routing"],
+      "custom": ["Gateway health adapter", "Device correlation"]
+    },
+    {
+      "name": "Software installation",
+      "category": "Workplace services",
+      "pattern": "Catalog fulfillment",
+      "roles": ["verify", "catalog", "policy"],
+      "technical": "Software delivery agent",
+      "tools": "Service Catalog · endpoint deployment connector",
+      "action": "Submit only preapproved applications for entitled users on compliant devices. Reuse the request ID to prevent duplicate jobs.",
+      "proof": "Verify the installed version in endpoint inventory.",
+      "owner": "Endpoint engineering",
+      "stop": "Route paid, privileged or unapproved software to the application owner.",
+      "input": 1450,
+      "output": 220,
+      "calls": 2,
+      "native": ["Catalog", "Eligibility rules", "Flow routing"],
+      "custom": ["Package adapter"]
+    },
+    {
+      "name": "Account unlock",
+      "category": "Identity & access",
+      "pattern": "Verified unlock",
+      "roles": ["intent", "verify", "policy"],
+      "technical": "Directory unlock agent",
+      "tools": "Password Reset · approved directory integration",
+      "action": "Use the directory’s approved unlock workflow for eligible standard accounts after identity checks.",
+      "proof": "Read back unlocked status and confirm sign-in.",
+      "owner": "Identity operations",
+      "stop": "Escalate repeated lockouts, privileged accounts or suspected compromise.",
+      "input": 1100,
+      "output": 180,
+      "calls": 2,
+      "native": ["Verification", "Request flow", "Directory spoke"],
+      "custom": ["Repeated lockout rule"]
+    },
+    {
+      "name": "Outage updates",
+      "category": "Service availability",
+      "pattern": "Event correlation",
+      "roles": ["intent", "record", "health"],
+      "technical": "Service status agent",
+      "tools": "CMDB · service status feed · incident records",
+      "action": "Match the affected service to a confirmed outage and offer the authorized status update and subscription.",
+      "proof": "Confirm delivery of the update. Keep the parent outage open until service recovery.",
+      "owner": "Major incident management",
+      "stop": "Withhold unapproved outage messages and avoid exposing internal records.",
+      "input": 1650,
+      "output": 270,
+      "calls": 2,
+      "native": ["Incident lookup", "Notifications", "CMDB"],
+      "custom": ["Service matching"]
+    },
+    {
+      "name": "Printer connection",
+      "category": "Workplace services",
+      "pattern": "Guided remediation",
+      "roles": ["device", "search", "policy"],
+      "technical": "Print queue assistant",
+      "tools": "Device inventory · print management service",
+      "action": "Find an authorized queue for the device and guide the user through the approved connection steps.",
+      "proof": "Confirm a successful test print without retaining document contents.",
+      "owner": "Workplace support",
+      "stop": "Route restricted queues and driver changes requiring elevation.",
+      "input": 1300,
+      "output": 300,
+      "calls": 2,
+      "native": ["Knowledge search", "Device lookup"],
+      "custom": ["Queue mapping", "Print adapter"]
+    },
+    {
+      "name": "Ticket status",
+      "category": "Request management",
+      "pattern": "Permissioned retrieval",
+      "roles": ["intent", "verify", "record"],
+      "technical": "Request tracker",
+      "tools": "ServiceNow request and incident records",
+      "action": "Read the requester-visible status, next step and estimated update time. Exclude private work notes.",
+      "proof": "Confirm the status answer reached the requester. Leave the underlying work item unchanged.",
+      "owner": "Service desk",
+      "stop": "Do not disclose other users’ tickets or infer an unrecorded completion date.",
+      "input": 850,
+      "output": 160,
+      "calls": 1,
+      "native": ["Record lookup", "Authorization", "Response template"],
+      "custom": []
+    },
+    {
+      "name": "Mailbox capacity",
+      "category": "Messaging",
+      "pattern": "Quota diagnostics",
+      "roles": ["verify", "record", "health"],
+      "technical": "Mailbox quota advisor",
+      "tools": "Messaging quota API · Knowledge Management",
+      "action": "Read quota metadata only and present approved archive guidance. Never delete messages or change retention.",
+      "proof": "Recheck available capacity and ask for confirmation.",
+      "owner": "Messaging support",
+      "stop": "Escalate legal holds and requests for a larger entitlement.",
+      "input": 1400,
+      "output": 260,
+      "calls": 2,
+      "native": ["Intake", "Knowledge retrieval"],
+      "custom": ["Quota connector", "Threshold mapping"]
+    },
+    {
+      "name": "Wi-Fi onboarding",
+      "category": "Network support",
+      "pattern": "Guided enrollment",
+      "roles": ["verify", "device", "search"],
+      "technical": "Wireless enrollment guide",
+      "tools": "Device compliance service · network enrollment portal",
+      "action": "Identify the device type and offer a verified enrollment link for its approved network profile.",
+      "proof": "Confirm authorized connectivity from the enrollment service.",
+      "owner": "Network operations",
+      "stop": "Escalate unmanaged devices or failed certificate checks.",
+      "input": 1250,
+      "output": 240,
+      "calls": 2,
+      "native": ["Intake", "Article lookup", "Notifications"],
+      "custom": ["Enrollment status adapter"]
+    },
+    {
+      "name": "Knowledge resolution",
+      "category": "Self-service",
+      "pattern": "Grounded retrieval",
+      "roles": ["intent", "search", "evidence"],
+      "technical": "Knowledge resolution agent",
+      "tools": "AI Search · Knowledge Management",
+      "action": "Answer a known question from approved articles and cite the matched steps. Do not run changes.",
+      "proof": "Require user confirmation or a verified outcome before marking the inquiry resolved.",
+      "owner": "Knowledge manager",
+      "stop": "Escalate conflicting, stale or low-confidence answers with the article references.",
+      "input": 2400,
+      "output": 400,
+      "calls": 2,
+      "native": ["Search", "Knowledge permissions", "Feedback"],
+      "custom": ["Evidence scoring"]
+    }
+  ],
+  "tower": [
+    [
+      "Prepare intake",
+      "Name the business owner and technical owner. Describe the use case, expected outcomes, data classes, model, connectors, affected users and human fallback. Export the blueprint as supporting material."
+    ],
+    [
+      "Submit for review",
+      "Where AI Risk and Compliance is configured, open Employee Center → Help center → Technology services → AI assets → Request an AI use case. Attach the reviewed brief and submit. Record its reference."
+    ],
+    [
+      "Check the inventory",
+      "As an AI asset owner, open Super Intelligence Control Tower → list → Managed or Unmanaged AI asset inventory → AI systems. Check for an existing record. For a new system, use Add AI system following your intake process. Avoid duplicates."
+    ],
+    [
+      "Link and assess",
+      "Associate the approved system with its owners and relevant agent, model, prompt, tool and dataset records as supported by your release. Complete the required impact, security and risk assessments. Retain test evidence and an escalation route."
+    ],
+    [
+      "Approve and monitor",
+      "Obtain lifecycle approval before enabling any action. Monitor verified resolutions, reopen rate, human handoffs, policy violations and token usage. Suspend the workflow on unauthorized changes or disclosure."
+    ]
+  ],
+  "sources": {
+    "Request an AI use case": "https://www.servicenow.com/docs/r/governance-risk-compliance/ai-risk-management/request-ai-system.html",
+    "AI governance life cycle": "https://www.servicenow.com/docs/r/governance-risk-compliance/ai-risk-management/ai-gov-lifecycle.html",
+    "AI Agent Studio": "https://www.servicenow.com/docs/r/intelligent-experiences/ai-agent-studio.html",
+    "SAP ECC RFC Spoke": "https://www.servicenow.com/docs/r/integrate-applications/integration-hub/sap-ecc-rfc-spoke.html",
+    "Password Reset integrations": "https://www.servicenow.com/docs/r/servicenow-platform/password-reset/setup-pwd-reset-ihub.html"
+  }
+}

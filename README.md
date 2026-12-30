@@ -1,8 +1,14 @@
 # AgentAtlas
 
-An interactive field guide to designing, evaluating and operating enterprise AI agents. Explore nine guides, three learning paths and a configuration-driven recommendation engine.
+Map a business goal to an automation pattern, reusable roles, a proposed specialist and the integration it needs. Inspect assumptions and export a blueprint.
 
-**Version 1.1 · Educational preview · Operation AI Santa**
+**Enterprise AI Agent Advisor · Operation AI Santa**
+
+The public V1.1 release is separate from this local branch. [Try Design locally](http://127.0.0.1:4173/AgentAtlas/#studio) after starting the preview. See the [team walkthrough and platform contract](ADVISOR.md).
+
+The goal designer matches keywords locally to [reviewed scenarios](config/solutions.json) and the four ITSM examples. Try “Build an SAP password reset agent” and switch between local SAP ECC credentials and corporate sign-in. The percentages count equally weighted components. They are editable planning assumptions, not estimates of engineering effort or vendor coverage.
+
+The separate service desk assessment below the designer supports ServiceNow ITSM. The browser combines structured answers with [task and source records](config/platforms.json) to create an editable assessment and downloadable text blueprint. The assessment notes stay local. No instance data, platform credentials or external model are used. Feedback is saved locally for manual sharing. The public issue link is optional.
 
 [Try the explorer](#try-the-explorer) · [Learning paths](#learning-paths) · [Run locally](#run-locally) · [Configuration](#configuration) · [Deployment](#deployment)
 
@@ -144,3 +150,7 @@ The intended [GitHub Pages site](https://paulsylo25.github.io/AgentAtlas/) becom
 4. Once the deployment succeeds, open the site while signed out. Refresh a nested guide, try the explorer and check that a missing URL offers a route home.
 
 The default base path is `/AgentAtlas/`. If deploying under another repository name, set `SITE_BASE` consistently for the build, artifact verification and local server. Update the URLs in the browser checks and this README as well.
+
+## Color guidelines
+
+[View the palette](docs/color-guidelines.png) or open [the interactive guide](docs/color-guidelines.html) locally. The Explore toolbar links to the same guide. Edit [the color configuration](config/colors.json) and run `node scripts/render/colors.mjs > docs/color-guidelines.html` to regenerate the standalone file. Run `npm test` and `npm run build` to verify the documented color pairs and update the app. The three colors identify requests, reusable agents and technical agents. The selected label is underlined and connected paths are emphasized.

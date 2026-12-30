@@ -19,6 +19,162 @@ try {
     await page.goto(base);
     if (width === 1366 && engine === "chrome")
       await page.screenshot({ path: "test-results/home.png", fullPage: true });
+    page.setDefaultTimeout(6000);
+    if (width === 1366 && engine === "chrome")
+      await page
+        .locator("#studio")
+        .screenshot({ path: "test-results/solution.png" });
+    assert.equal(await page.locator("#agents button").count(), 10);
+    assert.equal(await page.locator("#river path").count(), 60);
+    await page
+      .locator("#entry select")
+      .nth(1)
+      .selectOption({ label: "Identity verifier" });
+    assert(
+      (await page.locator("#insight").textContent()).includes(
+        "Identity verifier",
+      ),
+    );
+    await page.locator("#clearPath").click();
+    await page.locator("#matrixMode").click();
+    assert.equal(await page.locator("#coverage tr").count(), 11);
+    await page.locator("#coverage button").nth(1).click();
+    assert((await page.locator(".casehead").textContent()).includes("VPN"));
+    await page.locator("#query").fill("SAP");
+    await page.locator("#matches button").first().click();
+    assert((await page.locator("#insight").textContent()).includes("SAP ECC"));
+    await page.locator("#clearPath").click();
+    if (width === 1366 && engine === "chrome") {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: "test-results/explore.png" });
+    }
+    if (engine === "chrome" && width === 1366) {
+      const [example] = await Promise.all([
+        page.waitForEvent("download"),
+        page.locator("#deskExport").click(),
+      ]);
+      await example.saveAs("test-results/service-desk-blueprint.md");
+    }
+    for (const item of await page.locator("#agents button").all()) {
+      await item.click();
+      assert.equal(await page.locator(".deskgraph button").count(), 5);
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+    }
+    await page.locator("#desk .views button").nth(1).click();
+    assert.equal(await page.locator(".steps li").count(), 6);
+    await page.locator(".modes button").last().click();
+    assert(
+      (await page.locator(".steps").textContent()).includes("Human review"),
+    );
+    await page.locator("#desk .views button").nth(2).click();
+    await page.locator("#desk input[type=number]").fill("2000");
+    await page.locator("#desk .views button").nth(3).click();
+    await page.locator("#desk input[type=checkbox]").first().check();
+    const [portfolio] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#deskExport").click(),
+    ]);
+    const contents = (await import("node:fs")).readFileSync(
+      await portfolio.path(),
+      "utf8",
+    );
+    assert(
+      contents.includes("2000 requests/month") &&
+        contents.includes("[x] Prepare intake") &&
+        contents.includes("## 10."),
+    );
+    await page.locator(".suggest button").first().click();
+    assert.equal(await page.locator("#native").textContent(), "67% native");
+    await page
+      .locator("#intent")
+      .fill("I need to build an SAP Password reset agent");
+    await page.locator("#intent").press("Enter");
+    await page.locator(".cards button").last().click();
+    assert(
+      (await page.locator("#partDetail").textContent()).includes(
+        "Integration Hub",
+      ),
+    );
+    await page.locator(".split summary").click();
+    await page.locator("#units input").first().uncheck();
+    assert.equal(await page.locator("#native").textContent(), "50% native");
+    const [plan] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#exportPlan").click(),
+    ]);
+    const body = (await import("node:fs")).readFileSync(
+      await plan.path(),
+      "utf8",
+    );
+    assert(body.includes("50% custom") && body.includes("SAP ECC RFC Spoke"));
+    await page.locator("#authority").selectOption("sso");
+    assert.equal(
+      await page.locator("#planTitle").textContent(),
+      "Identity recovery router",
+    );
+    await page.locator("#authority").selectOption("unknown");
+    assert(await page.locator("#planbottom").isHidden());
+    await page.locator("#intent").fill("unknown idea");
+    await page.locator("#intent").press("Enter");
+    assert(await page.locator("#result").isHidden());
+    await page.locator(".suggest button").first().click();
+    assert(await page.locator("#result").isVisible());
+
+    await page
+      .locator("#brief [name=story]")
+      .fill("Help analysts find a verified fix for recurring VPN issues.");
+    await page.locator("#next").click();
+    await page.locator("#brief [value=ticket]").check();
+    await page.locator("#brief [value=articles]").check();
+    await page.locator("#next").click();
+    await page.locator("#brief [name=volume]").fill("500");
+    await page.locator("#brief [name=minutes]").fill("4");
+    await page.locator("#next").click();
+    assert.equal(await page.locator("#report b").count(), 0);
+    assert(
+      (await page.locator("#report").textContent()).includes(
+        "33.3 gross hours",
+      ),
+    );
+    if (engine === "chrome" && width === 1366)
+      await page
+        .locator("#blueprint")
+        .screenshot({ path: "test-results/blueprint.png" });
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page.locator("#report summary").nth(6).click();
+    assert(await page.locator("#report details[open] p").isVisible());
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#save").click(),
+    ]);
+    assert.equal(file.suggestedFilename(), "AgentAtlas-blueprint.txt");
+    assert(
+      (await import("node:fs"))
+        .readFileSync(await file.path(), "utf8")
+        .includes("https://www.servicenow.com/docs/"),
+    );
+    await page.locator("#edit").click();
+    await page.locator("#brief [name=task]").selectOption("assign");
+    await page.locator("#next").click();
+    await page.locator("#next").click();
+    await page.locator("#next").click();
+    assert(await page.locator("#report .blocked").isVisible());
+    await page.locator("#feedback summary").click();
+    await page.locator("#comments textarea").fill("Example feedback");
+    const [feedback] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#comments button").click(),
+    ]);
+    assert.equal(feedback.suggestedFilename(), "AgentAtlas-feedback.txt");
+    await page.reload();
     const map = page.locator("#recommendations");
     const visible = map.locator(".decision:visible");
     for (const [profile, names] of [

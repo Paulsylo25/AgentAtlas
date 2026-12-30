@@ -1,0 +1,106 @@
+{
+  "roles": {
+    "intake": [
+      "Request intake",
+      "Identify the request and target system. Never ask for a password, token or verification code."
+    ],
+    "identity": [
+      "Identity verification",
+      "Hand off to the approved verification service. Accept only its verified status, never a model judgment."
+    ],
+    "policy": [
+      "Policy & exceptions",
+      "Check account eligibility and route privileged, ambiguous or failed requests to the identity team."
+    ],
+    "context": [
+      "Record retrieval",
+      "Read only the incident fields visible to the current analyst."
+    ],
+    "evidence": [
+      "Evidence review",
+      "Check source permissions, timestamps and conflicting records."
+    ],
+    "quality": [
+      "Quality review",
+      "Flag missing facts and send uncertain results to a human reviewer."
+    ],
+    "routing": [
+      "Queue selection",
+      "Check the proposed queue against the support group directory."
+    ]
+  },
+  "links": {
+    "reset": [
+      "ServiceNow Password Reset",
+      "https://www.servicenow.com/docs/r/platform-security/authentication/c_SelfServicePasswordReset.html"
+    ],
+    "store": [
+      "Integration Hub and credential stores",
+      "https://www.servicenow.com/docs/r/servicenow-platform/password-reset/setup-pwd-reset-ihub.html"
+    ],
+    "ecc": [
+      "SAP ECC RFC Spoke",
+      "https://www.servicenow.com/docs/r/integrate-applications/integration-hub/sap-ecc-rfc-spoke.html"
+    ],
+    "sso": [
+      "SAP authentication and single sign-on",
+      "https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/authentication-and-single-sign-on"
+    ]
+  },
+  "cases": {
+    "ecc": {
+      "title": "SAP password reset",
+      "category": "Identity & access",
+      "pattern": "Verified self-service",
+      "roles": ["intake", "identity", "policy"],
+      "point": "SAP reset coordinator",
+      "connector": "SAP ECC RFC Spoke",
+      "tool": "Integration Hub",
+      "why": "Use the standard reset journey for intake and verification. Build only the SAP-specific handoff and outcome handling. Keep the password change inside an approved credential service.",
+      "assumption": "Illustrative route for SAP ECC with locally managed passwords. Confirm the credential owner before choosing a connector.",
+      "dependencies": [
+        "ServiceNow Password Reset and an approved verification method.",
+        "Integration Hub subscription and SAP ECC RFC Spoke for this design. Confirm entitlement, SAP connector libraries, connection alias and network path. Check whether your topology requires a MID Server.",
+        "SAP Basis and identity teams must confirm a supported reset interface. The published spoke catalog does not establish a packaged password-reset action. Block implementation until verified."
+      ],
+      "units": [
+        ["Password Reset request flow", true],
+        ["Identity verification step", true],
+        ["Workflow routing and escalation", true],
+        ["Licensed ECC spoke transport", true],
+        ["SAP account mapping and reset adapter", false],
+        ["SAP-specific result and exception mapping", false]
+      ],
+      "checks": "Pilot with synthetic accounts. Verify correct identity binding, denied verification, privileged-account escalation and timeout reconciliation. Require zero unauthorized resets and zero secrets in logs.",
+      "metric": "Track verified self-service completions, escalations and cost per successful reset.",
+      "links": ["reset", "ecc", "store", "sso"],
+      "assignment": "Build a thin coordinator for verified requests. Map the account and SAP system, call the approved recovery workflow, and return a non-sensitive outcome. Escalate uncertain results. Do not expose credentials to a model."
+    },
+    "sso": {
+      "title": "SAP password reset",
+      "category": "Identity & access",
+      "pattern": "Delegated recovery",
+      "roles": ["intake", "identity", "policy"],
+      "point": "Identity recovery router",
+      "connector": "Provider recovery portal",
+      "tool": "Approved redirect",
+      "why": "If the enterprise identity provider owns the password, route the user to its approved recovery portal. Do not change a separate SAP password.",
+      "assumption": "Corporate sign-in owns authentication. Confirm the provider and recovery policy with the identity team.",
+      "dependencies": [
+        "Confirm SAP federation and the employee’s actual sign-in method.",
+        "Use a verified provider recovery link. This redirect design requires neither an SAP reset connector nor an Integration Hub action.",
+        "For in-platform provider actions, separately verify Integration Hub, provider support and entitlements."
+      ],
+      "units": [
+        ["Request intake", true],
+        ["Identity provider recovery", true],
+        ["Exception routing", true],
+        ["Organization-specific sign-in routing", false]
+      ],
+      "checks": "Test a federated user, an unrecognized account and failed recovery. Verify no local SAP changes and no credentials entered in chat.",
+      "metric": "Track confirmed recoveries and repeat support contacts. Count referrals separately from successes.",
+      "links": ["sso", "reset", "store"],
+      "assignment": "Configure a routing rule to the approved identity provider. Reuse the provider’s verification process and send exceptions to support. No SAP-specific agent is required."
+    }
+  }
+}

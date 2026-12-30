@@ -43,7 +43,7 @@ ${
           (
             r,
             i,
-          ) => `<details class="branch" style="--ink:${["#3659bc", "#216d86", "#6841ae", "#287355", "#9b5015", "#526480", "#205c50"][i]}">
+          ) => `<details class="branch" style="--ink:${["var(--aa-ink)", "var(--aa-teal)", "var(--aa-blue)"][i % 3]}">
 <summary><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="height:${Math.max(1, Math.abs(3 - i) * 100)}%;top:${i < 3 ? 50 : i === 3 ? 49 : 50 - (i - 3) * 100}%"><path d="${i === 3 ? "M0 1 H100" : i < 3 ? "M0 100 C50 100 50 0 100 0" : "M0 0 C50 0 50 100 100 100"}"/></svg><span>${labels[i]}</span>${e(r.name)}${i === 2 ? " · " + type : ""}</summary>
 <p>${e(r.detail)} <a href="guides/${guides[i]}/">Read guide →</a></p></details>`,
         )

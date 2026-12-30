@@ -31,7 +31,7 @@ try {
     assert(await p.locator(".skip:focus").count());
     await p.keyboard.press("Enter");
     await p.keyboard.press("Tab");
-    assert(await p.locator(".card:focus").count());
+    assert(await p.locator("#studio noscript a:focus").count());
     await p.locator('a.card[href="journeys/' + j.id + '/"]').click();
     await p.locator("article a.row").first().click();
     for (const [i, s] of j.steps.entries()) {
