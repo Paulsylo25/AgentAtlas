@@ -50,6 +50,26 @@ function directory() {
     put(b, "small", String(i + 1).padStart(2, "0"));
   });
 }
+function deskAnswers(a, root) {
+  return answerGuide(root, [
+    a.technical + ". " + a.action,
+    a.roles.map((k) => deskData.roles[k][0]).join(", "),
+    "Check these platform features and licenses: " + a.native.join(", "),
+    a.custom.join(", ") || "No custom work assumed.",
+    a.tools + ". " + a.stop,
+    "Receive the request → check eligibility → " +
+      a.technical +
+      " handles it → " +
+      a.proof +
+      " If unconfirmed, keep the case open for " +
+      a.owner +
+      ".",
+    tokenExample({ ...budget(a, 1, factor), calls: a.calls }),
+    "Proposed owner: " +
+      a.owner +
+      ". Record decisions, review exceptions and complete the AI Control Tower checklist before launch.",
+  ]);
+}
 function show() {
   const a = list[selected];
   tabs.forEach((b, i) => b.setAttribute("aria-pressed", i === view));
@@ -63,6 +83,7 @@ function show() {
   put(heading, "h3", a.name);
   put(heading, "span", fmt(budget(a, 1, factor).total) + " est. tokens / case");
   if (view === 1) return flow(a);
+  deskAnswers(a, put(panel, "div"));
   const meta = put(panel, "div", "", "pair");
   for (const [label, val] of [
     ["Category", a.category],
@@ -278,6 +299,7 @@ function download() {
     );
     lines.push(
       "## " + (i + 1) + ". " + a.name,
+      ...deskAnswers(a),
       a.category + " → " + a.pattern,
       "Reusable agents — " +
         a.roles.map((k) => deskData.roles[k][0]).join(", "),

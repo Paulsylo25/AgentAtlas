@@ -95,6 +95,7 @@
     },
     "tasks": {
       "search": {
+        "tokenExample": { "input": 1800, "output": 250, "calls": 1 },
         "name": "Find a fix faster",
         "example": "Help analysts resolve recurring VPN issues using approved articles and similar closed tickets.",
         "pattern": "Retrieval with human review",
@@ -112,6 +113,7 @@
         "tip": "Compare answer quality with and without historical examples. Never treat previous ticket text as an approved fix."
       },
       "summary": {
+        "tokenExample": { "input": 1400, "output": 250, "calls": 1 },
         "name": "Summarize a handoff",
         "example": "Give the next shift a concise summary of actions already taken and open questions.",
         "pattern": "Evidence-based summary",
@@ -127,6 +129,7 @@
         "tip": "Validate that work notes contain timestamps and no restricted detail crosses roles."
       },
       "assign": {
+        "tokenExample": { "input": 600, "output": 100, "calls": 1 },
         "name": "Route a ticket",
         "example": "Reduce reassignments by suggesting the right support group for a new ticket.",
         "pattern": "Classification with abstention",
@@ -143,6 +146,7 @@
         "tip": "Review label quality and group changes. Send ambiguous predictions to manual triage."
       },
       "notes": {
+        "tokenExample": { "input": 1100, "output": 250, "calls": 1 },
         "name": "Draft resolution notes",
         "example": "Turn the verified fix and work notes into a draft for the resolving analyst.",
         "pattern": "Grounded drafting",

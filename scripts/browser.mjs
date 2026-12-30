@@ -24,6 +24,18 @@ try {
       await page
         .locator("#studio")
         .screenshot({ path: "test-results/solution.png" });
+    for (const id of ["desk", "journeys", "discover", "progress", "design"])
+      assert(await page.locator("#" + id).isHidden());
+    for (const id of ["discover", "journeys", "explore"]) {
+      await page.locator('nav a[href$="#' + id + '"]').click();
+      await page.locator("#" + id).waitFor();
+    }
+    await page.locator(".suggest button").first().click();
+    await page.locator("#result").waitFor();
+    await page.locator('nav a[href$="#studio"]').click();
+    await page.locator(".starter").waitFor();
+    await page.locator('nav a[href$="#explore"]').click();
+    await page.locator("#river").waitFor();
     assert.equal(await page.locator("#agents button").count(), 10);
     assert.equal(await page.locator("#river path").count(), 60);
     await page
@@ -57,6 +69,7 @@ try {
     }
     for (const item of await page.locator("#agents button").all()) {
       await item.click();
+      assert.equal(await page.locator("#deskPanel .answers dd").count(), 8);
       assert.equal(await page.locator(".deskgraph button").count(), 5);
       assert(
         await page.evaluate(
@@ -88,12 +101,27 @@ try {
         contents.includes("## 10."),
     );
     await page.locator(".suggest button").first().click();
+    assert.equal(await page.locator("#planAnswers dd").count(), 8);
+    assert(
+      (await page.locator("#planAnswers dd").nth(6).textContent()).includes(
+        "3,200",
+      ),
+    );
     assert.equal(await page.locator("#native").textContent(), "67% native");
     await page
       .locator("#intent")
       .fill("I need to build an SAP Password reset agent");
     await page.locator("#intent").press("Enter");
-    await page.locator(".cards button").last().click();
+    const flow = page.locator("#planFlow");
+    assert.equal(await flow.locator("path").count(), 3);
+    await flow.locator(".lane").nth(2).locator("button").nth(1).press("Enter");
+    assert.equal(await flow.locator(".mutedPath").count(), 2);
+    assert.equal(await flow.locator('path[opacity=".68"]').count(), 1);
+    if (width === 1366)
+      await flow.screenshot({ path: "test-results/sankey.png" });
+    await flow.locator(".flowTitle button").click();
+    assert.equal(await flow.locator(".mutedPath").count(), 0);
+    await flow.locator(".cards button").last().click();
     assert(
       (await page.locator("#partDetail").textContent()).includes(
         "Integration Hub",
@@ -111,7 +139,16 @@ try {
       "utf8",
     );
     assert(body.includes("50% custom") && body.includes("SAP ECC RFC Spoke"));
+    for (const answer of await page
+      .locator("#planAnswers dd")
+      .allTextContents())
+      assert(body.includes(answer));
     await page.locator("#authority").selectOption("sso");
+    assert(
+      (await page.locator("#planAnswers dd").nth(6).textContent()).includes(
+        "zero model tokens",
+      ),
+    );
     assert.equal(
       await page.locator("#planTitle").textContent(),
       "Identity recovery router",
@@ -124,6 +161,7 @@ try {
     await page.locator(".suggest button").first().click();
     assert(await page.locator("#result").isVisible());
 
+    await page.locator('nav a[href$="#design"]').click();
     await page
       .locator("#brief [name=story]")
       .fill("Help analysts find a verified fix for recurring VPN issues.");
@@ -134,6 +172,13 @@ try {
     await page.locator("#brief [name=volume]").fill("500");
     await page.locator("#brief [name=minutes]").fill("4");
     await page.locator("#next").click();
+    assert.equal(await page.locator("#report .flowgrid path").count(), 2);
+    assert.equal(await page.locator("#report .answers dd").count(), 8);
+    assert(
+      (await page.locator("#report .answers dd").nth(6).textContent()).includes(
+        "1,025,000",
+      ),
+    );
     assert.equal(await page.locator("#report b").count(), 0);
     assert(
       (await page.locator("#report").textContent()).includes(
@@ -167,6 +212,7 @@ try {
     await page.locator("#next").click();
     await page.locator("#next").click();
     assert(await page.locator("#report .blocked").isVisible());
+    await page.locator('nav a[href$="#feedback"]').click();
     await page.locator("#feedback summary").click();
     await page.locator("#comments textarea").fill("Example feedback");
     const [feedback] = await Promise.all([
@@ -174,6 +220,7 @@ try {
       page.locator("#comments button").click(),
     ]);
     assert.equal(feedback.suggestedFilename(), "AgentAtlas-feedback.txt");
+    await page.locator('nav a[href$="#journeys"]').click();
     await page.reload();
     const map = page.locator("#recommendations");
     const visible = map.locator(".decision:visible");
@@ -245,7 +292,7 @@ try {
     assert.equal(await count.textContent(), "0 of 9 complete");
     await page.goto(base + "guides/agentops/");
     await page.locator("[data-mark]").click();
-    await page.goto(base);
+    await page.goto(base + "#journeys");
     await page.locator("#progress a").click();
     assert(page.url().endsWith("/finops/"));
     for (const id of (

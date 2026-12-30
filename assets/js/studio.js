@@ -8,7 +8,48 @@ const append = (root, tag, text) => {
 };
 let active, units, request, parts;
 
+let activeKey, answerLines;
 function updateMix() {
+  const p = active;
+  const components = (flag) =>
+    units
+      .filter(([, native]) => native === flag)
+      .map(([name]) => name)
+      .join(", ");
+  const sap = activeKey === "ecc" || activeKey === "sso";
+  answerLines = answerGuide(el("planAnswers"), [
+    p.point +
+      ". " +
+      (p.assignment ||
+        "Try the built-in feature before building a separate agent."),
+    p.roles.map((r) => catalog.roles[r][0]).join(", ") +
+      ". Check your existing workflows first.",
+    "Check availability and licensing for " +
+      (components(true) || "any platform features before proceeding") +
+      ".",
+    components(false) || "No custom work in the current selection.",
+    p.tool +
+      " · " +
+      p.connector +
+      ". " +
+      (activeKey === "ecc"
+        ? "Confirm a supported SAP reset action before building."
+        : sap
+          ? "Confirm the approved recovery link."
+          : "Check access to the required incident data."),
+    sap
+      ? p.why +
+        " Confirm recovery before closing the request. Send failures to support."
+      : "Read the permitted ticket data → " +
+        p.dependencies.at(-1) +
+        " → Ask an analyst to review the result before updating the ticket.",
+    activeKey === "sso"
+      ? "A fixed redirect can use zero model tokens. Measure any separate chat or routing calls."
+      : tokenExample(
+          activeKey === "ecc" ? resetBudget : taskBudgets[activeKey],
+        ),
+    "Record the owner and review the plan in AI Control Tower. " + p.checks,
+  ]);
   const m = estimate(units);
   set("native", m.native + "% native");
   set("custom", m.custom + "% custom");
@@ -37,16 +78,10 @@ function resetUnits() {
   });
   updateMix();
 }
-function selectPart(button, title, desc) {
-  document
-    .querySelectorAll(".cards button")
-    .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-  set("partTitle", title);
-  set("partDetail", desc);
-}
 function render(id) {
   const p = catalog.cases[id];
   active = p;
+  activeKey = id;
   el("result").hidden = false;
   el("exportPlan").hidden =
     el("routeBody").hidden =
@@ -79,16 +114,17 @@ function render(id) {
     ],
     [[p.connector, p.tool, p.dependencies.join(" ")]],
   ];
-  document.querySelectorAll(".lane .cards").forEach((box, i) => {
-    box.replaceChildren();
-    for (const [title, tag, detail] of parts[i]) {
-      const button = append(box, "button", "");
-      append(button, "span", title);
-      append(button, "small", tag);
-      button.onclick = () => selectPart(button, title, detail);
-    }
-  });
-  document.querySelector(".lane:nth-last-child(2) button").click();
+  drawSankey(
+    el("planFlow"),
+    [
+      "Category",
+      "Pattern",
+      "Reusable agents",
+      "Technical agent",
+      "Integration",
+    ],
+    parts,
+  );
   set("planTitle", p.point);
   set("planWhy", p.why);
   const blocks = el("buildSteps");
@@ -127,7 +163,7 @@ function mapGoal() {
     "unknown",
     match
       ? ""
-      : "No reliable match. Choose a sample goal above or explore the service desk assessment below.",
+      : "We don’t have a plan for that task yet. Pick an example above or open Guided planner.",
   );
   if (match) render(match);
 }
@@ -151,6 +187,7 @@ el("exportPlan").onclick = () => {
     "AgentAtlas · ServiceNow solution blueprint",
     request,
     p.assumption,
+    ...answerLines,
     "Proposed component roles (verify existing assets before building)",
     ...parts.flat().map(([name, tag]) => name + " · " + tag),
     p.why,
@@ -183,4 +220,3 @@ el("exportPlan").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 };
 el("goalForm").hidden = false;
-mapGoal();

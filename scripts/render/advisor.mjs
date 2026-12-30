@@ -27,6 +27,12 @@ export function validatePlatforms(catalog) {
     assert(p.sources[key], key);
   for (const [id, t] of Object.entries(p.tasks)) {
     assert(
+      ["input", "output", "calls"].every(
+        (k) => Number.isInteger(t.tokenExample?.[k]) && t.tokenExample[k] > 0,
+      ),
+      id + " token example",
+    );
+    assert(
       /^[a-z]+$/.test(id) &&
         ["name", "example", "pattern", "role", "prompt", "test", "tip"].every(
           (k) => typeof t[k] === "string" && t[k].trim(),
@@ -49,7 +55,13 @@ const read = (path) => fs.readFileSync(path, "utf8");
 export function advisor(e) {
   const p = validatePlatforms(JSON.parse(read("config/platforms.json")));
   const client =
-    read("assets/js/decision.mjs") + "\n" + read("assets/js/advisor.js");
+    read("assets/js/sankey.mjs") +
+    "\n" +
+    read("assets/js/questions.mjs") +
+    "\n" +
+    read("assets/js/decision.mjs") +
+    "\n" +
+    read("assets/js/advisor.js");
   const options = (obj) =>
     Object.entries(obj)
       .map(([k, v]) => `<option value="${e(k)}">${e(v.name)}</option>`)

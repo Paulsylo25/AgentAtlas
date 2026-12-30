@@ -12,12 +12,14 @@ export function portfolio() {
     throw Error("Check service desk catalog");
   return `<section id="desk" hidden class="wrap">
 <section id="explore">
+<h2>What can you reuse?</h2>
+<p>Pick a request on the left. The middle shows tasks that different requests share. The right shows the agent that finishes the job. Select a shared task to see who else uses it.</p><div id="atlasSearch" hidden><input type="search" id="query" aria-label="Search the portfolio" placeholder="Search agents, tools, patterns…"><div id="matches" hidden></div></div>
 <div class="explorebar"><div><button id="diagramMode" aria-pressed="true">Flow map</button><button id="matrixMode" aria-pressed="false">Matrix</button></div><div><a class="guideLink" href="#colors">Color guide</a><button id="clearPath">Clear selection</button></div></div>
 <div class="stage">
 <div id="riverScroll"><div class="riverCanvas"><div class="riverLabels"><span>Service requests</span><span>Reusable agents</span><span>Technical agents</span></div><div id="river"></div></div></div>
 <div id="insight" aria-live="polite"></div></div>
 <div id="coverage" hidden></div>
-<p class="deskNote">Each band traces one use of a shared agent. Wider bars show more connections, not request volume. Select a label to pin a path.</p></section>
+<p class="deskNote">Each line connects a request to a shared task. More lines mean more opportunities to reuse the same work.</p></section>
 <div class="deskheading" id="architecture"><div><div class="kicker">Architecture workspace &nbsp; / &nbsp; ServiceNow</div><h2>Zero-touch service desk</h2></div>
 <button id="deskExport">↓ &nbsp; Export blueprint</button></div>
 <div class="desklayout">
@@ -27,7 +29,8 @@ export function portfolio() {
 </div>
 <p class="deskNote">Planning examples only. Reuse roles where available. Confirm installed features, policy, licenses and interfaces before building. No live actions.</p>
 </section>
-<script type="module">${read("assets/js/desk-model.mjs")}
+<script type="module">${read("assets/js/questions.mjs")}
+${read("assets/js/desk-model.mjs")}
 
 const deskData=${JSON.stringify(data).replaceAll("<", "\\u003c")}
 ${read("assets/js/desk.js")}

@@ -1818,7 +1818,7 @@ body:has(.studio) .brand svg {
 nav:has(#query) .brand {
   margin-right: 0;
 }
-nav:has(#query) a[href$="#studio"] {
+nav a[aria-current] {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 10px;
@@ -1967,3 +1967,34 @@ nav:has(#query) a[href$="#studio"] {
 .cgHero svg {
   background: transparent;
 }
+
+main [hidden] {display:none!important}
+.studio .goalhero .wrap {padding-block:clamp(24px,6vw,90px)}
+.starter {padding:26px;border-radius:18px;background:color-mix(in srgb,var(--aa-teal) 6%,white);color:var(--aa-ink)}
+.starter li {margin-block:12px}
+.starter a {color:var(--aa-teal);font-weight:700}
+.studio:has(#desk:not([hidden]),#result:not([hidden])) .starter {display:none}
+.studio:has(#result:not([hidden])) .goalhero .wrap {grid-template-columns:1fr;padding-block:20px}
+.studio:has(#desk:not([hidden])) .goalhero .wrap {padding-block:12px}
+#explore #atlasSearch {width:min(100%,420px);margin-bottom:16px}
+nav.wrap {flex-wrap:wrap;row-gap:16px}
+.previewQuestions {margin-top:18px}
+.answers {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:20px 0;text-align:left}
+.answers > div {border-radius:12px;padding:16px;background:color-mix(in srgb,var(--aa-blue) 4%,white);overflow-wrap:anywhere}
+.answers dt {font:700 16px/1.4 system-ui;color:var(--aa-teal)}
+.answers dd {margin:8px 0 0;font:400 15px/1.55 system-ui;color:var(--aa-ink)}
+.planFlow {min-width:0;margin:20px 0 28px}
+.flowTitle {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.flowTitle button {border:1px solid currentColor;color:var(--aa-blue);background:white;padding:8px 14px;border-radius:10px;cursor:pointer}
+.flowTitle button:disabled {color:var(--aa-ink);cursor:default}
+.flowScroll {overflow-x:auto;max-width:100%}
+.planFlow .flowgrid {min-width:1000px;grid-template-columns:repeat(5,minmax(0,1fr));padding:14px 0}
+.planFlow .flowgrid svg {display:block;height:360px;left:0}
+.planFlow .lane {text-align:center}
+.planFlow .lanehead {margin:0;height:32px}
+.planFlow .cards {height:360px;gap:20px;align-items:center}
+.planFlow .cards button {width:72%;height:100px;padding:6px;text-align:center;font:600 14px/1.2 system-ui;cursor:pointer;overflow-wrap:anywhere}
+.planFlow .cards small {display:block;margin:6px 0 0;font-weight:400}
+.planFlow .cards button.mutedPath {background:white;border-style:dashed}
+.planFlow .inspector {flex-wrap:wrap;gap:8px}
+.planFlow button:focus-visible {outline:3px solid var(--aa-blue);outline-offset:3px}

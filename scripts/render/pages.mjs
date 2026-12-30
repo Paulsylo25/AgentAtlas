@@ -46,13 +46,41 @@ export function render({ guides, journeys, cases }, base) {
     const panel = `<section data-enhance hidden class="wrap" id="progress" data-root="${prefix}" data-ids="${ids.join(" ")}"><div class="tools"><strong>My progress</strong>${meter(ids, "All guides")}<span class="all-done" hidden>All paths complete ✓</span><a hidden>Continue learning →</a><label><input type="checkbox"> Remember on this device</label><button hidden>Reset</button></div><output></output></section>`;
     pages[file] =
       `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${tokens}</style><title>${e(title)} | AgentAtlas</title><link rel="stylesheet" href="${prefix}assets/css/site.css"></head>
-<body><a href="#main" class="skip">Skip to content</a><header><nav class="wrap"><a class="brand" href="${prefix}">${icon(0)}AgentAtlas</a>${file === "index.html" && hasMap ? '<div id="atlasSearch" hidden><input type="search" id="query" aria-label="Search the portfolio" placeholder="Search agents, tools, patterns…"><div id="matches" hidden></div></div>' : ""}${hasMap ? `<a href="${prefix}#studio">Explore</a><a href="${prefix}#architecture">Blueprints</a><a href="${prefix}#discover">ServiceNow</a>` : ""}<a href="${prefix}#journeys">Learn</a>${hasMap ? `<a href="${prefix}#feedback">Feedback</a>` : ""}</nav></header>
+<body><a href="#main" class="skip">Skip to content</a><header><nav class="wrap"><a class="brand" href="${prefix}">${icon(0)}AgentAtlas</a>${hasMap ? `<a href="${prefix}#studio">Home</a><a href="${prefix}#explore">Agent map</a><a href="${prefix}#design">Guided planner</a><a href="${prefix}#discover">ServiceNow</a>` : ""}<a href="${prefix}#journeys">Learn</a>${hasMap ? `<a href="${prefix}#feedback">Feedback</a>` : ""}</nav></header>
 <main id="main">${file === "index.html" ? body.replace("<!--progress-->", panel) : body + panel}${
         hasMap && file === "index.html"
           ? `<details id="colors" class="wrap"><summary>AgentAtlas color guidelines</summary>${colorGuide()}</details><script type="module">
-function openGuide(){if(location.hash==='#colors')document.getElementById('colors').open=true}
-window.addEventListener('hashchange',openGuide)
-openGuide()
+function navigate() {
+  const id = location.hash.slice(1)
+  const target = document.getElementById(id)
+  const section = target?.closest('#learning,#design,#discover,#feedback,#colors')?.id || 'studio'
+  const map = ['explore','architecture','desk'].includes(id)
+  for (const key of ['studio','learning','design','discover','feedback','colors'])
+    document.getElementById(key).hidden = key !== section
+  const current = map ? 'explore' : section === 'learning' ? 'journeys' : section
+  for (const link of document.querySelectorAll('nav a[href*="#"]')) {
+    if(link.hash === '#' + current) link.setAttribute('aria-current','page')
+    else link.removeAttribute('aria-current')
+  }
+  if (map && document.getElementById('desk').hidden)
+    document.querySelector('.suggest button:last-child').click()
+  if (section === 'colors') document.getElementById('colors').open = true
+  if (id === 'studio' || !id) {
+    for(const key of ['desk','entry','result']) document.getElementById(key).hidden = true
+    document.getElementById('intent').value = ''
+    document.getElementById('unknown').textContent = ''
+  }
+  if(['architecture','guides','recommendations'].includes(id)) target?.scrollIntoView()
+  else window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',navigate)
+document.querySelector('nav').addEventListener('click', e => {
+  if (e.target.closest('a')?.hash === location.hash && location.hash) {
+    e.preventDefault()
+    navigate()
+  }
+})
+navigate()
 </script>`
           : ""
       }</main>${hasMap && file === "index.html" ? `<script type="module">${mapScript}</script>` : ""}<script type="module">${client}</script><footer><div class="wrap">AgentAtlas &nbsp; / &nbsp; Operation AI Santa</div></footer></body></html>`;
@@ -61,7 +89,7 @@ openGuide()
     "index.html",
     "Enterprise AI solution designer",
     `${hasMap ? studio() : '<div class="wrap"><h1>AgentAtlas</h1></div>'}
-${hasMap ? advisor(e) : ""}<!--progress--><div class="wrap"><h2 id="journeys">Learning paths</h2><div class="grid">${journeys
+${hasMap ? advisor(e) : ""}<div id="learning"><!--progress--><div class="wrap"><h2 id="journeys">Learning paths</h2><div class="grid">${journeys
       .map(
         (j, i) =>
           `<a class="card" href="journeys/${j.id}/">${icon(["design", "release", "operate"].indexOf(j.id))}<strong> Path 0${i + 1} · ${j.steps.length} guides</strong><b aria-hidden="true">↗</b><h3>${e(j.title)}</h3>${e(j.scenario)}${meter(
@@ -70,7 +98,7 @@ ${hasMap ? advisor(e) : ""}<!--progress--><div class="wrap"><h2 id="journeys">Le
           )}</a>`,
       )
       .join("")}</div>
-</div>${hasMap ? crosswalk(journeys, e) : ""}<div class="wrap"><h2 id="guides">All guides</h2><div class="grid list">${guides.map((g) => link("guides/" + g.id + "/", g.title, g.summary, g.id)).join("")}</div></div>`,
+</div>${hasMap ? crosswalk(journeys, e) : ""}<div class="wrap"><h2 id="guides">All guides</h2><div class="grid list">${guides.map((g) => link("guides/" + g.id + "/", g.title, g.summary, g.id)).join("")}</div></div></div>`,
     "./",
   );
   const caseBlock = (r) => {

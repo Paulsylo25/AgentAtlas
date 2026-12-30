@@ -77,6 +77,58 @@ form.onsubmit = (event) => {
       ". This is a planning example. Confirm availability on your instance.",
   );
   for (const warning of warnings) write("p", warning).className = "blocked";
+  const options = (kind) =>
+    mapping
+      .filter((m) => m[1] === kind)
+      .map((m) => m[0])
+      .join(", ");
+  const blocked = task.inputs.some((k) => !answers.data.includes(k));
+  const diagram = add(report, "div", "");
+  diagram.className = "planFlow";
+  drawSankey(
+    diagram,
+    ["Task", "Approach", "Capabilities", "Responsible role", "Decision"],
+    [
+      [[task.name, "Goal", task.example]],
+      [[sections[0][1], "Workflow", task.tip]],
+      mapping
+        .filter((m) => m[1] === "Native candidate")
+        .map(([name, , why]) => [name, "Check availability", why]),
+      [[sections[1][1], "Proposed role", sections[1][2]]],
+      [
+        [
+          blocked ? "Manual review" : "Analyst approval",
+          "Human decision",
+          warnings.join(" ") || task.test,
+        ],
+      ],
+    ],
+  );
+  lines.push(
+    ...answerGuide(add(report, "div", ""), [
+      blocked
+        ? "Keep this task with a service desk analyst until the missing records are available."
+        : task.role + ". " + sections[1][2],
+      options("Configuration") + ". Use existing review and access rules.",
+      "Check your licenses for " + options("Native candidate") + ".",
+      answers.custom
+        ? "Assess " +
+          options("Custom candidate") +
+          " only if the standard feature falls short."
+        : "No custom work assumed. Test the standard option first.",
+      options("Integration") ||
+        "Use the selected ServiceNow records. No external connector selected.",
+      blocked
+        ? "Collect the missing evidence → check permissions → request manual review."
+        : "Read permitted records → " +
+          task.prompt +
+          " → Send to the analyst for approval.",
+      blocked
+        ? "Estimate deferred until required data is available."
+        : tokenExample(task.tokenExample, answers.volume),
+      sections.find((s) => s[0] === "Governance")[2] + " " + task.test,
+    ]),
+  );
   write("h3", "Implementation options");
   for (const [title, kind, why] of mapping)
     write("p", kind + " · " + title + " — " + why);

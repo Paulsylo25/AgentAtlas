@@ -293,11 +293,3 @@ searchBox.addEventListener("focusout", (event) => {
   if (event.relatedTarget && !searchBox.contains(event.relatedTarget))
     results.hidden = true;
 });
-document
-  .querySelectorAll('header a[href$="#architecture"],header a[href$="#studio"]')
-  .forEach((a) =>
-    a.addEventListener("click", () => {
-      if (by("desk").hidden)
-        document.querySelector(".suggest button:last-child").click();
-    }),
-  );
