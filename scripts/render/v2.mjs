@@ -1,3 +1,4 @@
+import { exampleArt } from "./featured.mjs";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { tokens } from "./colors.mjs";
@@ -102,9 +103,13 @@ export function renderV2() {
   const data = validateArchitecture(
     JSON.parse(read("config/architecture.json")),
   );
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentAtlas V2 · ServiceNow solution designer</title><style>${tokens}\n${read("assets/css/v2.css")}</style></head>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentAtlas V2 · ServiceNow solution designer</title><style>${tokens}\n${read("assets/css/v2.css")}${read("assets/css/welcome.css")}</style></head>
 <body class="v2"><header><nav><a href="#design" class="wordmark"><span>AgentAtlas <small>V2</small><span class="tagline">Aatruppadai</span></span></a><a href="#design">Design solution</a><a href="#library">Use cases</a><a href="#agents">Agents</a><a href="#platform">Capabilities</a><a href="#calculator">Tokenomics</a><a href="#workspace">My blueprint</a><a href="#creator">Creator</a><a href="#how-to">How to use</a><a href="../">V1 ↗</a></nav></header>
-<main id="app">${["design", "custom", "library", "agents", "platform", "calculator", "workspace", "questions", "creator", "how-to"].map((k) => `<div id="${k}" hidden></div>`).join("")}<noscript>Enable JavaScript to design a solution.</noscript></main><footer><a href="#creator">Paul Chandru</a> · Operation AI Santa · Planning estimates · No instance connection</footer>
+<main id="app">${["design", "custom", "library", "agents", "platform", "calculator", "workspace", "questions", "creator", "how-to"].map((k) => `<div id="${k}" hidden></div>`).join("")}<noscript>Enable JavaScript to design a solution.</noscript></main><footer>
+<p><strong>Aatruppadai</strong> <span title="Approximate English pronunciation">[aah-troo-puh-dye]</span> · <strong>Showing the way</strong></p>
+<p>In Tamil Sangam literature, an <em>Aatruppadai</em> is a guide poem. In one such poem, a travelling musician shows another musician the way to a generous patron. AgentAtlas draws on that idea to guide you from a business problem to an AI solution.</p>
+<a href="#creator">Paul Chandru</a> · Operation AI Santa · Planning estimates · No instance connection</footer>
+${exampleArt()}
 <template id="creatorProfile">
 <section class="bio" aria-labelledby="creatorName">
 <img src="../assets/images/paul-chandru.jpg" width="583" height="960" alt="Paul Chandru">
@@ -128,5 +133,6 @@ ${read("assets/js/assist-ui.js")}
 ${read("assets/js/custom-case.js")}
 ${read("assets/js/guide.js")}
 ${read("assets/js/v2.js")}
+${read("assets/js/welcome.js")}
 </script></body></html>`;
 }

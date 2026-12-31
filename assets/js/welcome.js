@@ -1,5 +1,7 @@
 function firstVisit() {
-  const key = "agentatlas.welcome.seen";
+  const key = document.body.classList.contains("v2")
+    ? "agentatlas.v2.welcome.seen"
+    : "agentatlas.welcome.seen";
   for (const store of ["localStorage", "sessionStorage"]) {
     try {
       if (window[store].getItem(key)) return false;
@@ -23,7 +25,9 @@ function welcome() {
   const greeting = document.createElement("strong");
   greeting.textContent =
     january || december
-      ? "Happy New Year " + (today.getFullYear() + Number(december)) + " from Paul!"
+      ? "Happy New Year " +
+        (today.getFullYear() + Number(december)) +
+        " from Paul!"
       : "Welcome to AgentAtlas!";
   layer.append(greeting);
   document.body.append(layer);

@@ -24,8 +24,27 @@ try {
       for (const v of result.violations)
         failures.push([v.id, v.nodes[0].target]);
     }
+    await p.clock.setFixedTime(new Date("2026-12-31T12:00:00Z"));
+    await p.emulateMedia({
+      reducedMotion: width === 320 ? "reduce" : "no-preference",
+    });
     await p.goto("http://127.0.0.1:4173/AgentAtlas/v2/");
     await p.locator("textarea").waitFor();
+    assert.equal(
+      await p.innerText(".welcomeCelebration"),
+      "Happy New Year 2027 from Paul!",
+    );
+    assert.equal(
+      await p.locator(".welcomeCelebration canvas").count(),
+      width === 320 ? 0 : 1,
+    );
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator(".welcomeCelebration").count(), 0);
+    await p.reload();
+    await p.locator("textarea").waitFor();
+    assert.equal(await p.locator(".welcomeCelebration").count(), 0);
+    assert.equal(await p.locator(".exampleGallery svg").count(), 4);
+    assert.match(await p.innerText("footer"), /aah-troo-puh-dye/);
     if (width === 1366)
       await p.screenshot({ path: "test-results/v2.png", fullPage: true });
     await check();

@@ -11,7 +11,7 @@ const expected = render(
 expected["assets/css/site.css"] = fs.readFileSync(
   "assets/css/site.css",
   "utf8",
-);
+) + fs.readFileSync("assets/css/welcome.css","utf8");
 expected["assets/images/paul-chandru.jpg"] = fs.readFileSync("assets/images/paul-chandru.jpg");
 expected["manifest.json"] = JSON.stringify(Object.keys(expected));
 const files = fs

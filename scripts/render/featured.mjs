@@ -38,7 +38,14 @@ export function featured(cases) {
       const plan = cases[id];
       const colors = ["blue", "teal", "ink"];
       return `<button type="button" data-plan="${id}" style="--sky:var(--aa-${colors[i]})">
-    <svg viewBox="0 0 380 164" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+    ${landscape(id, art, i)}
+    <span><small>${plan.department}</small>${plan.title}</span></button>`;
+    })
+    .join("")}</section>`;
+}
+
+function landscape(id, art, i) {
+  return `    <svg viewBox="0 0 380 164" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
       <defs><linearGradient id="sky-${id}" x2="1" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="white" stop-opacity=".15"/></linearGradient></defs>
       <path fill="var(--sky)" d="M0 0h380v164H0z"/>
       <path fill="url(#sky-${id})" d="M0 0h380v164H0z"/>
@@ -49,8 +56,30 @@ export function featured(cases) {
       <path d="M0 132Q74 100 185 141T380 119V164H0Z" fill="var(--aa-ink)" opacity=".76"/>
       <path d="M49 34h14m-7-7v14m257 18h10m-5-5v10" stroke="white" stroke-width="2"/>
       </g>${art}
-    </svg>
-    <span><small>${plan.department}</small>${plan.title}</span></button>`;
-    })
-    .join("")}</section>`;
+    </svg>`;
+}
+
+export function exampleArt() {
+  const voice = `<path d="M122 89V76a68 68 0 0 1 136 0v24q0 37-49 37" stroke="white" stroke-width="11" fill="none"/>
+  <g fill="var(--aa-blue)" stroke="white" stroke-width="5">
+  <rect x="107" y="65" width="32" height="52" rx="14"/>
+  <rect x="241" y="65" width="32" height="52" rx="14"/>
+  <rect x="180" y="129" width="36" height="16" rx="8"/></g>
+  <path d="M158 79v10m16-27v44m16-62v80m16-59v38m16-28v18" stroke="white" stroke-width="8"/>`;
+  const sap = `<path d="M151 73V55a39 39 0 0 1 78 0v18" stroke="white" stroke-width="14" fill="none"/>
+  <rect x="126" y="61" width="128" height="83" rx="17" fill="white"/>
+  <path d="M151 104h78" stroke="var(--aa-blue)" stroke-width="13" stroke-dasharray="0 26"/>
+  <circle cx="250" cy="121" r="29" fill="var(--aa-teal)" stroke="white" stroke-width="4"/>
+  <path d="M262 112a15 15 0 1 0 1 17m0-29v14h-14" stroke="white" stroke-width="5" fill="none"/>`;
+  return Object.entries({
+    onboard: scenes.onboard,
+    voice,
+    outage: scenes.outage,
+    sap,
+  })
+    .map(
+      ([id, art], i) =>
+        `<template id="art-${id}">${landscape(id, art, i)}</template>`,
+    )
+    .join("");
 }

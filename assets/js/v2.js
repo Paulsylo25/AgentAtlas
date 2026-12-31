@@ -161,21 +161,25 @@ function design() {
     e.preventDefault();
     find();
   };
-  const examples = node(root, "div", "", "buttons");
-  node(examples, "strong", "Try an example");
-  for (const [label, text] of [
+  node(root, "h2", "Try an example");
+  const examples = node(root, "div", "", "exampleGallery");
+  for (const [art, label, text] of [
     [
+      "onboard",
       "HR onboarding",
       "Onboard a new employee using Workday and request a laptop",
     ],
-    ["Voicebot", "Service desk voicebot"],
-    ["Major incident", "Draft major incident communications"],
-    ["SAP password reset", "Reset an SAP password"],
+    ["voice", "Voicebot", "Service desk voicebot"],
+    ["outage", "Major incident", "Draft major incident communications"],
+    ["sap", "SAP password reset", "Reset an SAP password"],
   ]) {
-    button(examples, label, () => {
+    const card = button(examples, "", () => {
       area.value = text;
       find();
+      result.scrollIntoView({ block: "nearest" });
     });
+    card.append(document.getElementById("art-" + art).content.cloneNode(true));
+    node(card, "span", label);
   }
   node(root, "h2", "Or choose a ServiceNow area");
   const cards = node(root, "div", "", "domains");
