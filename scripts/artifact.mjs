@@ -12,6 +12,7 @@ expected["assets/css/site.css"] = fs.readFileSync(
   "assets/css/site.css",
   "utf8",
 );
+expected["assets/images/paul-chandru.jpg"] = fs.readFileSync("assets/images/paul-chandru.jpg");
 expected["manifest.json"] = JSON.stringify(Object.keys(expected));
 const files = fs
   .readdirSync("dist", { recursive: true })

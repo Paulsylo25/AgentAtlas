@@ -50,10 +50,11 @@ export function render({ guides, journeys, cases }, base) {
 <main id="main">${file === "index.html" ? body.replace("<!--progress-->", panel) : body + panel}${
         hasMap && file === "index.html"
           ? `<section id="creator" class="wrap creator" aria-labelledby="creatorHeading">
-<h2 id="creatorHeading">About the creator</h2>
+<img class="creatorPhoto" src="./assets/images/paul-chandru.jpg" width="583" height="960" loading="lazy" alt="Paul Chandru">
+<div><h2 id="creatorHeading">About the creator</h2>
 <p class="creatorName">Paul Chandru</p>
 <p class="creatorRole">Architect · AI Governance &amp; Applied AI</p>
-<p class="creatorVerse" lang="ta"><strong>எண்ணம் பிறப்பது மனிதனிடத்தில்<br>செயல் சிறப்பது நுண்ணறிவினில்.</strong></p>
+<p class="creatorVerse" lang="ta"><strong>எண்ணம் பிறப்பது மனிதனிடத்தில்<br>செயல் சிறப்பது நுண்ணறிவினில்.</strong></p></div>
 </section>
 <details id="colors" class="wrap"><summary>AgentAtlas color guidelines</summary>${colorGuide()}</details><script type="module">
 function navigate() {

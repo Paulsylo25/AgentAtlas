@@ -10,6 +10,7 @@ const pages = render(
   base,
 );
 pages["assets/css/site.css"] = fs.readFileSync("assets/css/site.css", "utf8");
+pages["assets/images/paul-chandru.jpg"] = fs.readFileSync("assets/images/paul-chandru.jpg");
 if (fs.existsSync(out)) {
   const expected = new Set([...Object.keys(pages), "manifest.json"]);
   for (const file of fs.readdirSync(out, { recursive: true })) {

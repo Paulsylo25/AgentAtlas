@@ -218,6 +218,8 @@ try {
     assert(await page.locator("#feedback").isHidden());
     await page.reload();
     await page.locator("#creator [lang=ta]").waitFor();
+    await page.locator(".creatorPhoto").evaluate(img => img.decode());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('nav a[href$="#feedback"]').click();
     await page.locator("#feedback summary").click();
     await page.locator("#comments textarea").fill("Example feedback");

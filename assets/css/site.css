@@ -2057,3 +2057,19 @@ footer .brandOrigin em { color: inherit; font-style: italic; }
   font: 1rem/1.85 "Tamil Sangam MN", "Nirmala UI", "Noto Sans Tamil", sans-serif;
   text-wrap: balance;
 }
+.creator:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+.creatorPhoto {
+  width: clamp(180px, 22vw, 264px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 24%;
+  border-radius: 22px;
+}
+@media (max-width: 700px) {
+  .creator:not([hidden]) { flex-direction: column; align-items: flex-start; }
+}

@@ -15,7 +15,7 @@ http
     }
     res.setHeader(
       "Content-Type",
-      (path.endsWith(".css") ? "text/css" : "text/html") + "; charset=utf-8",
+      path.endsWith(".jpg") ? "image/jpeg" : (path.endsWith(".css") ? "text/css" : "text/html") + "; charset=utf-8",
     );
     res.end(fs.readFileSync(dir + "/" + path));
   })
