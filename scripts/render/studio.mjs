@@ -50,7 +50,7 @@ export function studio() {
 <h1>What do you want to automate?</h1>
 <p>Type a task or pick an example. You’ll see what you can reuse, what to build and how it works.</p>
 <form id="goalForm" hidden><div class="ask"><label for="intent">Business goal</label><input id="intent" maxlength="240" autocomplete="off" required placeholder="Example: Reset an SAP password"><button>Show my plan <span aria-hidden="true">→</span></button></div>
-<div class="suggest"><span>Try an example</span>${["SAP password reset", "Route an incident", "Summarize a handoff", "Find a fix faster", "10 service desk agents"].map((label) => `<button type="button">${label}</button>`).join("")}</div></form>
+<div class="suggest"><span>Try an example</span>${["SAP password reset", "Route an incident", "Summarize a handoff", "Find a fix faster", "10 service desk agents"].map((label) => `<button type="button"${label === "SAP password reset" ? ' id="sap-example"' : label === "10 service desk agents" ? ' id="desk-example"' : ""}>${label}</button>`).join("")}</div></form>
 <noscript><p>Enable JavaScript for interactive mapping. <a href="#discover">Browse ServiceNow capabilities</a> or <a href="#journeys">start learning</a>.</p></noscript>
 <p id="unknown" role="status"></p></div>
 <div class="starter"><h2>Try a password reset</h2><ol><li>Click “SAP password reset” under the text box.</li><li>Check who manages the password.</li><li>Download the plan to share with your team.</li></ol><a href="#design">Prefer step-by-step questions? Try the guided planner →</a><details class="previewQuestions"><summary>8 questions your plan answers</summary><ol>${questions.map((q) => `<li>${q}</li>`).join("")}</ol></details></div>

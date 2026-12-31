@@ -221,6 +221,19 @@ try {
     await page.locator(".creatorPhoto").evaluate(img => img.decode());
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('nav a[href$="#feedback"]').click();
+    const how = page.locator('nav a[href$="#creator"] + a[href$="#how-to"]');
+    await how.click();
+    await page.locator("#how-to").waitFor();
+    await page.reload();
+    await page.locator("#how-to").waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    for (const [hash, selector] of [["sap-example","#planFlow"],["desk-example","#river"],["design","#design"]]) {
+      await page.locator('#how-to a[href="#'+hash+'"]').click();
+      await page.locator(selector).waitFor();
+      await page.goBack();
+      await page.locator("#how-to").waitFor();
+    }
+    await page.locator('nav a[href$="#feedback"]').click();
     await page.locator("#feedback summary").click();
     await page.locator("#comments textarea").fill("Example feedback");
     const [feedback] = await Promise.all([
