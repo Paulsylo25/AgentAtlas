@@ -1,3 +1,4 @@
+import { visitFooter } from "./visits.mjs";
 import { renderV2 } from "./v2.mjs";
 import { howTo } from "./how-to.mjs";
 import { colorGuide, tokens } from "./colors.mjs";
@@ -104,7 +105,7 @@ navigate()
 <p class="brandOrigin">In Tamil Sangam literature, an <em>Aatruppadai</em> is a guide poem. In one such poem, a travelling musician shows another musician the way to a generous patron. AgentAtlas draws on that idea to guide you from a business problem to an AI solution.</p>
 </div>
 </div>
-AgentAtlas &nbsp; / &nbsp; Operation AI Santa</div></footer>${welcomeScript && file !== "404.html" ? `<script type="module">${welcomeScript}</script>` : ""}</body></html>`;
+${file === "404.html" ? "" : visitFooter}AgentAtlas &nbsp; / &nbsp; Operation AI Santa</div></footer>${welcomeScript && file !== "404.html" ? `<script type="module">${welcomeScript}</script>` : ""}</body></html>`;
   }
   page(
     "index.html",

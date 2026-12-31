@@ -136,7 +136,11 @@ Independent domain review, manual accessibility checks, testing on physical mobi
 
 ## Privacy and content boundaries
 
-A browser-local flag remembers that the welcome greeting has appeared. If persistent storage is blocked the greeting uses session storage, or stays off if both are unavailable. No visit data is transmitted.
+A browser-local flag remembers that the welcome greeting has appeared. If persistent storage is blocked the greeting uses session storage, or stays off if both are unavailable. The greeting flag stays on the device.
+
+The public GitHub Pages footer uses CounterAPI.com for approximate total visits across V1 and V2. Only the production origin and project path enable requests. A session storage flag limits increments to one attempt per tab session. Reloads and blocked storage use read-only requests. Failed attempts can undercount. Public requests, bots and new tabs can inflate totals. No historical visits are imported.
+
+The service receives a fixed public counter path, IP address and normal browser connection metadata. Counts and provider statistics may be public. Requests omit credentials and referrers and include no user inputs, page paths, identifiers or plan contents. No third-party scripts are loaded. Only nonnegative safe integer counts are displayed. If unavailable, the planner still works. Run `node scripts/browser-visits.mjs` to test with intercepted requests.
 
 Completion is self-reported. By default, completed guide IDs stay in browser session storage. **Remember on this device** enables local storage for the same browser and origin. **Reset** clears the saved completion and turns off persistence. The application does not send learning progress to a server.
 

@@ -1,3 +1,4 @@
+import { visitFooter } from "./visits.mjs";
 import { exampleArt } from "./featured.mjs";
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -108,7 +109,7 @@ export function renderV2() {
 <main id="app">${["design", "custom", "library", "agents", "platform", "calculator", "workspace", "questions", "creator", "how-to"].map((k) => `<div id="${k}" hidden></div>`).join("")}<noscript>Enable JavaScript to design a solution.</noscript></main><footer>
 <p><strong>Aatruppadai</strong> <span title="Approximate English pronunciation">[aah-troo-puh-dye]</span> · <strong>Showing the way</strong></p>
 <p>In Tamil Sangam literature, an <em>Aatruppadai</em> is a guide poem. In one such poem, a travelling musician shows another musician the way to a generous patron. AgentAtlas draws on that idea to guide you from a business problem to an AI solution.</p>
-<a href="#creator">Paul Chandru</a> · Operation AI Santa · Planning estimates · No instance connection</footer>
+${visitFooter}<a href="#creator">Paul Chandru</a> · Operation AI Santa · Planning estimates · No instance connection</footer>
 ${exampleArt()}
 <template id="creatorProfile">
 <section class="bio" aria-labelledby="creatorName">
