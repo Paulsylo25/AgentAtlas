@@ -103,8 +103,21 @@ export function renderV2() {
     JSON.parse(read("config/architecture.json")),
   );
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentAtlas V2 · ServiceNow solution designer</title><style>${tokens}\n${read("assets/css/v2.css")}</style></head>
-<body class="v2"><header><nav><a href="#design" class="wordmark"><span>AgentAtlas <small>V2</small><span class="tagline">Aatruppadai</span></span></a><a href="#design">Design solution</a><a href="#library">Use cases</a><a href="#agents">Agents</a><a href="#platform">Capabilities</a><a href="#calculator">Tokenomics</a><a href="#workspace">My blueprint</a><a href="../">V1 ↗</a></nav></header>
-<main id="app">${["design", "custom", "library", "agents", "platform", "calculator", "workspace", "questions"].map((k) => `<div id="${k}" hidden></div>`).join("")}<noscript>Enable JavaScript to design a solution.</noscript></main><footer><a href="../#creator">Paul Chandru</a> · Operation AI Santa · Planning estimates · No instance connection</footer>
+<body class="v2"><header><nav><a href="#design" class="wordmark"><span>AgentAtlas <small>V2</small><span class="tagline">Aatruppadai</span></span></a><a href="#design">Design solution</a><a href="#library">Use cases</a><a href="#agents">Agents</a><a href="#platform">Capabilities</a><a href="#calculator">Tokenomics</a><a href="#workspace">My blueprint</a><a href="#creator">Creator</a><a href="#how-to">How to use</a><a href="../">V1 ↗</a></nav></header>
+<main id="app">${["design", "custom", "library", "agents", "platform", "calculator", "workspace", "questions", "creator", "how-to"].map((k) => `<div id="${k}" hidden></div>`).join("")}<noscript>Enable JavaScript to design a solution.</noscript></main><footer><a href="#creator">Paul Chandru</a> · Operation AI Santa · Planning estimates · No instance connection</footer>
+<template id="creatorProfile">
+<section class="bio" aria-labelledby="creatorName">
+<img src="../assets/images/paul-chandru.jpg" width="583" height="960" alt="Paul Chandru">
+<div>
+<div class="eyeline">Creator of AgentAtlas</div>
+<h1 id="creatorName">Paul Chandru</h1>
+<p class="intro">Architect · AI Governance &amp; Applied AI</p>
+<p>I built AgentAtlas to help architects decide what they can reuse in ServiceNow and where they need a specialist agent.</p>
+<p>Outside work, I love high-speed racing, astronomy and stargazing. I’m also fascinated by the idea of time travel.</p>
+<p class="radioStory">One of my favorite memories is speaking by radio with someone aboard the International Space Station (ISS).</p>
+<p lang="ta"><strong>எண்ணம் பிறப்பது மனிதனிடத்தில்<br>செயல் சிறப்பது நுண்ணறிவினில்.</strong></p>
+</div></section>
+</template>
 <script type="module">
 ${read("assets/js/architecture.mjs")}
 ${read("assets/js/sankey.mjs")}
@@ -113,6 +126,7 @@ ${read("assets/js/assists.mjs")}
 ${read("assets/js/impact.mjs")}
 ${read("assets/js/assist-ui.js")}
 ${read("assets/js/custom-case.js")}
+${read("assets/js/guide.js")}
 ${read("assets/js/v2.js")}
 </script></body></html>`;
 }

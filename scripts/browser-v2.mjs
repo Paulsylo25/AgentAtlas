@@ -153,6 +153,40 @@ try {
     );
     assert.match(agentText, /Match delivery to hire date/);
     await check();
+    await p.click('nav a[href="#creator"]');
+    await p.waitForURL("**/#creator");
+    await p.reload();
+    await p.locator("#creator img").evaluate((img) => img.decode());
+    assert.match(await p.innerText("#creator"), /International Space Station/);
+    await check();
+    await p.click('nav a[href="#workspace"]');
+    await p.locator("#workspace h1").waitFor();
+    assert.match(await p.innerText("#workspace"), /Laptop readiness/);
+    await p.click('nav a[href="#how-to"]');
+    const picker = p.locator("#how-to select");
+    await picker.waitFor();
+    const ids = await picker
+      .locator("option")
+      .evaluateAll((items) => items.map((item) => item.value));
+    assert.equal(new Set(ids).size, 61);
+    for (const id of ids) {
+      await picker.selectOption(id);
+      assert.equal(
+        await p.locator("#how-to article li").count(),
+        id.startsWith("voice") ? 6 : 5,
+      );
+    }
+    const search = p.locator("#how-to input");
+    await search.fill("voicebot");
+    await picker.selectOption("voiceit");
+    await check();
+    await search.fill("xyznoresults");
+    assert.ok(await picker.isDisabled());
+    await search.fill("onboarding");
+    await picker.selectOption("hire");
+    p.once("dialog", (dialog) => dialog.accept());
+    await click("Open this planner →");
+    await p.locator("#questions input[name=laptop]").waitFor();
     console.log(width, failures);
     assert.deepEqual(failures, []);
     await ctx.close();

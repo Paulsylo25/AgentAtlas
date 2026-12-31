@@ -431,3 +431,53 @@
   font-size: 13px;
   line-height: 1.12;
 }
+.v2 .bio {
+  display: grid;
+  grid-template-columns: minmax(210px, 30%) 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 68px);
+  max-width: 990px;
+  margin: 24px auto;
+}
+.v2 .bio img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 24%;
+  border-radius: 24px;
+}
+.v2 .bio .radioStory {
+  padding: 18px 22px;
+  border-radius: 14px;
+  color: white;
+  background: linear-gradient(115deg, var(--aa-ink), var(--aa-blue));
+}
+.v2 .bio [lang="ta"] {
+  color: var(--aa-teal);
+  line-height: 1.9;
+}
+@media (max-width: 720px) {
+  .v2 .bio {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+  .v2 .bio img {
+    max-width: 200px;
+  }
+}
+.v2 #how-to article {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #c8d3e0;
+}
+.v2 #how-to ol {
+  padding-left: 1.5rem;
+}
+.v2 #how-to li {
+  margin-bottom: 1rem;
+}
+.v2 #how-to li::marker {
+  color: var(--aa-teal);
+  font-weight: bold;
+}

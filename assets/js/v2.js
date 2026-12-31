@@ -516,7 +516,12 @@ function renderPage() {
     if (a.hash === "#" + (page || "design"))
       a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
-  if (page === "custom") customForm();
+  if (page === "creator")
+    root.append(
+      document.querySelector("#creatorProfile").content.cloneNode(true),
+    );
+  else if (page === "how-to") howTo(code);
+  else if (page === "custom") customForm();
   else if (page === "calculator") calculator();
   else if (page === "library") library(code);
   else if (["agents", "platform"].includes(page)) registry(page);
