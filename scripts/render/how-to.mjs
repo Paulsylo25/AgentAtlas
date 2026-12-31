@@ -2,6 +2,7 @@ export function howTo() {
   return `<section class="wrap howTo" id="how-to" aria-labelledby="howTitle">
 <h1 id="howTitle">How to use AgentAtlas</h1>
 <p>Choose a task below. Each example shows what to select, what to expect and how to use the result. Start with the password reset if this is your first visit.</p>
+<p>For more examples, open <a href="#studio">Home</a> and select <strong>Browse plans by area</strong>. Try improving portal search for User Experience, planning employee onboarding for HR or reviewing change risk for IT service management (ITSM).</p>
 <div class="scenarioList">
 <article>
 <span>01 &nbsp; / &nbsp; Home</span>

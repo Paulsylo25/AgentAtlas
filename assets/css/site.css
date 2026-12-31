@@ -2089,3 +2089,40 @@ footer .brandOrigin em { color: inherit; font-style: italic; }
 .scenarioList li::marker { color: var(--aa-blue); font-weight: bold; }
 .scenarioList .takeaway { margin-top:auto; padding: 16px; border-radius: 12px; background: color-mix(in srgb,var(--aa-teal) 6%,white); }
 .scenarioList article > a { color: var(--aa-blue); font-weight: 700; }
+#areaPlans { margin: 16px 0; color: var(--aa-ink); }
+#areaPlans summary { color: var(--aa-blue); font-weight: 650; }
+#areaChoices { display: grid; gap: 14px; margin-top: 16px; }
+#areaChoices > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#areaChoices strong { color: var(--aa-teal); min-width: 140px; }
+#areaChoices button { color: var(--aa-ink); background: white; border: 1px solid var(--aa-teal); border-radius: 10px; padding: 9px 12px; }
+#areaChoices button:hover { background: var(--aa-teal); color: white; }
+.agentSummary {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
+  gap:16px;
+  margin:20px 0;
+}
+.agentSummary > div {
+  --role-color:var(--aa-teal);
+  padding:20px;
+  border-radius:14px;
+  background:color-mix(in srgb,var(--role-color) 5%,white);
+  border-top:3px solid var(--role-color);
+}
+.agentSummary > div:last-child { --role-color:var(--aa-blue); }
+.studio .agentSummary h3 { margin:0; color:var(--role-color); font-size:1.1rem; }
+.agentSummary p { margin:10px 0 0; font:400 15px/1.55 system-ui; color:var(--aa-ink); }
+.studio .featured { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.studio:has(#result:not([hidden]),#desk:not([hidden])) .featured { display:none; }
+.studio:has(.featured) .goalhero .wrap { padding-bottom: 28px; }
+.featured button[data-plan] {
+  border:1px solid color-mix(in srgb,var(--aa-ink) 14%,white);
+  border-radius:18px; text-align:left; background:white; color:var(--aa-ink);
+  overflow:hidden; padding:0; box-shadow:0 5px 18px #1b233309;
+}
+.featured button[data-plan]:is(:hover,:focus-visible) {outline:3px solid var(--sky);outline-offset:3px}
+.featured svg {display:block;width:100%}
+.featured span {display:block;position:relative;padding:16px 44px 19px 18px;font:700 18px/1.3 system-ui}
+.featured small {display:block;color:var(--sky);font-size:13px;margin-bottom:5px}
+.featured span::after {content:"→";position:absolute;right:16px;top:32%;font-size:22px;color:var(--sky)}
+@media(max-width:800px){.studio .featured {grid-template-columns:1fr;max-width:460px}}

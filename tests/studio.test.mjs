@@ -30,3 +30,17 @@ test("Reject dangling role and dependency references", () => {
     assert.throws(() => validateStudio(d));
   }
 });
+test("Department examples resolve from business goals", () => {
+  for (const [goal, id] of [
+    ["Help people find a form", "portalSearch"],
+    ["Summarize survey comments", "feedback"],
+    ["Onboard new employees", "onboard"],
+    ["Explain our leave policy", "policyHelp"],
+    ["Send outage updates", "outage"],
+    ["Review a change request", "changeReview"],
+  ])
+    assert.equal(classify(goal), id);
+  const broken = structuredClone(c);
+  delete broken.cases.onboard.tokenExample;
+  assert.throws(() => validateStudio(broken));
+});

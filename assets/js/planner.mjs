@@ -58,6 +58,26 @@ export function classify(goal) {
     return "ecc";
   }
   if (/password|credentials?|\bsap\b/.test(s)) return null;
+  if (/portal search|search .*portal|find .*form/.test(s))
+    return "portalSearch";
+  if (
+    /user feedback|customer feedback|survey comments|employee feedback|ux feedback/.test(
+      s,
+    )
+  )
+    return "feedback";
+  if (
+    /employee onboarding|new hire|hr onboarding|onboard.*employee|onboard.*staff/.test(
+      s,
+    )
+  )
+    return "onboard";
+  if (/hr polic|leave polic|employee polic|benefits polic/.test(s))
+    return "policyHelp";
+  if (/outage (update|communication|notice)|updates? .*outage/.test(s))
+    return "outage";
+  if (/change risk|change review|review .*change request/.test(s))
+    return "changeReview";
   if (/resolution notes|close a ticket|closure notes/.test(s)) return "notes";
   if (/summari|handoff|hand.over|shift hand/.test(s)) return "summary";
   if (/rout(e|ing)|assign|triage/.test(s)) return "assign";

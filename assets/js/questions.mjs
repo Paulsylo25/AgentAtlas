@@ -53,3 +53,30 @@ export function tokenExample({ input, output, calls }, volume = 0) {
     " Check actual usage in a pilot."
   );
 }
+
+export function agentSummary(root, common, specialist, responsibility) {
+  root.replaceChildren();
+  root.className = "agentSummary";
+  const group = (heading) => {
+    const card = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = heading;
+    card.append(title);
+    root.append(card);
+    return card;
+  };
+  const shared = group("Common agents to reuse");
+  const dedicated = group("Specialist agent for this task");
+  for (const [card, roles] of [
+    [shared, common],
+    [dedicated, [[specialist, responsibility]]],
+  ]) {
+    for (const [name, detail] of roles) {
+      const row = document.createElement("p");
+      const label = document.createElement("strong");
+      label.textContent = name;
+      row.append(label, " — " + detail);
+      card.append(row);
+    }
+  }
+}

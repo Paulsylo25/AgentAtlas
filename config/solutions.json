@@ -27,6 +27,38 @@
     "routing": [
       "Queue selection",
       "Check the proposed queue against the support group directory."
+    ],
+    "scope": [
+      "Access verifier",
+      "Limit results to records and audiences authorized for this request."
+    ],
+    "sources": [
+      "Source checker",
+      "Verify the owner, effective date and status of each source."
+    ],
+    "reviewer": [
+      "Review coordinator",
+      "Send uncertain or sensitive cases to the responsible team."
+    ],
+    "redact": [
+      "Privacy filter agent",
+      "Remove identifying details before processing. Stop if redaction fails."
+    ],
+    "group": [
+      "Theme finder",
+      "Group similar comments and flag conflicting feedback."
+    ],
+    "tasks": [
+      "Task coordinator",
+      "Check existing tasks before proposing new assignments."
+    ],
+    "impact": [
+      "Impact checker",
+      "Identify affected services and highlight incomplete relationships."
+    ],
+    "draft": [
+      "Draft writer",
+      "Use verified facts only and mark missing details for review."
     ]
   },
   "links": {
@@ -45,6 +77,18 @@
     "sso": [
       "SAP authentication and single sign-on",
       "https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/authentication-and-single-sign-on"
+    ],
+    "portal": [
+      "Employee Center",
+      "https://www.servicenow.com/products/employee-center.html"
+    ],
+    "hr": [
+      "HR Service Delivery",
+      "https://www.servicenow.com/products/hr-service-delivery.html"
+    ],
+    "itsm": [
+      "IT Service Management",
+      "https://www.servicenow.com/products/it-service-management.html"
     ]
   },
   "cases": {
@@ -101,6 +145,210 @@
       "metric": "Track confirmed recoveries and repeat support contacts. Count referrals separately from successes.",
       "links": ["sso", "reset", "store"],
       "assignment": "Configure a routing rule to the approved identity provider. Reuse the provider’s verification process and send exceptions to support. No SAP-specific agent is required."
+    },
+    "portalSearch": {
+      "title": "Improve portal search",
+      "department": "User Experience",
+      "category": "User Experience",
+      "pattern": "Guided search",
+      "roles": ["scope", "sources", "reviewer"],
+      "point": "Portal search guide",
+      "connector": "Service catalog and knowledge articles",
+      "tool": "Employee Center",
+      "why": "Help employees find the right form even when they use different words.",
+      "assignment": "Help employees find the right form even when they use different words.",
+      "flow": "Ask what the employee needs → search visible forms and articles → suggest a link → ask if it helped → offer a support contact if needed.",
+      "integrationCheck": "Verify article permissions and test links as a regular employee.",
+      "assumption": "Proposed Employee Center design. Confirm licensing and access with the service owner. Use fictional examples only.",
+      "dependencies": [
+        "Employee Center",
+        "Service catalog and knowledge articles",
+        "Verify article permissions and test links as a regular employee."
+      ],
+      "units": [
+        ["Portal search", true],
+        ["Catalog navigation", true],
+        ["Knowledge links", true],
+        ["Local terminology mapping", false]
+      ],
+      "checks": "Test restricted articles and ambiguous questions. Never reveal hidden results.",
+      "metric": "Track successful searches and repeat queries.",
+      "links": ["portal"],
+      "tokenExample": {
+        "input": 900,
+        "output": 150,
+        "calls": 1
+      }
+    },
+    "feedback": {
+      "title": "Analyze user feedback",
+      "department": "User Experience",
+      "category": "User Experience",
+      "pattern": "Theme analysis",
+      "roles": ["redact", "group", "reviewer"],
+      "point": "Feedback analyst",
+      "connector": "Approved survey export",
+      "tool": "Employee Center",
+      "why": "Turn recurring complaints into improvement suggestions for the portal team.",
+      "assignment": "Turn recurring complaints into improvement suggestions for the portal team.",
+      "flow": "Collect approved comments → remove identifiers → group recurring issues → have a reviewer verify themes → assign improvements.",
+      "integrationCheck": "Confirm the survey export is authorized and suppress small groups.",
+      "assumption": "Proposed Employee Center design. Confirm licensing and access with the service owner. Use fictional examples only.",
+      "dependencies": [
+        "Employee Center",
+        "Approved survey export",
+        "Confirm the survey export is authorized and suppress small groups."
+      ],
+      "units": [
+        ["Portal access", true],
+        ["Task routing", true],
+        ["Survey import", false],
+        ["Theme classification", false]
+      ],
+      "checks": "Require privacy review. Exclude identifying comments and never rank individual employees.",
+      "metric": "Measure themes validated and issues resolved per month.",
+      "links": ["portal"],
+      "tokenExample": {
+        "input": 1800,
+        "output": 300,
+        "calls": 1
+      }
+    },
+    "onboard": {
+      "title": "Plan employee onboarding",
+      "department": "HR",
+      "category": "HR",
+      "pattern": "Coordinated tasks",
+      "roles": ["scope", "tasks", "reviewer"],
+      "point": "Onboarding coordinator",
+      "connector": "HR system and IT request catalog",
+      "tool": "HR Service Delivery",
+      "why": "Prepare a first-week checklist with HR, IT and manager responsibilities.",
+      "assignment": "Prepare a first-week checklist with HR, IT and manager responsibilities.",
+      "flow": "Receive an approved hire event → verify start date and role → propose equipment and access tasks → collect approvals → confirm completion with HR.",
+      "integrationCheck": "Use a minimal HR feed. Verify manager ownership before creating any tasks.",
+      "assumption": "Proposed HR Service Delivery design. Confirm licensing and access with the service owner. Use fictional examples only.",
+      "dependencies": [
+        "HR Service Delivery",
+        "HR system and IT request catalog",
+        "Use a minimal HR feed. Verify manager ownership before creating any tasks."
+      ],
+      "units": [
+        ["HR case intake", true],
+        ["Task assignment", true],
+        ["Approval workflow", true],
+        ["HR field mapping", false],
+        ["Duplicate task checks", false]
+      ],
+      "checks": "Require manager approval for access. Test changed start dates, withdrawn hires and duplicate events.",
+      "metric": "Track first-day readiness and missing equipment.",
+      "links": ["hr"],
+      "tokenExample": {
+        "input": 1200,
+        "output": 250,
+        "calls": 1
+      }
+    },
+    "policyHelp": {
+      "title": "Answer HR policy questions",
+      "department": "HR",
+      "category": "HR",
+      "pattern": "Policy lookup",
+      "roles": ["scope", "sources", "reviewer"],
+      "point": "HR policy guide",
+      "connector": "Approved HR knowledge base",
+      "tool": "HR Service Delivery",
+      "why": "Explain published policies and point employees to the source.",
+      "assignment": "Explain published policies and point employees to the source.",
+      "flow": "Identify the policy topic → check region and effective date → show the approved source → refer personal eligibility questions to HR.",
+      "integrationCheck": "Verify audience restrictions and policy versions. Exclude private personnel records.",
+      "assumption": "Proposed HR Service Delivery design. Confirm licensing and access with the service owner. Use fictional examples only.",
+      "dependencies": [
+        "HR Service Delivery",
+        "Approved HR knowledge base",
+        "Verify audience restrictions and policy versions. Exclude private personnel records."
+      ],
+      "units": [
+        ["Knowledge search", true],
+        ["HR case routing", true],
+        ["Policy applicability checks", false]
+      ],
+      "checks": "Require HR review of conflicting policies. Never decide benefits, eligibility or leave approval.",
+      "metric": "Track correct citations and unanswered questions.",
+      "links": ["hr"],
+      "tokenExample": {
+        "input": 1500,
+        "output": 200,
+        "calls": 1
+      }
+    },
+    "outage": {
+      "title": "Draft outage updates",
+      "department": "ITSM",
+      "category": "ITSM",
+      "pattern": "Reviewed communication",
+      "roles": ["scope", "sources", "draft"],
+      "point": "Outage communications assistant",
+      "connector": "Major incident record and status page",
+      "tool": "IT Service Management",
+      "why": "Draft consistent service updates from confirmed incident facts.",
+      "assignment": "Draft consistent service updates from confirmed incident facts.",
+      "flow": "Read verified incident notes → identify affected services → draft a notice → obtain incident manager approval → post and confirm delivery.",
+      "integrationCheck": "Confirm the status channel and audience. Use a draft-only connection for the pilot.",
+      "assumption": "Proposed IT Service Management design. Confirm licensing and access with the service owner. Use fictional examples only.",
+      "dependencies": [
+        "IT Service Management",
+        "Major incident record and status page",
+        "Confirm the status channel and audience. Use a draft-only connection for the pilot."
+      ],
+      "units": [
+        ["Incident tracking", true],
+        ["Approval workflow", true],
+        ["Status page adapter", false],
+        ["Audience filtering", false]
+      ],
+      "checks": "Require owner approval before publishing. Never invent a recovery time or expose internal notes.",
+      "metric": "Track time to first approved notice and correction rate.",
+      "links": ["itsm"],
+      "tokenExample": {
+        "input": 1300,
+        "output": 220,
+        "calls": 1
+      }
+    },
+    "changeReview": {
+      "title": "Review change risk",
+      "department": "ITSM",
+      "category": "ITSM",
+      "pattern": "Impact review",
+      "roles": ["scope", "impact", "reviewer"],
+      "point": "Change review assistant",
+      "connector": "Change records and configuration management database",
+      "tool": "IT Service Management",
+      "why": "Flag dependencies and missing rollback plans for the change manager.",
+      "assignment": "Flag dependencies and missing rollback plans for the change manager.",
+      "flow": "Read the proposed change → identify affected services → check conflicts and rollback steps → send the evidence to a change manager for a decision.",
+      "integrationCheck": "Verify service relationships and maintenance windows. Keep approvals outside the model.",
+      "assumption": "Proposed IT Service Management design. Confirm licensing and access with the service owner. Use fictional examples only.",
+      "dependencies": [
+        "IT Service Management",
+        "Change records and configuration management database",
+        "Verify service relationships and maintenance windows. Keep approvals outside the model."
+      ],
+      "units": [
+        ["Change records", true],
+        ["Approval workflow", true],
+        ["Service relationships", true],
+        ["Local risk rules", false]
+      ],
+      "checks": "Flag stale dependency data and missing rollback plans. Never automatically approve a change.",
+      "metric": "Track missed dependencies and review time.",
+      "links": ["itsm"],
+      "tokenExample": {
+        "input": 2100,
+        "output": 300,
+        "calls": 1
+      }
     }
   }
 }

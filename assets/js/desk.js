@@ -83,6 +83,12 @@ function show() {
   put(heading, "h3", a.name);
   put(heading, "span", fmt(budget(a, 1, factor).total) + " est. tokens / case");
   if (view === 1) return flow(a);
+  agentSummary(
+    put(panel, "div"),
+    a.roles.map((k) => deskData.roles[k]),
+    a.technical,
+    a.action,
+  );
   deskAnswers(a, put(panel, "div"));
   const meta = put(panel, "div", "", "pair");
   for (const [label, val] of [
@@ -301,9 +307,9 @@ function download() {
       "## " + (i + 1) + ". " + a.name,
       ...deskAnswers(a),
       a.category + " → " + a.pattern,
-      "Reusable agents — " +
+      "Common agents to reuse — " +
         a.roles.map((k) => deskData.roles[k][0]).join(", "),
-      "Technical agent — " + a.technical,
+      "Specialist agent for this task — " + a.technical,
       "Integration — " + a.tools,
       "Owner to confirm — " + a.owner,
       share + "% native/configured — " + a.native.join(", "),

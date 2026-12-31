@@ -32,21 +32,24 @@ function updateMix() {
       " · " +
       p.connector +
       ". " +
-      (activeKey === "ecc"
-        ? "Confirm a supported SAP reset action before building."
-        : sap
-          ? "Confirm the approved recovery link."
-          : "Check access to the required incident data."),
-    sap
-      ? p.why +
-        " Confirm recovery before closing the request. Send failures to support."
-      : "Read the permitted ticket data → " +
-        p.dependencies.at(-1) +
-        " → Ask an analyst to review the result before updating the ticket.",
+      (p.integrationCheck ||
+        (activeKey === "ecc"
+          ? "Confirm a supported SAP reset action before building."
+          : sap
+            ? "Confirm the approved recovery link."
+            : "Check access to the required incident data.")),
+    p.flow ||
+      (sap
+        ? p.why +
+          " Confirm recovery before closing the request. Send failures to support."
+        : "Read the permitted ticket data → " +
+          p.dependencies.at(-1) +
+          " → Ask an analyst to review the result before updating the ticket."),
     activeKey === "sso"
       ? "A fixed redirect can use zero model tokens. Measure any separate chat or routing calls."
       : tokenExample(
-          activeKey === "ecc" ? resetBudget : taskBudgets[activeKey],
+          p.tokenExample ||
+            (activeKey === "ecc" ? resetBudget : taskBudgets[activeKey]),
         ),
     "Record the owner and review the plan in AI Control Tower. " + p.checks,
   ]);
@@ -97,12 +100,18 @@ function render(id) {
   el("authority").value = id;
   if (!p) return;
 
+  agentSummary(
+    el("planAgents"),
+    p.roles.map((r) => catalog.roles[r]),
+    p.point,
+    p.assignment || p.why,
+  );
   parts = [
     [[p.category, "Business domain", request]],
     [[p.pattern, "Workflow", p.why]],
     p.roles.map((r) => [
       catalog.roles[r][0],
-      "Shared role",
+      "Common agent",
       catalog.roles[r][1],
     ]),
     [
@@ -116,13 +125,7 @@ function render(id) {
   ];
   drawSankey(
     el("planFlow"),
-    [
-      "Category",
-      "Pattern",
-      "Reusable agents",
-      "Technical agent",
-      "Integration",
-    ],
+    ["Category", "Pattern", "Common agents", "Specialist agent", "Integration"],
     parts,
   );
   set("planTitle", p.point);
@@ -131,7 +134,7 @@ function render(id) {
   blocks.replaceChildren();
   const sections = [
     ["Dependencies & licensing", p.dependencies],
-    ["Reusable roles", p.roles.map((r) => catalog.roles[r].join(" — "))],
+    ["Common agents", p.roles.map((r) => catalog.roles[r].join(" — "))],
     ["Pilot & acceptance", [p.checks, p.metric]],
     ["Official references", p.links],
   ];
@@ -146,6 +149,27 @@ function render(id) {
     }
   }
   resetUnits();
+}
+const groups = new Map();
+for (const p of Object.values(catalog.cases)) {
+  if (!p.department) continue;
+  if (!groups.has(p.department)) {
+    const group = append(el("areaChoices"), "div", "");
+    append(group, "strong", p.department);
+    groups.set(p.department, group);
+  }
+  const choice = append(groups.get(p.department), "button", p.title);
+  choice.type = "button";
+  const launch = () => {
+    el("intent").value = p.title;
+    mapGoal();
+    el("solutionTitle").tabIndex = -1;
+    el("solutionTitle").focus();
+  };
+  choice.onclick = launch;
+  for (const card of document.querySelectorAll(".featured button")) {
+    if (catalog.cases[card.dataset.plan] === p) card.onclick = launch;
+  }
 }
 function mapGoal() {
   request = el("intent").value.trim();
@@ -188,11 +212,13 @@ el("exportPlan").onclick = () => {
     request,
     p.assumption,
     ...answerLines,
+    "Common agents to reuse",
+    ...p.roles.map((r) => catalog.roles[r].join(" — ")),
+    "Specialist agent for this task",
+    p.point + " — " + (p.assignment || p.why),
     "Proposed component roles (verify existing assets before building)",
     ...parts.flat().map(([name, tag]) => name + " · " + tag),
-    p.why,
-    p.assignment || "",
-    ...p.roles.map((r) => catalog.roles[r].join(" — ")),
+    p.assignment && p.assignment !== p.why ? p.why : "",
     "Dependencies",
     ...p.dependencies,
     "Implementation mix",

@@ -30,6 +30,53 @@ try {
       await page.locator('nav a[href$="#' + id + '"]').click();
       await page.locator("#" + id).waitFor();
     }
+    await page.locator('nav a[href$="#studio"]').click();
+    const cards = page.locator(".featured button");
+    assert.equal(await cards.count(), 3);
+    for (const card of await cards.all()) {
+      await card.click();
+      await page.locator("#result").waitFor();
+      assert(
+        (await card.textContent()).includes(
+          await page.locator("#solutionTitle").textContent(),
+        ),
+      );
+      assert(await card.isHidden());
+      await page.locator('nav a[href$="#studio"]').click();
+    }
+    await page.locator("#areaPlans summary").click();
+    const areaPlans = page.locator("#areaChoices button");
+    assert.equal(await areaPlans.count(), 6);
+    for (const plan of await areaPlans.all()) {
+      await plan.click();
+      assert.equal(
+        await page.locator("#solutionTitle").textContent(),
+        await plan.textContent(),
+      );
+      assert.equal(await page.locator("#planAnswers dd").count(), 8);
+      assert.equal(await page.locator("#planFlow path").count(), 3);
+      const roles = await page.locator("#planAgents strong").allTextContents();
+      assert.equal(roles.length, 4);
+      assert.deepEqual(
+        roles,
+        await page
+          .locator(
+            "#planFlow .lane:nth-last-child(3) button span, #planFlow .lane:nth-last-child(2) button span",
+          )
+          .allTextContents(),
+      );
+      assert(
+        (await page.locator("#planAnswers dd").nth(6).textContent()).includes(
+          "tokens",
+        ),
+      );
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+    }
+    await page.locator("#areaPlans summary").click();
     await page.locator(".suggest button").first().click();
     await page.locator("#result").waitFor();
     await page.locator('nav a[href$="#studio"]').click();
@@ -213,22 +260,36 @@ try {
     await page.locator("#next").click();
     assert(await page.locator("#report .blocked").isVisible());
     await page.locator('nav a[href$="#feedback"]').click();
-    await page.locator('nav a[href$="#feedback"] + a[href$="#creator"]').click();
+    await page
+      .locator('nav a[href$="#feedback"] + a[href$="#creator"]')
+      .click();
     await page.locator("#creator .creatorName").waitFor();
     assert(await page.locator("#feedback").isHidden());
     await page.reload();
     await page.locator("#creator [lang=ta]").waitFor();
-    await page.locator(".creatorPhoto").evaluate(img => img.decode());
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator(".creatorPhoto").evaluate((img) => img.decode());
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
     await page.locator('nav a[href$="#feedback"]').click();
     const how = page.locator('nav a[href$="#creator"] + a[href$="#how-to"]');
     await how.click();
     await page.locator("#how-to").waitFor();
     await page.reload();
     await page.locator("#how-to").waitFor();
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    for (const [hash, selector] of [["sap-example","#planFlow"],["desk-example","#river"],["design","#design"]]) {
-      await page.locator('#how-to a[href="#'+hash+'"]').click();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    for (const [hash, selector] of [
+      ["sap-example", "#planFlow"],
+      ["desk-example", "#river"],
+      ["design", "#design"],
+    ]) {
+      await page.locator('#how-to a[href="#' + hash + '"]').click();
       await page.locator(selector).waitFor();
       await page.goBack();
       await page.locator("#how-to").waitFor();
