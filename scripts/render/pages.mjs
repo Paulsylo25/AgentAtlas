@@ -43,6 +43,12 @@ export function render({ guides, journeys, cases }, base) {
         "utf8",
       )
     : "";
+  const welcomeScript = hasMap
+    ? fs.readFileSync(
+        new URL("../../assets/js/welcome.js", import.meta.url),
+        "utf8",
+      )
+    : "";
   function page(file, title, body, prefix = root) {
     const panel = `<section data-enhance hidden class="wrap" id="progress" data-root="${prefix}" data-ids="${ids.join(" ")}"><div class="tools"><strong>My progress</strong>${meter(ids, "All guides")}<span class="all-done" hidden>All paths complete ✓</span><a hidden>Continue learning →</a><label><input type="checkbox"> Remember on this device</label><button hidden>Reset</button></div><output></output></section>`;
     pages[file] =
@@ -97,7 +103,7 @@ navigate()
 <p class="brandOrigin">In Tamil Sangam literature, an <em>Aatruppadai</em> is a guide poem. In one such poem, a travelling musician shows another musician the way to a generous patron. AgentAtlas draws on that idea to guide you from a business problem to an AI solution.</p>
 </div>
 </div>
-AgentAtlas &nbsp; / &nbsp; Operation AI Santa</div></footer></body></html>`;
+AgentAtlas &nbsp; / &nbsp; Operation AI Santa</div></footer>${welcomeScript && file !== "404.html" ? `<script type="module">${welcomeScript}</script>` : ""}</body></html>`;
   }
   page(
     "index.html",

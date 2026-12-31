@@ -17,6 +17,22 @@ try {
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base);
+    await page.locator(".welcomeCelebration canvas").waitFor();
+    await page
+      .locator(".welcomeCelebration")
+      .waitFor({ state: "detached", timeout: 5000 });
+    await page.reload();
+    assert.equal(await page.locator(".welcomeCelebration").count(), 0);
+    const reduced = await browser.newPage({ reducedMotion: "reduce" });
+    await reduced.goto(base + "#how-to");
+    await reduced.locator(".welcomeCelebration strong").waitFor();
+    assert.equal(
+      await reduced.locator(".welcomeCelebration canvas").count(),
+      0,
+    );
+    await reduced.keyboard.press("Escape");
+    assert.equal(await reduced.locator(".welcomeCelebration").count(), 0);
+    await reduced.close();
     if (width === 1366 && engine === "chrome")
       await page.screenshot({ path: "test-results/home.png", fullPage: true });
     page.setDefaultTimeout(6000);

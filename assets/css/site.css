@@ -2126,3 +2126,31 @@ footer .brandOrigin em { color: inherit; font-style: italic; }
 .featured small {display:block;color:var(--sky);font-size:13px;margin-bottom:5px}
 .featured span::after {content:"→";position:absolute;right:16px;top:32%;font-size:22px;color:var(--sky)}
 @media(max-width:800px){.studio .featured {grid-template-columns:1fr;max-width:460px}}
+
+.welcomeCelebration {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  text-align: center;
+  padding-top: max(16px, env(safe-area-inset-top));
+}
+.welcomeCelebration canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.welcomeCelebration strong {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(110deg, var(--aa-teal), var(--aa-blue));
+  border-radius: 40px;
+  padding: 12px 24px;
+  color: white;
+  font: 700 clamp(16px, 2vw, 21px)/1.4 system-ui;
+  box-shadow: 0 8px 30px #1b233326;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcomeCelebration strong { animation: welcomeGreeting 3.4s ease both; }
+  @keyframes welcomeGreeting {
+    0%, 100% { opacity: 0; transform: translateY(-12px); }
+    12%, 82% { opacity: 1; transform: translateY(0); }
+  }
+}
+@media print { .welcomeCelebration { display: none; } }

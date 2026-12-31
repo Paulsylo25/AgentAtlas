@@ -136,6 +136,8 @@ Independent domain review, manual accessibility checks, testing on physical mobi
 
 ## Privacy and content boundaries
 
+A browser-local flag remembers that the welcome greeting has appeared. If persistent storage is blocked the greeting uses session storage, or stays off if both are unavailable. No visit data is transmitted.
+
 Completion is self-reported. By default, completed guide IDs stay in browser session storage. **Remember on this device** enables local storage for the same browser and origin. **Reset** clears the saved completion and turns off persistence. The application does not send learning progress to a server.
 
 Treat repository files and generated pages as public. Keep credentials, customer records, private endpoints and production traces out of examples, configuration and screenshots.
