@@ -1998,3 +1998,62 @@ nav.wrap {flex-wrap:wrap;row-gap:16px}
 .planFlow .cards button.mutedPath {background:white;border-style:dashed}
 .planFlow .inspector {flex-wrap:wrap;gap:8px}
 .planFlow button:focus-visible {outline:3px solid var(--aa-blue);outline-offset:3px}
+
+nav .brand {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 3px 8px;
+  text-decoration: none;
+}
+nav .brandMeaning { grid-column: 2; }
+.brandMeaning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brandMeaning {
+  flex-wrap: wrap;
+  row-gap: 0;
+  letter-spacing: normal;
+  font: 400 0.8125rem/1.5 system-ui, sans-serif;
+  color: var(--aa-ink);
+}
+.brandMeaning .brandTerm {
+  color: var(--aa-teal);
+  font: 600 0.94rem/1.6 system-ui, sans-serif;
+}
+
+footer .brandMeaning { margin-bottom: 8px; }
+
+.pronunciation { white-space: nowrap; font-style: italic; }
+footer .brandOrigin {
+  max-width: 76ch;
+  margin: 0;
+  line-height: 1.65;
+  color: var(--aa-ink);
+}
+footer .brandOrigin em { color: inherit; font-style: italic; }
+.footerStories { margin-bottom: 20px; }
+.creator { padding-block: clamp(32px, 6vw, 80px); }
+.creator h2 {
+  margin: 0 0 12px;
+  font: 650 1rem/1.5 system-ui, sans-serif;
+  letter-spacing: normal;
+  color: var(--aa-teal);
+}
+.creatorName {
+  font: 750 clamp(2rem, 4vw, 3.5rem)/1.15 system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--aa-ink);
+  margin: 0 0 8px;
+}
+.creatorRole { margin: 0 0 28px; color: var(--aa-ink); }
+.creatorVerse {
+  margin: 12px 0 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--aa-teal);
+  color: var(--aa-ink);
+  font: 1rem/1.85 "Tamil Sangam MN", "Nirmala UI", "Noto Sans Tamil", sans-serif;
+  text-wrap: balance;
+}

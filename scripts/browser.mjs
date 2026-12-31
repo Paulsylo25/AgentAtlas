@@ -213,6 +213,12 @@ try {
     await page.locator("#next").click();
     assert(await page.locator("#report .blocked").isVisible());
     await page.locator('nav a[href$="#feedback"]').click();
+    await page.locator('nav a[href$="#feedback"] + a[href$="#creator"]').click();
+    await page.locator("#creator .creatorName").waitFor();
+    assert(await page.locator("#feedback").isHidden());
+    await page.reload();
+    await page.locator("#creator [lang=ta]").waitFor();
+    await page.locator('nav a[href$="#feedback"]').click();
     await page.locator("#feedback summary").click();
     await page.locator("#comments textarea").fill("Example feedback");
     const [feedback] = await Promise.all([

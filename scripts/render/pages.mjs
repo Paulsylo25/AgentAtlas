@@ -46,16 +46,22 @@ export function render({ guides, journeys, cases }, base) {
     const panel = `<section data-enhance hidden class="wrap" id="progress" data-root="${prefix}" data-ids="${ids.join(" ")}"><div class="tools"><strong>My progress</strong>${meter(ids, "All guides")}<span class="all-done" hidden>All paths complete ✓</span><a hidden>Continue learning →</a><label><input type="checkbox"> Remember on this device</label><button hidden>Reset</button></div><output></output></section>`;
     pages[file] =
       `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${tokens}</style><title>${e(title)} | AgentAtlas</title><link rel="stylesheet" href="${prefix}assets/css/site.css"></head>
-<body><a href="#main" class="skip">Skip to content</a><header><nav class="wrap"><a class="brand" href="${prefix}">${icon(0)}AgentAtlas</a>${hasMap ? `<a href="${prefix}#studio">Home</a><a href="${prefix}#explore">Agent map</a><a href="${prefix}#design">Guided planner</a><a href="${prefix}#discover">ServiceNow</a>` : ""}<a href="${prefix}#journeys">Learn</a>${hasMap ? `<a href="${prefix}#feedback">Feedback</a>` : ""}</nav></header>
+<body><a href="#main" class="skip">Skip to content</a><header><nav class="wrap"><a class="brand" href="${prefix}">${icon(0)}<span class="brandName">AgentAtlas</span><span class="brandMeaning"><span class="brandTerm">Aatruppadai</span> <span class="pronunciation" title="Approximate English pronunciation">[aah-troo-puh-dye]</span></span></a>${hasMap ? `<a href="${prefix}#studio">Home</a><a href="${prefix}#explore">Agent map</a><a href="${prefix}#design">Guided planner</a><a href="${prefix}#discover">ServiceNow</a>` : ""}<a href="${prefix}#journeys">Learn</a>${hasMap ? `<a href="${prefix}#feedback">Feedback</a><a href="${prefix}#creator">Creator</a>` : ""}</nav></header>
 <main id="main">${file === "index.html" ? body.replace("<!--progress-->", panel) : body + panel}${
         hasMap && file === "index.html"
-          ? `<details id="colors" class="wrap"><summary>AgentAtlas color guidelines</summary>${colorGuide()}</details><script type="module">
+          ? `<section id="creator" class="wrap creator" aria-labelledby="creatorHeading">
+<h2 id="creatorHeading">About the creator</h2>
+<p class="creatorName">Paul Chandru</p>
+<p class="creatorRole">Architect · AI Governance &amp; Applied AI</p>
+<p class="creatorVerse" lang="ta"><strong>எண்ணம் பிறப்பது மனிதனிடத்தில்<br>செயல் சிறப்பது நுண்ணறிவினில்.</strong></p>
+</section>
+<details id="colors" class="wrap"><summary>AgentAtlas color guidelines</summary>${colorGuide()}</details><script type="module">
 function navigate() {
   const id = location.hash.slice(1)
   const target = document.getElementById(id)
-  const section = target?.closest('#learning,#design,#discover,#feedback,#colors')?.id || 'studio'
+  const section = target?.closest('#learning,#design,#discover,#feedback,#creator,#colors')?.id || 'studio'
   const map = ['explore','architecture','desk'].includes(id)
-  for (const key of ['studio','learning','design','discover','feedback','colors'])
+  for (const key of ['studio','learning','design','discover','feedback','creator','colors'])
     document.getElementById(key).hidden = key !== section
   const current = map ? 'explore' : section === 'learning' ? 'journeys' : section
   for (const link of document.querySelectorAll('nav a[href*="#"]')) {
@@ -83,7 +89,11 @@ document.querySelector('nav').addEventListener('click', e => {
 navigate()
 </script>`
           : ""
-      }</main>${hasMap && file === "index.html" ? `<script type="module">${mapScript}</script>` : ""}<script type="module">${client}</script><footer><div class="wrap">AgentAtlas &nbsp; / &nbsp; Operation AI Santa</div></footer></body></html>`;
+      }</main>${hasMap && file === "index.html" ? `<script type="module">${mapScript}</script>` : ""}<script type="module">${client}</script><footer><div class="wrap"><div class="footerStories"><div><div class="brandMeaning"><span class="brandTerm">Aatruppadai</span> <span class="pronunciation" title="Approximate English pronunciation">[aah-troo-puh-dye]</span> <strong>Showing the way</strong></div>
+<p class="brandOrigin">In Tamil Sangam literature, an <em>Aatruppadai</em> is a guide poem. In one such poem, a travelling musician shows another musician the way to a generous patron. AgentAtlas draws on that idea to guide you from a business problem to an AI solution.</p>
+</div>
+</div>
+AgentAtlas &nbsp; / &nbsp; Operation AI Santa</div></footer></body></html>`;
   }
   page(
     "index.html",
