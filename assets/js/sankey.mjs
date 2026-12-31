@@ -1,5 +1,5 @@
 // Each shared role contributes one equal-width strand to the common trunk.
-export function drawSankey(root, headings, columns) {
+export function drawSankey(root, headings, columns, options = {}) {
   root.replaceChildren();
   function add(parent, tag, text = "", cls = "") {
     const node = document.createElement(tag);
@@ -15,7 +15,8 @@ export function drawSankey(root, headings, columns) {
   add(
     root,
     "p",
-    "Select a box to see what it does. Each ribbon represents one shared capability. Ribbon width counts connections, not traffic or cost.",
+    options.description ||
+      "Select a box to see what it does. Each ribbon represents one shared capability. Ribbon width counts connections, not traffic or cost.",
   );
   const scroller = add(root, "div", "", "flowScroll");
   scroller.setAttribute("role", "region");
@@ -36,10 +37,15 @@ export function drawSankey(root, headings, columns) {
     detail = add(inspector, "span");
   if (root.id === "planFlow") detail.id = "partDetail";
   const rows = columns[2].length;
+  const height = Math.max(360, rows * 120);
+  if (height > 360) {
+    svg.setAttribute("viewBox", "0 0 1000 " + height);
+    svg.style.height = height + "px";
+  }
   const nodes = [];
   const paths = columns[2].map((_, i) => {
-    const y = 180 + (i - (rows - 1) / 2) * 120;
-    const trunk = 180 + (i - (rows - 1) / 2) * 18;
+    const y = height / 2 + (i - (rows - 1) / 2) * 120;
+    const trunk = height / 2 + (i - (rows - 1) / 2) * 18;
     const path = document.createElementNS(svg.namespaceURI, "path");
     path.setAttribute(
       "d",
@@ -69,14 +75,22 @@ export function drawSankey(root, headings, columns) {
     });
     title.textContent = choice?.name || "All paths";
     detail.textContent =
-      choice?.description ||
-      "Choose a shared capability in the middle to follow its ribbon.";
+      branch !== null && options.review
+        ? choice.description +
+          " · Reviewer: " +
+          options.review +
+          " · Test: " +
+          options.test
+        : choice?.description ||
+          options.summary ||
+          "Choose a shared capability in the middle to follow its ribbon.";
     reset.disabled = !choice;
   }
   columns.forEach((items, col) => {
     const lane = add(grid, "div", "", "lane");
     add(lane, "div", col + 1 + " · " + headings[col], "lanehead");
     const cards = add(lane, "div", "", "cards");
+    if (height > 360) cards.style.height = height + "px";
     items.forEach(([name, tag, description], row) => {
       const button = add(cards, "button");
       button.type = "button";

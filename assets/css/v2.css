@@ -537,3 +537,20 @@
     content: none;
   }
 }
+.v2 .agentMap .customBranch {
+  --tone: var(--aa-blue);
+}
+.v2 .agentMap .inspector {
+  margin-bottom: 16px;
+  gap: 4px;
+}
+.v2 .agentMap .cards span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.v2 #agents details button {
+  display: block;
+  margin: 10px 0;
+}

@@ -90,6 +90,24 @@ try {
     assert.match(await p.innerText("#workspace"), /Workday/);
     await p.click("nav a[href='#agents']");
     await p.locator("#agents details").first().waitFor();
+    const chooser = p.locator("#agents select");
+    assert.equal(await chooser.inputValue(), "hire");
+    const map = p.locator("#agents .agentMap");
+    await chooser.selectOption("assign");
+    assert.equal(await map.locator("path").count(), 3);
+    await map.locator(".customBranch").click();
+    assert.match(
+      await map.locator(".inspector").innerText(),
+      /Service desk lead/,
+    );
+    await click("Show all paths");
+    await check();
+    await chooser.selectOption("voiceit");
+    assert.match(await map.innerText(), /Contact center lead/);
+    await p.locator("#agents details summary").first().click();
+    await p.locator("#agents details button").first().click();
+    assert.equal(await map.locator('button[aria-pressed="true"]').count(), 1);
+    await check();
     await p.click("nav a[href='#workspace']");
     await p.waitForURL("**/#workspace");
     await p.reload();
@@ -161,6 +179,7 @@ try {
     await click("Build my blueprint →");
     await click("Agents");
     await p.reload();
+    await p.locator("#workspace .agentMap .customBranch").waitFor();
     const agentText = await p.innerText("#workspace");
     assert.match(
       agentText,

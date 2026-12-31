@@ -277,6 +277,7 @@ function registry(page) {
       : "Check product availability with your administrator. The links lead to ServiceNow product overviews.",
   );
   resume();
+  const explore = agents ? agentExplorer() : null;
   for (const [id, d] of Object.entries(
     agents ? catalog.packaged : catalog.domains,
   )) {
@@ -297,7 +298,10 @@ function registry(page) {
       );
       node(group, "a", "ServiceNow product overview ↗").href = d.url;
     }
-    list(group, cases);
+    if (agents) {
+      for (const c of cases)
+        button(group, "Show in map · " + c.title, () => explore(c, d.name));
+    } else list(group, cases);
   }
 }
 function questions(c) {
@@ -456,6 +460,7 @@ function workspace(c) {
     panel.replaceChildren();
     const [title, items] = plan.sections[i];
     node(panel, "h2", title);
+    if (title === "Agents") caseMap(panel, c, plan);
     for (const item of items)
       if (item === c.domain.url)
         node(panel, "a", "ServiceNow product reference ↗").href = item;
@@ -467,7 +472,7 @@ function workspace(c) {
       else if (item === c.reference?.url)
         node(panel, "a", c.reference.title + " ↗").href = item;
       else node(panel, "p", item);
-    if (i === 0 || i === 1) {
+    if (title !== "Agents" && (i === 0 || i === 1)) {
       const flow = node(panel, "div", "", "planFlow");
       drawSankey(
         flow,

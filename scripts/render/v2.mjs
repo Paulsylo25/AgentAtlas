@@ -133,6 +133,7 @@ ${read("assets/js/impact.mjs")}
 ${read("assets/js/assist-ui.js")}
 ${read("assets/js/custom-case.js")}
 ${read("assets/js/guide.js")}
+${read("assets/js/agent-map.js")}
 ${read("assets/js/v2.js")}
 ${read("assets/js/welcome.js")}
 </script></body></html>`;
