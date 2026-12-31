@@ -1,0 +1,1277 @@
+{
+  "reviewed": "2026-12-31",
+  "roles": {
+    "access": [
+      "Access verifier",
+      "Limit records to the approved user and purpose."
+    ],
+    "source": [
+      "Evidence checker",
+      "Verify record owner, freshness and conflicts."
+    ],
+    "route": [
+      "Routing assistant",
+      "Suggest an authorized team and explain why."
+    ],
+    "draft": [
+      "Draft writer",
+      "Use approved facts and cite the underlying record."
+    ],
+    "tasks": [
+      "Task coordinator",
+      "Check for duplicate tasks before proposing work."
+    ],
+    "review": [
+      "Review coordinator",
+      "Collect exceptions for a named human reviewer."
+    ],
+    "impact": [
+      "Impact analyst",
+      "Trace affected services using verified relationships."
+    ],
+    "redact": [
+      "Privacy filter",
+      "Remove identifiers before processing. Stop if masking fails."
+    ],
+    "intentVoice": [
+      "Speech intent router",
+      "Confirm the caller’s intent in a short question. Offer a human at any point."
+    ],
+    "caller": [
+      "Caller verification coordinator",
+      "Use an approved authentication service. Caller ID alone is insufficient. Never ask for a password or one-time code."
+    ],
+    "handover": [
+      "Live transfer coordinator",
+      "Pass only permitted context to the receiving queue. Confirm transfer or offer a fallback."
+    ]
+  },
+  "domains": {
+    "ITSM": {
+      "name": "IT Service Management",
+      "url": "https://www.servicenow.com/products/itsm.html",
+      "owner": "Service desk lead",
+      "question": "Where does the request start?",
+      "options": [
+        [
+          "Employee portal",
+          "Use the authenticated request and confirm the selected service."
+        ],
+        [
+          "Monitoring event",
+          "Correlate the alert with a service before opening a ticket."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "assign",
+          "title": "Route an incident",
+          "aliases": [
+            "incident assignment",
+            "route a ticket",
+            "incident routing",
+            "predictive intelligence"
+          ],
+          "capability": "Incident Management · Predictive Intelligence",
+          "input": "Incident description and reviewed group history",
+          "action": "Suggest the assignment group with supporting examples",
+          "test": "Compare reassignment rate with manual triage",
+          "specialist": "Incident routing advisor",
+          "pattern": "triage",
+          "discovery": {
+            "question": "Which intake channel supplies records?",
+            "options": [
+              [
+                "Service portal",
+                "Use authenticated incident records and confirm the selected service."
+              ],
+              [
+                "Email",
+                "Verify sender and redact attachments before using any message content."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "fix",
+          "title": "Find a fix faster",
+          "aliases": [
+            "vpn troubleshooting",
+            "knowledge search",
+            "resolve VPN issues"
+          ],
+          "capability": "Knowledge Management · AI Search",
+          "input": "Incident symptoms and permitted articles",
+          "action": "Rank fixes and cite relevant articles",
+          "test": "Reject fixes based on obsolete articles",
+          "specialist": "Knowledge assistant",
+          "pattern": "knowledge",
+          "discovery": {
+            "question": "Which intake channel supplies records?",
+            "options": [
+              [
+                "Service portal",
+                "Use authenticated incident records and confirm the selected service."
+              ],
+              [
+                "Email",
+                "Verify sender and redact attachments before using any message content."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "summary",
+          "title": "Summarize an incident",
+          "aliases": [
+            "incident summary",
+            "shift handoff",
+            "summarize a handoff"
+          ],
+          "capability": "Now Assist for ITSM",
+          "input": "Visible work notes and incident timeline",
+          "action": "Draft a handoff with open actions",
+          "test": "Check for omitted blockers",
+          "specialist": "Incident summarizer",
+          "pattern": "draft",
+          "discovery": {
+            "question": "Which intake channel supplies records?",
+            "options": [
+              [
+                "Service portal",
+                "Use authenticated incident records and confirm the selected service."
+              ],
+              [
+                "Email",
+                "Verify sender and redact attachments before using any message content."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "notes",
+          "title": "Draft resolution notes",
+          "aliases": [
+            "close a ticket",
+            "closure notes"
+          ],
+          "capability": "Incident Management",
+          "input": "Verified fix and test result",
+          "action": "Draft closure notes for analyst approval",
+          "test": "Reject closure without recovery evidence",
+          "specialist": "Resolution writer",
+          "pattern": "draft",
+          "discovery": {
+            "question": "Which intake channel supplies records?",
+            "options": [
+              [
+                "Service portal",
+                "Use authenticated incident records and confirm the selected service."
+              ],
+              [
+                "Email",
+                "Verify sender and redact attachments before using any message content."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "major",
+          "title": "Draft major incident communications",
+          "aliases": [
+            "major incident communication",
+            "outage updates",
+            "outage communications"
+          ],
+          "capability": "Major Incident Management",
+          "input": "Confirmed impact, timeline and audience",
+          "action": "Draft an update for the incident manager without guessing recovery time",
+          "test": "Reject unverified recovery times",
+          "specialist": "Outage communications assistant",
+          "pattern": "draft",
+          "discovery": {
+            "question": "Who receives updates?",
+            "options": [
+              [
+                "Employees",
+                "Draft a status notice without internal diagnostics."
+              ],
+              [
+                "Internal responders",
+                "Include the incident timeline, next action and incident owner."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "change",
+          "title": "Review change risk",
+          "aliases": [
+            "change approvals",
+            "change risk assessment",
+            "approve a change"
+          ],
+          "capability": "Change Management · CMDB",
+          "input": "Change window, affected services and rollback plan",
+          "action": "Highlight conflicts for the change authority",
+          "test": "Escalate missing rollback plans",
+          "specialist": "Change risk advisor",
+          "pattern": "analysis",
+          "discovery": {
+            "question": "Which change path applies?",
+            "options": [
+              [
+                "Normal change",
+                "Collect impact evidence and send the change to its designated authority."
+              ],
+              [
+                "Emergency change",
+                "Confirm emergency authority and record the follow-up review."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "problem",
+          "title": "Identify recurring incidents",
+          "aliases": [
+            "problem identification",
+            "root cause analysis"
+          ],
+          "capability": "Problem Management",
+          "input": "Linked incidents and verified symptoms",
+          "action": "Cluster repeat failures for investigation",
+          "test": "Check clusters against known problem records",
+          "specialist": "Problem analyst",
+          "pattern": "analysis",
+          "discovery": {
+            "question": "Which intake channel supplies records?",
+            "options": [
+              [
+                "Service portal",
+                "Use authenticated incident records and confirm the selected service."
+              ],
+              [
+                "Email",
+                "Verify sender and redact attachments before using any message content."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "laptop",
+          "title": "Request a laptop",
+          "aliases": [
+            "laptop request",
+            "order laptop",
+            "catalog item for a laptop"
+          ],
+          "capability": "Service Catalog · Request Management",
+          "input": "Approved model list, requester and cost center",
+          "action": "Propose an item and route to the budget owner before fulfillment",
+          "test": "Check for duplicate orders and delivery confirmation",
+          "specialist": "Laptop fulfillment coordinator",
+          "pattern": "coordination",
+          "discovery": {
+            "question": "How is the laptop fulfilled?",
+            "options": [
+              [
+                "Existing stock",
+                "Check stock and assignment records before reserving a device."
+              ],
+              [
+                "Procurement",
+                "Route a purchase request for budget approval before ordering."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "sla",
+          "title": "Flag SLA breaches",
+          "aliases": [
+            "sla breach",
+            "service level agreement"
+          ],
+          "capability": "Service Level Management",
+          "input": "Active SLA timers and pause rules",
+          "action": "Explain imminent breaches to the queue owner",
+          "test": "Exclude paused timers",
+          "specialist": "SLA monitor",
+          "pattern": "analysis",
+          "discovery": {
+            "question": "Which intake channel supplies records?",
+            "options": [
+              [
+                "Service portal",
+                "Use authenticated incident records and confirm the selected service."
+              ],
+              [
+                "Email",
+                "Verify sender and redact attachments before using any message content."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "sap",
+          "title": "Reset an SAP password",
+          "aliases": [
+            "sap password reset",
+            "forgot sap password",
+            "reset SAP credentials"
+          ],
+          "capability": "Password Reset",
+          "input": "Account owner and verification outcome only",
+          "action": "Route eligible users to the approved recovery service",
+          "test": "Never count a redirect as a successful reset",
+          "specialist": "Recovery coordinator",
+          "pattern": "private"
+        }
+      ]
+    },
+    "HRSD": {
+      "name": "HR Service Delivery",
+      "url": "https://www.servicenow.com/products/hr-service-delivery.html",
+      "owner": "HR service owner",
+      "question": "Which system confirms employee events?",
+      "options": [
+        [
+          "Workday",
+          "Validate an approved Workday event feed and employee identifier mapping."
+        ],
+        [
+          "ServiceNow HR record",
+          "Verify HR profile access and the effective date before creating tasks."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "hire",
+          "title": "Onboard a new employee",
+          "aliases": [
+            "employee onboarding",
+            "new hire",
+            "onboarding",
+            "onboard",
+            "joiner"
+          ],
+          "capability": "Lifecycle Events · HR case management",
+          "input": "Approved hire event, start date and manager",
+          "action": "Coordinate HR, IT and facilities tasks and collect completion evidence",
+          "test": "Replay a withdrawn hire and confirm no access is granted",
+          "specialist": "Onboarding coordinator",
+          "pattern": "coordination"
+        },
+        {
+          "id": "exit",
+          "title": "Offboard an employee",
+          "aliases": [
+            "offboarding",
+            "offboard",
+            "leaver"
+          ],
+          "capability": "Lifecycle Events",
+          "input": "Authorized departure date and assigned assets",
+          "action": "Prepare revocation and asset return tasks for owner approval",
+          "test": "Test cancelled departures",
+          "specialist": "Offboarding coordinator",
+          "pattern": "coordination"
+        },
+        {
+          "id": "hrroute",
+          "title": "Route HR cases",
+          "aliases": [
+            "hr case routing",
+            "assign HR cases",
+            "HR classification",
+            "route HR case"
+          ],
+          "capability": "HR Case Management",
+          "input": "Redacted request and HR service taxonomy",
+          "action": "Propose the authorized HR queue without exposing case details",
+          "test": "Reject routing to an unrestricted IT queue",
+          "specialist": "HR case router",
+          "pattern": "triage",
+          "discovery": {
+            "question": "Where does the HR question arrive?",
+            "options": [
+              [
+                "Employee Center",
+                "Verify the authenticated employee and limit case visibility."
+              ],
+              [
+                "HR inbox",
+                "Confirm sender identity and redact attachments before routing."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "hrsummary",
+          "title": "Summarize an HR case",
+          "aliases": [
+            "HR case summary",
+            "summarize HR cases"
+          ],
+          "capability": "HR Case Management",
+          "input": "Permitted HR case notes",
+          "action": "Draft a restricted summary for the assigned HR specialist",
+          "test": "Exclude restricted attachments",
+          "specialist": "HR case summarizer",
+          "pattern": "private",
+          "discovery": {
+            "question": "Where does the HR question arrive?",
+            "options": [
+              [
+                "Employee Center",
+                "Verify the authenticated employee and limit case visibility."
+              ],
+              [
+                "HR inbox",
+                "Confirm sender identity and redact attachments before routing."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "leave",
+          "title": "Answer HR policy questions",
+          "aliases": [
+            "leave policy",
+            "HR policy",
+            "benefits policy"
+          ],
+          "capability": "HR Knowledge Management",
+          "input": "Region and current published policy",
+          "action": "Cite the correct article and refer personal eligibility decisions to HR",
+          "test": "Check conflicting regional policies",
+          "specialist": "HR policy guide",
+          "pattern": "knowledge",
+          "discovery": {
+            "question": "Where does the HR question arrive?",
+            "options": [
+              [
+                "Employee Center",
+                "Verify the authenticated employee and limit case visibility."
+              ],
+              [
+                "HR inbox",
+                "Confirm sender identity and redact attachments before routing."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pay",
+          "title": "Triage payroll queries",
+          "aliases": [
+            "payroll issue",
+            "payslip",
+            "payroll queries"
+          ],
+          "capability": "HR Case Management",
+          "input": "Issue category and payroll region",
+          "action": "Route a private case without collecting bank details",
+          "test": "Verify queue isolation",
+          "specialist": "Payroll triage assistant",
+          "pattern": "triage",
+          "discovery": {
+            "question": "Where does the HR question arrive?",
+            "options": [
+              [
+                "Employee Center",
+                "Verify the authenticated employee and limit case visibility."
+              ],
+              [
+                "HR inbox",
+                "Confirm sender identity and redact attachments before routing."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "letter",
+          "title": "Request employment verification",
+          "aliases": [
+            "employment letter",
+            "proof of employment"
+          ],
+          "capability": "HR service catalog",
+          "input": "Approved letter type and verified requester",
+          "action": "Prepare a letter request for HR approval",
+          "test": "Reject unsupported disclosure requests",
+          "specialist": "Letter request coordinator",
+          "pattern": "draft",
+          "discovery": {
+            "question": "Where does the HR question arrive?",
+            "options": [
+              [
+                "Employee Center",
+                "Verify the authenticated employee and limit case visibility."
+              ],
+              [
+                "HR inbox",
+                "Confirm sender identity and redact attachments before routing."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "move",
+          "title": "Coordinate employee transfers",
+          "aliases": [
+            "internal transfer",
+            "department transfer"
+          ],
+          "capability": "Lifecycle Events",
+          "input": "Confirmed department change and effective date",
+          "action": "Propose manager and entitlement reviews",
+          "test": "Check old permissions are reviewed",
+          "specialist": "Transfer coordinator",
+          "pattern": "coordination"
+        }
+      ]
+    },
+    "CSM": {
+      "name": "Customer Service Management",
+      "url": "https://www.servicenow.com/products/customer-service-management.html",
+      "owner": "Customer service manager",
+      "question": "Who needs help?",
+      "options": [
+        [
+          "Business account",
+          "Check account contact permissions and service contract."
+        ],
+        [
+          "Consumer",
+          "Verify the individual and isolate their case history."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "case",
+          "title": "Classify customer cases",
+          "aliases": [
+            "customer case routing",
+            "customer triage"
+          ],
+          "capability": "Case Management",
+          "input": "Case description and service taxonomy",
+          "action": "Suggest category and queue",
+          "test": "Measure rejected assignments",
+          "specialist": "Case classifier",
+          "pattern": "triage"
+        },
+        {
+          "id": "entitle",
+          "title": "Verify customer entitlement",
+          "aliases": [
+            "entitlement verification",
+            "contract eligibility"
+          ],
+          "capability": "Entitlement Management",
+          "input": "Account, product and contract dates",
+          "action": "Explain matching coverage to the case owner",
+          "test": "Flag expired contracts",
+          "specialist": "Coverage verifier",
+          "pattern": "knowledge"
+        },
+        {
+          "id": "escalate",
+          "title": "Escalate a customer case",
+          "aliases": [
+            "customer escalation",
+            "escalate customer complaint"
+          ],
+          "capability": "Case Management",
+          "input": "Case age and verified commitments",
+          "action": "Prepare an escalation brief",
+          "test": "Confirm escalation owner",
+          "specialist": "Escalation coordinator",
+          "pattern": "coordination"
+        },
+        {
+          "id": "reply",
+          "title": "Draft a customer reply",
+          "aliases": [
+            "customer response",
+            "case response"
+          ],
+          "capability": "Case Management",
+          "input": "Customer-visible notes and approved solution",
+          "action": "Draft a reply with evidence",
+          "test": "Exclude internal notes",
+          "specialist": "Response writer",
+          "pattern": "draft"
+        },
+        {
+          "id": "status",
+          "title": "Check customer case status",
+          "aliases": [
+            "customer status",
+            "track customer case"
+          ],
+          "capability": "Customer portal",
+          "input": "Verified contact and case reference",
+          "action": "Summarize the last public update",
+          "test": "Reject cross-account access",
+          "specialist": "Case status guide",
+          "pattern": "knowledge"
+        },
+        {
+          "id": "return",
+          "title": "Review a product return",
+          "aliases": [
+            "return request",
+            "refund request"
+          ],
+          "capability": "Case Management",
+          "input": "Order reference and return policy",
+          "action": "Prepare a recommendation for the returns team",
+          "test": "Require approval before any credit",
+          "specialist": "Returns advisor",
+          "pattern": "analysis"
+        }
+      ]
+    },
+    "ITOM": {
+      "name": "IT Operations Management",
+      "url": "https://www.servicenow.com/products/it-operations-management.html",
+      "owner": "Operations lead",
+      "question": "What is the event source?",
+      "options": [
+        [
+          "Monitoring platform",
+          "Check connector permissions, timestamps and deduplication keys."
+        ],
+        [
+          "ServiceNow alerts",
+          "Check alert freshness and configuration item links."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "alerts",
+          "title": "Correlate alerts",
+          "aliases": [
+            "alert correlation",
+            "alert noise"
+          ],
+          "capability": "Event Management",
+          "input": "Alert timestamps and affected items",
+          "action": "Suggest related alerts for review",
+          "test": "Check false groupings",
+          "specialist": "Alert correlator",
+          "pattern": "analysis"
+        },
+        {
+          "id": "enrich",
+          "title": "Enrich an event",
+          "aliases": [
+            "event enrichment",
+            "alert enrichment"
+          ],
+          "capability": "Event Management",
+          "input": "Event and service owner mapping",
+          "action": "Attach relevant service context",
+          "test": "Flag missing owners",
+          "specialist": "Event enrichment assistant",
+          "pattern": "triage"
+        },
+        {
+          "id": "remedy",
+          "title": "Recommend remediation",
+          "aliases": [
+            "remediation recommendation",
+            "runbook recommendation"
+          ],
+          "capability": "Event Management",
+          "input": "Approved runbook and alert signatures",
+          "action": "Suggest a runbook without executing it",
+          "test": "Reject outdated runbooks",
+          "specialist": "Runbook advisor",
+          "pattern": "knowledge"
+        },
+        {
+          "id": "health",
+          "title": "Assess service health",
+          "aliases": [
+            "service degradation",
+            "service health"
+          ],
+          "capability": "Service Mapping",
+          "input": "Topology and current alerts",
+          "action": "Summarize affected dependencies",
+          "test": "Test stale topology",
+          "specialist": "Service health analyst",
+          "pattern": "analysis"
+        },
+        {
+          "id": "discover",
+          "title": "Investigate discovery gaps",
+          "aliases": [
+            "discovery failures",
+            "missing CI"
+          ],
+          "capability": "Discovery",
+          "input": "Discovery schedule and sanitized errors",
+          "action": "Identify missing coverage for review",
+          "test": "Check intentional exclusions",
+          "specialist": "Discovery analyst",
+          "pattern": "analysis"
+        },
+        {
+          "id": "impact",
+          "title": "Map outage impact",
+          "aliases": [
+            "blast radius",
+            "outage impact"
+          ],
+          "capability": "Service Mapping",
+          "input": "Affected items and service map",
+          "action": "List potentially affected services",
+          "test": "Validate against incident evidence",
+          "specialist": "Outage impact analyst",
+          "pattern": "analysis"
+        }
+      ]
+    },
+    "ITAM": {
+      "name": "IT Asset Management",
+      "url": "https://www.servicenow.com/products/it-asset-management.html",
+      "owner": "Asset manager",
+      "question": "Which inventory is authoritative?",
+      "options": [
+        [
+          "Asset register",
+          "Match asset tags to verified ownership."
+        ],
+        [
+          "External inventory",
+          "Reconcile identifiers against an approved inventory snapshot."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "allocate",
+          "title": "Allocate hardware",
+          "aliases": [
+            "asset allocation",
+            "hardware allocation"
+          ],
+          "capability": "Hardware Asset Management",
+          "input": "Stock and approved demand",
+          "action": "Suggest an available asset",
+          "test": "Reject reserved stock",
+          "specialist": "Asset allocator",
+          "pattern": "coordination"
+        },
+        {
+          "id": "license",
+          "title": "Reclaim software licenses",
+          "aliases": [
+            "license reclamation",
+            "unused licenses"
+          ],
+          "capability": "Software Asset Management",
+          "input": "Usage window and entitlements",
+          "action": "Flag unused licenses for owner review",
+          "test": "Exclude protected subscriptions",
+          "specialist": "License review assistant",
+          "pattern": "analysis"
+        },
+        {
+          "id": "refresh",
+          "title": "Plan a hardware refresh",
+          "aliases": [
+            "device refresh",
+            "laptop replacement"
+          ],
+          "capability": "Hardware Asset Management",
+          "input": "Device age and support dates",
+          "action": "Propose replacement priorities",
+          "test": "Check warranty exceptions",
+          "specialist": "Refresh planner",
+          "pattern": "analysis"
+        },
+        {
+          "id": "retire",
+          "title": "Retire an asset",
+          "aliases": [
+            "asset retirement",
+            "device disposal"
+          ],
+          "capability": "Hardware Asset Management",
+          "input": "Asset identity and disposal evidence",
+          "action": "Prepare a retirement checklist",
+          "test": "Require disposal signoff",
+          "specialist": "Retirement coordinator",
+          "pattern": "coordination"
+        },
+        {
+          "id": "audit",
+          "title": "Reconcile asset inventory",
+          "aliases": [
+            "inventory reconciliation",
+            "asset audit"
+          ],
+          "capability": "Asset Management",
+          "input": "Inventory and assignment records",
+          "action": "Flag unmatched assets",
+          "test": "Check duplicate serial numbers",
+          "specialist": "Inventory reconciler",
+          "pattern": "analysis"
+        }
+      ]
+    },
+    "EX": {
+      "name": "Employee Experience",
+      "url": "https://www.servicenow.com/products/employee-center.html",
+      "owner": "Portal owner",
+      "question": "Which experience needs improvement?",
+      "options": [
+        [
+          "Employee Center",
+          "Test with an employee account and check accessible links."
+        ],
+        [
+          "Virtual Agent",
+          "Validate the conversation handoff and a human support route."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "portal",
+          "title": "Improve portal search",
+          "aliases": [
+            "employee center search",
+            "find a form",
+            "portal search"
+          ],
+          "capability": "Employee Center · AI Search",
+          "input": "Search intent and visible catalog entries",
+          "action": "Recommend the best permitted form",
+          "test": "Measure unsuccessful searches",
+          "specialist": "Portal search guide",
+          "pattern": "knowledge"
+        },
+        {
+          "id": "tracking",
+          "title": "Track a service request",
+          "aliases": [
+            "request status",
+            "ticket status"
+          ],
+          "capability": "Employee Center",
+          "input": "Authenticated user and request number",
+          "action": "Show the latest visible milestone",
+          "test": "Verify requester ownership",
+          "specialist": "Request tracker",
+          "pattern": "knowledge"
+        },
+        {
+          "id": "feedback",
+          "title": "Analyze user feedback",
+          "aliases": [
+            "survey comments",
+            "employee feedback",
+            "ux feedback"
+          ],
+          "capability": "Employee Center",
+          "input": "Approved anonymized feedback export",
+          "action": "Group themes without profiling employees",
+          "test": "Suppress identifying comments",
+          "specialist": "Feedback analyst",
+          "pattern": "private"
+        },
+        {
+          "id": "chat",
+          "title": "Guide employees in Virtual Agent",
+          "aliases": [
+            "virtual agent for employee center",
+            "employee chatbot"
+          ],
+          "capability": "Virtual Agent",
+          "input": "Approved topics and support contacts",
+          "action": "Recommend a topic and offer a human handoff",
+          "test": "Test ambiguous questions",
+          "specialist": "Conversation guide",
+          "pattern": "knowledge"
+        },
+        {
+          "id": "personal",
+          "title": "Personalize employee guidance",
+          "aliases": [
+            "personalized assistance",
+            "employee recommendations"
+          ],
+          "capability": "Employee Center",
+          "input": "Permitted audience criteria and content",
+          "action": "Recommend relevant resources",
+          "test": "Exclude restricted articles",
+          "specialist": "Employee resource guide",
+          "pattern": "knowledge"
+        }
+      ]
+    },
+    "SecOps": {
+      "name": "Security Operations",
+      "url": "https://www.servicenow.com/products/security-operations.html",
+      "owner": "Security incident lead",
+      "question": "Which evidence is available?",
+      "options": [
+        [
+          "Reviewed security records",
+          "Restrict access to the incident team."
+        ],
+        [
+          "Approved scanner export",
+          "Use a sanitized read-only snapshot."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "security",
+          "title": "Enrich a security incident",
+          "aliases": [
+            "security incident enrichment",
+            "security triage"
+          ],
+          "capability": "Security Incident Response",
+          "input": "Authorized incident summary and asset owner",
+          "action": "Prepare a context brief",
+          "test": "Exclude restricted evidence",
+          "specialist": "Security case analyst",
+          "pattern": "private"
+        },
+        {
+          "id": "vuln",
+          "title": "Prioritize vulnerability records",
+          "aliases": [
+            "vulnerability prioritization",
+            "prioritize vulnerabilities"
+          ],
+          "capability": "Vulnerability Response",
+          "input": "Existing findings and business criticality",
+          "action": "Propose an owner review order",
+          "test": "Verify critical services are represented",
+          "specialist": "Remediation priority advisor",
+          "pattern": "analysis",
+          "discovery": {
+            "question": "Where are the findings recorded?",
+            "options": [
+              [
+                "Vulnerability Response",
+                "Confirm assignment and remediation state."
+              ],
+              [
+                "Approved scanner export",
+                "Validate the snapshot date and record mappings."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "exception",
+          "title": "Review security exceptions",
+          "aliases": [
+            "security exception",
+            "security waiver"
+          ],
+          "capability": "Vulnerability Response",
+          "input": "Exception dates and approvals",
+          "action": "Identify overdue decisions",
+          "test": "Prevent automatic extensions",
+          "specialist": "Exception reviewer",
+          "pattern": "analysis",
+          "discovery": {
+            "question": "Where are the findings recorded?",
+            "options": [
+              [
+                "Vulnerability Response",
+                "Confirm assignment and remediation state."
+              ],
+              [
+                "Approved scanner export",
+                "Validate the snapshot date and record mappings."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "sechandoff",
+          "title": "Summarize security handoffs",
+          "aliases": [
+            "security handover",
+            "SOC handoff"
+          ],
+          "capability": "Security Incident Response",
+          "input": "Approved incident timeline",
+          "action": "Draft pending actions for the next shift",
+          "test": "Check evidence references",
+          "specialist": "SOC handoff assistant",
+          "pattern": "draft"
+        }
+      ]
+    },
+    "IRM": {
+      "name": "Integrated Risk Management",
+      "url": "https://www.servicenow.com/products/integrated-risk-management.html",
+      "owner": "Control owner",
+      "question": "Who supplies evidence?",
+      "options": [
+        [
+          "Control owner",
+          "Require documented collection date and provenance."
+        ],
+        [
+          "External auditor",
+          "Use only approved redacted evidence packages."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "evidence",
+          "title": "Collect control evidence",
+          "aliases": [
+            "evidence collection",
+            "audit evidence"
+          ],
+          "capability": "Policy and Compliance Management",
+          "input": "Control requirements and evidence register",
+          "action": "Identify missing evidence",
+          "test": "Reject expired evidence",
+          "specialist": "Control evidence collector",
+          "pattern": "analysis"
+        },
+        {
+          "id": "risk",
+          "title": "Assess compliance gaps",
+          "aliases": [
+            "compliance assessment",
+            "compliance gap"
+          ],
+          "capability": "Policy and Compliance Management",
+          "input": "Approved obligations and control mapping",
+          "action": "Draft a gap report for validation",
+          "test": "Verify every claim has a source",
+          "specialist": "Compliance gap analyst",
+          "pattern": "analysis"
+        },
+        {
+          "id": "riskreview",
+          "title": "Review risk exceptions",
+          "aliases": [
+            "risk exception",
+            "risk acceptance"
+          ],
+          "capability": "Risk Management",
+          "input": "Risk register and expiry dates",
+          "action": "Prepare a renewal review",
+          "test": "Require accountable owner signoff",
+          "specialist": "Risk review coordinator",
+          "pattern": "coordination"
+        }
+      ]
+    },
+    "App": {
+      "name": "App Engine",
+      "url": "https://www.servicenow.com/products/now-platform-app-engine.html",
+      "owner": "Application owner",
+      "question": "Where will the workflow run?",
+      "options": [
+        [
+          "New scoped application",
+          "Agree on a data model and roles before prototyping."
+        ],
+        [
+          "Existing application",
+          "Check current permissions and regression tests."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "custom",
+          "title": "Design a custom workflow",
+          "aliases": [
+            "app engine workflow",
+            "custom app"
+          ],
+          "capability": "App Engine",
+          "input": "Process steps and approval rules",
+          "action": "Draft a workflow design",
+          "test": "Exercise rejected approvals",
+          "specialist": "Workflow designer",
+          "pattern": "draft"
+        },
+        {
+          "id": "docs",
+          "title": "Process incoming documents",
+          "aliases": [
+            "document processing",
+            "document intake"
+          ],
+          "capability": "App Engine",
+          "input": "Authorized samples and target fields",
+          "action": "Propose extracted fields for human validation",
+          "test": "Measure field accuracy",
+          "specialist": "Document intake assistant",
+          "pattern": "private"
+        },
+        {
+          "id": "form",
+          "title": "Build a request form",
+          "aliases": [
+            "custom form",
+            "form design"
+          ],
+          "capability": "App Engine",
+          "input": "Required fields and role matrix",
+          "action": "Draft form rules and review steps",
+          "test": "Test field visibility for each role",
+          "specialist": "Form designer",
+          "pattern": "draft"
+        }
+      ]
+    },
+    "Voice": {
+      "name": "Voicebots",
+      "owner": "Contact center lead",
+      "url": "https://www.servicenow.com/docs/r/intelligent-experiences/deploy-ai-agents-for-voice.html",
+      "question": "How will calls reach the voicebot?",
+      "options": [
+        [
+          "Existing contact center",
+          "Verify provider compatibility, call routing and live queue transfer with your telephony team."
+        ],
+        [
+          "New phone channel",
+          "Confirm number provisioning, supported telephony provider and a staffed fallback queue before testing."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "voiceit",
+          "title": "Service desk voicebot",
+          "aliases": [
+            "IT voicebot",
+            "incident voicebot",
+            "voicebot for ITSM",
+            "voice incident intake"
+          ],
+          "capability": "ITSM · Incident Management",
+          "input": "Verified caller, affected service and symptoms",
+          "action": "Read back a short incident summary and request confirmation before submitting a ticket",
+          "test": "Check repeat calls do not create duplicate incidents",
+          "specialist": "Voice incident intake assistant",
+          "pattern": "voice"
+        },
+        {
+          "id": "voicehr",
+          "title": "HR voicebot",
+          "aliases": [
+            "HRSD voicebot",
+            "employee voicebot",
+            "HR phone assistant"
+          ],
+          "capability": "HRSD · HR Case Management",
+          "input": "Permitted HR topics and current policy articles",
+          "action": "Answer general policy questions and offer a private HR handoff for personal matters",
+          "test": "Prevent disclosure of personal HR records",
+          "specialist": "HR phone guide",
+          "pattern": "voice"
+        },
+        {
+          "id": "voicecase",
+          "title": "Customer service voicebot",
+          "aliases": [
+            "CSM voicebot",
+            "customer voicebot",
+            "case status voicebot"
+          ],
+          "capability": "CSM · Case Management",
+          "input": "Verified contact and permitted case updates",
+          "action": "Read the latest customer-visible update only after verification",
+          "test": "Reject cross-account disclosure",
+          "specialist": "Customer case voice assistant",
+          "pattern": "voice"
+        },
+        {
+          "id": "voicereset",
+          "title": "Password reset voicebot",
+          "aliases": [
+            "SAP voicebot",
+            "voice password reset",
+            "account unlock voicebot"
+          ],
+          "capability": "Password Reset",
+          "input": "Identity provider and verified recovery channel",
+          "action": "Guide the caller to approved self-service recovery without collecting secrets",
+          "test": "Never speak passwords or treat referral as recovery",
+          "specialist": "Recovery voice guide",
+          "pattern": "voice"
+        },
+        {
+          "id": "voiceoutage",
+          "title": "Outage voicebot",
+          "aliases": [
+            "outage hotline",
+            "major incident voicebot",
+            "voice outage updates"
+          ],
+          "capability": "ITSM · Major Incident Management",
+          "input": "Approved public incident message and expiry time",
+          "action": "Read the latest approved message and offer live support",
+          "test": "Refuse expired notices and unverified recovery times",
+          "specialist": "Outage hotline assistant",
+          "pattern": "voice"
+        }
+      ]
+    }
+  },
+  "patterns": {
+    "triage": [
+      "Classification and routing",
+      "access",
+      "source",
+      "route"
+    ],
+    "draft": [
+      "Evidence-based drafting",
+      "access",
+      "source",
+      "draft"
+    ],
+    "coordination": [
+      "Approval-gated orchestration",
+      "access",
+      "tasks",
+      "review"
+    ],
+    "knowledge": [
+      "Permission-aware retrieval",
+      "access",
+      "source",
+      "review"
+    ],
+    "analysis": [
+      "Impact analysis",
+      "source",
+      "impact",
+      "review"
+    ],
+    "private": [
+      "Restricted case handling",
+      "access",
+      "redact",
+      "review"
+    ],
+    "voice": [
+      "Conversational intake with human handoff",
+      "intentVoice",
+      "caller",
+      "handover"
+    ]
+  }
+}

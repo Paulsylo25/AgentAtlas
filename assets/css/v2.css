@@ -1,0 +1,390 @@
+.v2 {
+  background: #f7f9fc;
+  color: var(--aa-ink);
+  font: 16px/1.55 system-ui;
+  margin: 0;
+}
+.v2 nav,
+.v2 main,
+.v2 footer {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+.v2 header {
+  background: white;
+  border-bottom: 1px solid #dce3ec;
+}
+.v2 nav {
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+}
+.v2 nav a {
+  font-size: 14px;
+  color: var(--aa-ink);
+}
+.v2 .wordmark {
+  font: bold 23px system-ui;
+  letter-spacing: -1px;
+  margin-right: auto;
+  color: var(--aa-blue);
+}
+.v2 .wordmark small,
+.v2 .eyeline,
+.v2 .domains small {
+  color: var(--aa-teal);
+  font: bold 13px system-ui;
+  letter-spacing: 0.05em;
+}
+.v2 main {
+  padding: 52px 0;
+  min-height: 75vh;
+  overflow-wrap: anywhere;
+}
+.v2 h1,
+.v2 h2,
+.v2 h3 {
+  color: var(--aa-ink);
+  font-family: system-ui;
+  max-width: none;
+  letter-spacing: -0.035em;
+}
+.v2 h1 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  margin: 14px 0;
+  line-height: 1.08;
+}
+.v2 h2 {
+  font-size: 24px;
+  margin: 32px 0 16px;
+}
+.v2 .intro {
+  font-size: 18px;
+  max-width: 75ch;
+  color: #47536a;
+}
+.v2 .panel,
+.v2 .promptBox,
+.v2 button {
+  background: white;
+  border: 1px solid #c8d3e0;
+  border-radius: 14px;
+  padding: clamp(16px, 3vw, 32px);
+  margin: 16px 0;
+}
+.v2 button {
+  color: var(--aa-ink);
+  padding: 10px 15px;
+  font: 600 15px/1.4 system-ui;
+  cursor: pointer;
+  margin: 0;
+  text-align: left;
+}
+.v2 button:hover,
+.v2 button[aria-pressed="true"],
+.v2 button.primary {
+  background: var(--aa-blue);
+  color: white;
+}
+.v2 .buttons,
+.v2 .resume {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.v2 .resume {
+  background: #e4f3f0;
+  border-left: 4px solid var(--aa-teal);
+  padding: 14px 20px;
+}
+.v2 label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.v2 :is(input, textarea, select) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  background: white;
+  color: var(--aa-ink);
+  border: 1px solid #738198;
+  border-radius: 9px;
+  font: 400 16px/1.45 system-ui;
+  padding: 12px;
+  margin: 6px 0;
+}
+.v2 input[type="checkbox"] {
+  display: inline;
+  width: auto;
+  margin-right: 10px;
+}
+.v2 fieldset {
+  min-width: 0;
+  margin: 15px 0;
+}
+.v2 .domains,
+.v2 .choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.v2 .domains button {
+  display: grid;
+  gap: 8px;
+  padding: 22px;
+  border-top: 4px solid var(--aa-teal);
+}
+.v2 .domains button:hover {
+  color: var(--aa-ink);
+  background: #e4f3f0;
+}
+.v2 .domains strong {
+  font-size: 19px;
+}
+.v2 .domains span {
+  font-weight: 400;
+}
+.v2 .panel h2 {
+  margin-top: 0;
+}
+.v2 summary {
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--aa-teal);
+}
+.v2 .planFlow .cards button {
+  padding: 6px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.2;
+  background: var(--soft);
+  color: var(--tone);
+}
+.v2 .planFlow .cards button[aria-pressed="true"] {
+  background: var(--tone);
+  color: white;
+}
+.v2 .planFlow .cards span {
+  display: block;
+}
+.v2 :focus-visible {
+  outline: 3px solid var(--aa-teal);
+  outline-offset: 3px;
+}
+.v2 footer {
+  padding: 24px 0;
+}
+@media (max-width: 650px) {
+  .v2 nav {
+    gap: 12px;
+  }
+  .v2 .wordmark {
+    width: 100%;
+  }
+  .v2 main {
+    padding: 24px 0;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+.v2 nav {
+  display: flex;
+  align-items: center;
+}
+.v2 nav a {
+  text-decoration: none;
+  font-weight: 600;
+}
+.v2 nav a[aria-current] {
+  color: var(--aa-blue);
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.v2 .wordmark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.v2 .wordmark small {
+  background: #e4f3f0;
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+.v2 h1 {
+  font-weight: 760;
+}
+.v2 a {
+  color: var(--aa-blue);
+}
+.v2 .promptBox {
+  box-shadow: 0 8px 35px #1b23330a;
+  border-left: 5px solid var(--aa-teal);
+}
+.v2 .promptBox .buttons {
+  margin-bottom: 0;
+}
+.v2 .domains button {
+  background: linear-gradient(130deg, #fff 65%, #eef7f6);
+  position: relative;
+}
+.v2 .domains button:nth-child(3n + 2) {
+  border-color: var(--aa-blue);
+  border-width: 4px 0 0;
+  background: linear-gradient(130deg, #fff 65%, #edf1ff);
+}
+.v2 .domains button:nth-child(3n) {
+  border-top-color: var(--aa-ink);
+}
+.v2 .domains button:hover {
+  background: #e4f3f0;
+}
+.v2 .flowTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.v2 .flowScroll {
+  overflow-x: auto;
+}
+.v2 .flowgrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  min-width: 1000px;
+  padding: 12px 0;
+}
+.v2 .flowgrid svg {
+  position: absolute;
+  left: 0;
+  bottom: 12px;
+  height: 360px;
+  width: 100%;
+  pointer-events: none;
+}
+.v2 .lane {
+  z-index: 1;
+  text-align: center;
+  --tone: var(--aa-ink);
+  --soft: white;
+}
+.v2 .lane:nth-last-child(3) {
+  --tone: var(--aa-teal);
+}
+.v2 .lane:nth-last-child(2) {
+  --tone: var(--aa-blue);
+}
+.v2 .lanehead {
+  color: var(--tone);
+  font-size: 14px;
+  font-weight: 700;
+  height: 32px;
+}
+.v2 .cards {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 360px;
+  gap: 20px;
+}
+.v2 .planFlow .cards button {
+  width: 76%;
+  height: 100px;
+  border-color: var(--tone);
+  overflow-wrap: anywhere;
+}
+.v2 .cards small {
+  display: block;
+  margin-top: 6px;
+}
+.v2 .cards button.mutedPath {
+  border-style: dashed;
+}
+.v2 .inspector {
+  display: grid;
+  background: #eef7f6;
+  padding: 16px;
+  border-radius: 12px;
+}
+.v2 .inspector strong {
+  color: var(--aa-teal);
+}
+.v2 [hidden] {
+  display: none !important;
+}
+.v2 .tagline {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--aa-teal);
+}
+.v2 .wordmark {
+  text-decoration: none !important;
+}
+.v2 .domains strong {
+  text-wrap: balance;
+}
+.v2 .meterBox {
+  margin-block: 28px;
+  border-top: 1px solid #c8d3e0;
+  padding-top: 18px;
+}
+.v2 .meterInputs,
+.v2 .meterBox fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.v2 .meterBox fieldset {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #c8d3e0;
+}
+.v2 .meterBox fieldset label:first-of-type {
+  grid-column: 1/-1;
+}
+.v2 .meterBox label,
+.v2 .meterInputs label {
+  min-width: 0;
+  margin: 0;
+}
+.v2 .meterBox button {
+  align-self: center;
+}
+.v2 .assistResult {
+  background: #e4f3f0;
+  border-radius: 12px;
+  margin-top: 20px;
+  padding: 20px;
+}
+.v2 .assistResult strong {
+  font-size: 1.2rem;
+  color: var(--aa-teal);
+}
+.v2 .assistResult .meterInputs {
+  margin: 16px 0;
+}
+.v2 .assistResult .meterInputs > div {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  align-self: stretch;
+}
+.v2 .meterBox fieldset details {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.v2 .meterBox fieldset select {
+  max-width: 100%;
+}
+.v2 .meterBox fieldset label {
+  min-width: 0;
+}

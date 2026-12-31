@@ -1,3 +1,4 @@
+import { renderV2 } from "./v2.mjs";
 import { howTo } from "./how-to.mjs";
 import { colorGuide, tokens } from "./colors.mjs";
 import { studio } from "./studio.mjs";
@@ -53,7 +54,7 @@ export function render({ guides, journeys, cases }, base) {
     const panel = `<section data-enhance hidden class="wrap" id="progress" data-root="${prefix}" data-ids="${ids.join(" ")}"><div class="tools"><strong>My progress</strong>${meter(ids, "All guides")}<span class="all-done" hidden>All paths complete ✓</span><a hidden>Continue learning →</a><label><input type="checkbox"> Remember on this device</label><button hidden>Reset</button></div><output></output></section>`;
     pages[file] =
       `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${tokens}</style><title>${e(title)} | AgentAtlas</title><link rel="stylesheet" href="${prefix}assets/css/site.css"></head>
-<body><a href="#main" class="skip">Skip to content</a><header><nav class="wrap"><a class="brand" href="${prefix}">${icon(0)}<span class="brandName">AgentAtlas</span><span class="brandMeaning"><span class="brandTerm">Aatruppadai</span> <span class="pronunciation" title="Approximate English pronunciation">[aah-troo-puh-dye]</span></span></a>${hasMap ? `<a href="${prefix}#studio">Home</a><a href="${prefix}#explore">Agent map</a><a href="${prefix}#design">Guided planner</a><a href="${prefix}#discover">ServiceNow</a>` : ""}<a href="${prefix}#journeys">Learn</a>${hasMap ? `<a href="${prefix}#feedback">Feedback</a><a href="${prefix}#creator">Creator</a><a href="${prefix}#how-to">How to use</a>` : ""}</nav></header>
+<body><a href="#main" class="skip">Skip to content</a><header><nav class="wrap"><a class="brand" href="${prefix}">${icon(0)}<span class="brandName">AgentAtlas</span><span class="brandMeaning"><span class="brandTerm">Aatruppadai</span> <span class="pronunciation" title="Approximate English pronunciation">[aah-troo-puh-dye]</span></span></a>${hasMap ? `<a href="${prefix}#studio">Home</a><a href="${prefix}#explore">Agent map</a><a href="${prefix}#design">Guided planner</a><a href="${prefix}#discover">ServiceNow</a>` : ""}<a href="${prefix}#journeys">Learn</a>${hasMap ? `<a href="${prefix}#feedback">Feedback</a><a href="${prefix}#creator">Creator</a><a href="${prefix}#how-to">How to use</a><a href="${prefix}v2/">Open V2 ↗</a>` : ""}</nav></header>
 <main id="main">${file === "index.html" ? body.replace("<!--progress-->", panel) : body + panel}${
         hasMap && file === "index.html"
           ? `<section id="creator" class="wrap creator" aria-labelledby="creatorHeading">
@@ -200,5 +201,6 @@ ${paths
       "</article>",
     base,
   );
+  if (hasMap) pages["v2/index.html"] = renderV2();
   return pages;
 }

@@ -1,0 +1,80 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { tokens } from "./colors.mjs";
+import { catalogRows } from "../../assets/js/architecture.mjs";
+const read = (p) => fs.readFileSync(p, "utf8");
+export function validateArchitecture(data) {
+  const ids = new Set();
+  const valid = (s) => typeof s === "string" && s.trim().length > 0;
+  assert(Object.keys(data.domains).length);
+  for (const [code, d] of Object.entries(data.domains)) {
+    assert(
+      /^[A-Za-z]+$/.test(code) &&
+        d.cases.length &&
+        [d.name, d.owner, d.question].every(valid),
+    );
+    assert(
+      /^https:\/\/www\.servicenow\.com\/products\/[a-z-]+\.html$/.test(d.url) ||
+        (code === "Voice" &&
+          d.url ===
+            "https://www.servicenow.com/docs/r/intelligent-experiences/deploy-ai-agents-for-voice.html"),
+    );
+    assert(
+      d.options.length === 2 &&
+        d.options.every((o) => o.length === 2 && o.every(valid)),
+    );
+  }
+  for (const [label, ...roles] of Object.values(data.patterns)) {
+    assert(
+      valid(label) &&
+        roles.length === 3 &&
+        new Set(roles).size === 3 &&
+        roles.every(
+          (k) =>
+            Object.hasOwn(data.roles, k) &&
+            data.roles[k].length === 2 &&
+            data.roles[k].every(valid),
+        ),
+    );
+  }
+  for (const c of catalogRows(data)) {
+    assert(
+      /^[a-z]+$/.test(c.id) &&
+        !ids.has(c.id) &&
+        Array.isArray(c.aliases) &&
+        c.aliases.length,
+    );
+    ids.add(c.id);
+    assert(valid(c.specialist) && Object.hasOwn(data.patterns, c.pattern));
+    if (c.discovery)
+      assert(
+        valid(c.discovery.question) &&
+          c.discovery.options.length === 2 &&
+          c.discovery.options.every((o) => o.length === 2 && o.every(valid)),
+      );
+    assert(
+      [c.title, c.capability, c.input, c.action, c.test, ...c.aliases].every(
+        valid,
+      ),
+      c.id,
+    );
+  }
+  return data;
+}
+export function renderV2() {
+  const data = validateArchitecture(
+    JSON.parse(read("config/architecture.json")),
+  );
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentAtlas V2 · ServiceNow solution designer</title><style>${tokens}\n${read("assets/css/v2.css")}</style></head>
+<body class="v2"><header><nav><a href="#design" class="wordmark"><span>AgentAtlas <small>V2</small><span class="tagline">Aatruppadai</span></span></a><a href="#design">Design solution</a><a href="#library">Use cases</a><a href="#agents">Agents</a><a href="#platform">Capabilities</a><a href="#calculator">Tokenomics</a><a href="#workspace">My blueprint</a><a href="../">V1 ↗</a></nav></header>
+<main id="app">${["design", "library", "agents", "platform", "calculator", "workspace", "questions"].map((k) => `<div id="${k}" hidden></div>`).join("")}<noscript>Enable JavaScript to design a solution.</noscript></main><footer><a href="../#creator">Paul Chandru</a> · Operation AI Santa · Planning estimates · No instance connection</footer>
+<script type="module">
+${read("assets/js/architecture.mjs")}
+${read("assets/js/sankey.mjs")}
+const catalog=${JSON.stringify(data).replaceAll("<", "\\u003c")};
+${read("assets/js/assists.mjs")}
+${read("assets/js/impact.mjs")}
+${read("assets/js/assist-ui.js")}
+${read("assets/js/v2.js")}
+</script></body></html>`;
+}
