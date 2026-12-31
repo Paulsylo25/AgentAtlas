@@ -2,7 +2,12 @@ const caveat =
   "Illustrative scenario only. ServiceNow’s March 2025 guide supplies Assist rates. Token ranges and productivity assumptions are examples. Validate them against a production pilot before forecasting savings.";
 function productionReport(a) {
   if (!a.skills?.length) return assistEstimate(a);
-  return [caveat, ...forecast(a).lines, ...assistEstimate(a)];
+  const lines = forecast(a).lines;
+  return [
+    caveat,
+    ...lines.slice(0, lines.indexOf("Suggested agent roles")),
+    ...assistEstimate(a),
+  ];
 }
 function assistEditor(parent, a, changed) {
   const section = node(parent, "section", "", "meterBox");
@@ -44,7 +49,7 @@ function assistEditor(parent, a, changed) {
         node(
           result,
           "p",
-          "Select a skill to estimate production usage and identify agent roles.",
+          "Select a skill to estimate production usage and review responsibilities.",
         );
         return;
       }
@@ -74,8 +79,9 @@ function assistEditor(parent, a, changed) {
           "Custom Now LLM calls assume one billable block per call. Verify output length before budgeting.",
         );
       for (const s of f.lines.slice(0, 3)) node(result, "p", s);
-      node(result, "h3", "Suggested agent roles");
-      for (const agent of f.agents) node(result, "p", agent);
+      node(result, "h3", "Skill responsibilities");
+      for (const agent of f.agents)
+        node(result, "p", agent.split(" — ").at(-1));
       const explanation = node(result, "details");
       node(explanation, "summary", "Calculation and Assist breakdown");
       for (const line of [

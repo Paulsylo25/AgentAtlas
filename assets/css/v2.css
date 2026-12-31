@@ -388,3 +388,46 @@
 .v2 .meterBox fieldset label {
   min-width: 0;
 }
+.v2 .sourceCards > div {
+  background: white;
+  border-radius: 15px;
+  padding: 18px;
+  border: 1px solid #c8d3e0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.v2 .sourceCards small {
+  color: var(--aa-teal);
+  font-weight: 650;
+}
+.v2 .sourceCards button {
+  width: 100%;
+}
+.v2 .sourceCards a {
+  font-size: 0.9rem;
+}
+.v2 #workspace .panel > a {
+  display: block;
+  margin: 14px 0;
+}
+.v2 #custom fieldset {
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid #738198;
+  border-radius: 12px;
+}
+.v2 #custom .check {
+  margin: 12px 0 0;
+}
+.v2 #custom fieldset p {
+  margin: 4px 0 12px;
+}
+.v2 .suggestion {
+  color: var(--aa-teal);
+}
+.v2 .planFlow .cards button {
+  font-size: 13px;
+  line-height: 1.12;
+}

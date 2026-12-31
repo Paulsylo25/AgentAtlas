@@ -12,7 +12,7 @@ const data = validateArchitecture(
 );
 const rows = catalogRows(data);
 test("Each workflow is reachable by title and produces a complete draft", () => {
-  assert.equal(rows.length, 55);
+  assert.equal(rows.length, 61);
   for (const c of rows) {
     assert.equal(matchesFor(rows, c.title)[0]?.id, c.id, c.title);
     const p = architecture(data, c, {
@@ -21,7 +21,10 @@ test("Each workflow is reachable by title and produces a complete draft", () => 
       volume: 1,
       rate: "",
     });
-    assert.equal(p.roles.length, 3);
+    assert(
+      p.roles.length <= 3 &&
+        p.roles.every(([name]) => Object.hasOwn(data.packaged, name)),
+    );
     assert.ok(p.blockers.length);
     assert.equal(p.sections.length, 10);
     assert.doesNotMatch(JSON.stringify(p), /undefined|NaN/);
@@ -99,4 +102,50 @@ test("Voice planning separates voice cost and requires channel and privacy revie
       .length,
     0,
   );
+});
+test("Related workflows stay traceable to the vendor in exported plans", () => {
+  const mapped = rows.filter((c) => c.reference);
+  assert.equal(mapped.length, 25);
+  for (const c of mapped) {
+    const plan = architecture(data, c, { volume: 500 });
+    assert(
+      plan.sections
+        .find(([key]) => key === "ServiceNow")[1]
+        .includes(c.reference.url),
+    );
+  }
+  for (const ref of [
+    { missing: data.library.references.hire },
+    { hire: { title: "bad", url: "https://example.org/docs/test" } },
+  ]) {
+    const bad = structuredClone(data);
+    bad.library.references = ref;
+    assert.throws(() => validateArchitecture(bad));
+  }
+});
+import { customCase } from "../assets/js/architecture.mjs";
+test("Custom use cases separate sourced agents from specialist gaps", () => {
+  const form = {
+    title: "Routing",
+    code: "HRSD",
+    pattern: "triage",
+    input: "Case type",
+    action: "Route the request",
+    test: "Confirm group",
+    gap: "",
+    name: "",
+    selected: ["HR Case Transfer AI Agent"],
+  };
+  const plan = architecture(data, customCase(data, form), {});
+  assert.equal(plan.roles.length, 1);
+  assert.equal(plan.gap, "");
+  assert.equal(customCase(data, { ...form, selected: ["Fake agent"] }), null);
+  assert.equal(customCase(data, { ...form, code: "CSM" }), null);
+  const custom = architecture(
+    data,
+    customCase(data, { ...form, selected: [], gap: "Check local queues" }),
+    {},
+  );
+  assert.equal(custom.roles.length, 0);
+  assert.match(custom.explanation, /Routing specialist.*Check local queues/);
 });

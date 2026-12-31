@@ -327,6 +327,62 @@
           "test": "Never count a redirect as a successful reset",
           "specialist": "Recovery coordinator",
           "pattern": "private"
+        },
+        {
+          "id": "postreview",
+          "title": "Prepare a post-incident review",
+          "aliases": [
+            "post incident review",
+            "incident retrospective",
+            "postmortem"
+          ],
+          "capability": "Major Incident Management",
+          "input": "Confirmed incident timeline, outage impact and recovery evidence",
+          "action": "Draft a timeline with open questions and proposed follow-up owners",
+          "test": "Exclude unsupported root causes and require incident manager signoff",
+          "specialist": "Incident review writer",
+          "pattern": "draft",
+          "discovery": {
+            "question": "What evidence is available?",
+            "options": [
+              [
+                "Verified timeline",
+                "Reconcile incident milestones against the approved log."
+              ],
+              [
+                "Partial timeline",
+                "Request missing timestamps and mark the review incomplete."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "oncall",
+          "title": "Find the on-call responder",
+          "aliases": [
+            "who is on call",
+            "on call lookup",
+            "on-call schedule"
+          ],
+          "capability": "On-Call Scheduling",
+          "input": "Support group, timezone and approved rotation",
+          "action": "Identify the active shift and escalation path without exposing personal numbers",
+          "test": "Test a shift boundary and a missing primary responder",
+          "specialist": "Rotation assistant",
+          "pattern": "knowledge",
+          "discovery": {
+            "question": "Which group owns the incident?",
+            "options": [
+              [
+                "Known assignment group",
+                "Check the active roster and substitute schedule."
+              ],
+              [
+                "Unclear ownership",
+                "Ask the duty manager to verify ownership before escalation."
+              ]
+            ]
+          }
         }
       ]
     },
@@ -530,6 +586,61 @@
           "test": "Check old permissions are reviewed",
           "specialist": "Transfer coordinator",
           "pattern": "coordination"
+        },
+        {
+          "id": "interview",
+          "title": "Schedule candidate interviews",
+          "aliases": [
+            "schedule interviews",
+            "interview scheduling",
+            "book interview"
+          ],
+          "capability": "HR interview scheduling",
+          "input": "Authorized participants, time zones and calendar availability",
+          "action": "Propose interview slots and seek confirmation before sending invitations",
+          "test": "Check overlaps, timezone changes and candidate privacy",
+          "specialist": "Interview coordinator",
+          "pattern": "coordination",
+          "discovery": {
+            "question": "Which calendars are available?",
+            "options": [
+              [
+                "Approved shared calendars",
+                "Read free and busy slots only."
+              ],
+              [
+                "Recruiter-provided windows",
+                "Use the supplied times and request manual confirmation."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "tuition",
+          "title": "Review tuition reimbursement requests",
+          "aliases": [
+            "tuition reimbursement",
+            "education reimbursement"
+          ],
+          "capability": "HR Case Management",
+          "input": "Approved tuition policy and permitted claim evidence",
+          "action": "Identify missing documents and draft a response for the benefits team",
+          "test": "Escalate conflicting policy dates and never authorize a payment",
+          "specialist": "Tuition case advisor",
+          "pattern": "private",
+          "discovery": {
+            "question": "Which stage needs support?",
+            "options": [
+              [
+                "Initial submission",
+                "Check completeness before review."
+              ],
+              [
+                "Returned claim",
+                "Compare resubmitted evidence with the outstanding items."
+              ]
+            ]
+          }
         }
       ]
     },
@@ -632,6 +743,34 @@
           "test": "Require approval before any credit",
           "specialist": "Returns advisor",
           "pattern": "analysis"
+        },
+        {
+          "id": "customerbrief",
+          "title": "Prepare a customer account briefing",
+          "aliases": [
+            "customer 360",
+            "customer overview",
+            "account summary"
+          ],
+          "capability": "Customer Service Management",
+          "input": "Authorized account, open cases and contact visibility",
+          "action": "Summarize unresolved commitments for the account team",
+          "test": "Verify account isolation and exclude restricted case notes",
+          "specialist": "Customer briefing assistant",
+          "pattern": "draft",
+          "discovery": {
+            "question": "Who will review the briefing?",
+            "options": [
+              [
+                "Account team",
+                "Use only records within the account scope."
+              ],
+              [
+                "Customer contact",
+                "Limit the draft to approved customer-visible information."
+              ]
+            ]
+          }
         }
       ]
     },
@@ -822,6 +961,34 @@
           "test": "Check duplicate serial numbers",
           "specialist": "Inventory reconciler",
           "pattern": "analysis"
+        },
+        {
+          "id": "repair",
+          "title": "Coordinate hardware repairs",
+          "aliases": [
+            "repair hardware",
+            "hardware repair",
+            "laptop repair"
+          ],
+          "capability": "Hardware Asset Management",
+          "input": "Asset tag, issue description and warranty evidence",
+          "action": "Propose a repair route for the asset manager",
+          "test": "Check ownership and warranty before any work order",
+          "specialist": "Repair coordinator",
+          "pattern": "coordination",
+          "discovery": {
+            "question": "Who services the device?",
+            "options": [
+              [
+                "Internal team",
+                "Confirm the repair queue and spare inventory."
+              ],
+              [
+                "External provider",
+                "Verify warranty coverage and approved disclosure scope."
+              ]
+            ]
+          }
         }
       ]
     },
@@ -1273,5 +1440,318 @@
       "caller",
       "handover"
     ]
+  },
+  "library": {
+    "url": "https://www.servicenow.com/ai/use-cases.html",
+    "index": "https://www.servicenow.com/docs/r/intelligent-experiences/sn-aia-use-cases-list.html",
+    "reviewed": "2026-12-31",
+    "references": {
+      "assign": {
+        "title": "Incident categorization",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-itsm-aiagents-catincidents-usecase&version=brazil&pubname=brazil-it-service-management&ft:locale=en-US"
+      },
+      "fix": {
+        "title": "IT incident investigation",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-itsm-aiagents-incident-resolver-workflow&version=brazil&pubname=brazil-it-service-management&ft:locale=en-US"
+      },
+      "notes": {
+        "title": "Incident closure assistance",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-itsm-wrap-up-resolve-incident-aw&version=brazil&pubname=brazil-it-service-management&ft:locale=en-US"
+      },
+      "change": {
+        "title": "Change conflict detection",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-itsm-aiagents-assess-conflicts-workflow&version=brazil&pubname=brazil-it-service-management&ft:locale=en-US"
+      },
+      "problem": {
+        "title": "IT problem investigation",
+        "url": "https://www.servicenow.com/docs/FKdjhvbPnwIoRQYbMbr2JA"
+      },
+      "laptop": {
+        "title": "Hardware request support",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-ham-fulfill-req-agent-workflow&version=brazil&pubname=brazil-it-asset-management&ft:locale=en-US"
+      },
+      "sla": {
+        "title": "SLA explanations",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-itsm-aiagents-explain-sla-workflow&version=brazil&pubname=brazil-it-service-management&ft:locale=en-US"
+      },
+      "hire": {
+        "title": "New hire ramp-up planning",
+        "url": "https://www.servicenow.com/docs/access?context=onboarding-ramp-up-plan-agentic-wf&version=brazil&pubname=brazil-employee-service-management&ft:locale=en-US"
+      },
+      "exit": {
+        "title": "Knowledge handover at departure",
+        "url": "https://www.servicenow.com/docs/access?context=offboarding-knowledge-x-agentic-wf&version=brazil&pubname=brazil-employee-service-management&ft:locale=en-US"
+      },
+      "hrroute": {
+        "title": "HR service prediction and case transfer",
+        "url": "https://www.servicenow.com/docs/access?context=predict-transfer-hrcase&version=brazil&pubname=brazil-employee-service-management&ft:locale=en-US"
+      },
+      "case": {
+        "title": "Customer case triage",
+        "url": "https://www.servicenow.com/docs/access?context=case-resolving-use-case&version=brazil&pubname=brazil-customer-service-management&ft:locale=en-US"
+      },
+      "escalate": {
+        "title": "Complaint handling",
+        "url": "https://www.servicenow.com/docs/access?context=accelerate-complaint-case-handling&version=brazil&pubname=brazil-customer-service-management&ft:locale=en-US"
+      },
+      "alerts": {
+        "title": "Alert triage",
+        "url": "https://www.servicenow.com/docs/access?context=itom-alert-triage-agentic-workflow&version=brazil&pubname=brazil-it-operations-management&ft:locale=en-US"
+      },
+      "impact": {
+        "title": "Alert impact assessment",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-itom-agentic-aia&version=brazil&pubname=brazil-it-operations-management&ft:locale=en-US"
+      },
+      "allocate": {
+        "title": "Hardware request support",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-ham-fulfill-req-agent-workflow&version=brazil&pubname=brazil-it-asset-management&ft:locale=en-US"
+      },
+      "license": {
+        "title": "Software removal eligibility",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-sam-evaluate-removal-candidate-workflow&version=brazil&pubname=brazil-it-asset-management&ft:locale=en-US"
+      },
+      "sechandoff": {
+        "title": "Security shift reporting",
+        "url": "https://www.servicenow.com/docs/access?context=add-incidents-shifthandover-ai-agent&version=brazil&pubname=brazil-security-management&ft:locale=en-US"
+      },
+      "vuln": {
+        "title": "Vulnerability exposure assessment",
+        "url": "https://www.servicenow.com/docs/access?context=assess-exposure-vr-aiagent&version=brazil&pubname=brazil-security-management&ft:locale=en-US"
+      },
+      "risk": {
+        "title": "Regulatory analysis",
+        "url": "https://www.servicenow.com/docs/access?context=get-rcm-reg-insight&version=brazil&pubname=brazil-governance-risk-compliance&ft:locale=en-US"
+      },
+      "interview": {
+        "title": "Interview scheduling",
+        "url": "https://www.servicenow.com/docs/access?context=use-ai-agents-to-schedule-interviews&version=brazil&pubname=brazil-employee-service-management&ft:locale=en-US"
+      },
+      "tuition": {
+        "title": "Tuition reimbursement support",
+        "url": "https://www.servicenow.com/docs/access?context=resolve-tuition-reimbursement-requests&version=brazil&pubname=brazil-employee-service-management&ft:locale=en-US"
+      },
+      "postreview": {
+        "title": "Post-incident review drafting",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-itsm-aiagents-mim-usecase&version=brazil&pubname=brazil-it-service-management&ft:locale=en-US"
+      },
+      "oncall": {
+        "title": "On-call lookup",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-itsm-aiagents-on-call-usecase&version=brazil&pubname=brazil-it-service-management&ft:locale=en-US"
+      },
+      "repair": {
+        "title": "Hardware repair coordination",
+        "url": "https://www.servicenow.com/docs/access?context=now-assist-ham-repair-agent-workflow&version=brazil&pubname=brazil-it-asset-management&ft:locale=en-US"
+      },
+      "customerbrief": {
+        "title": "Customer account overview",
+        "url": "https://www.servicenow.com/docs/access?context=customer-service-management-ai-agent-collection-customer-360&version=brazil&pubname=brazil-customer-service-management&ft:locale=en-US"
+      }
+    }
+  },
+  "agentSources": {
+    "ITSM": "https://www.servicenow.com/docs/r/zurich/it-service-management/now-assist-for-it-service-management-itsm/now-assist-using-agentic-workflows-in-itsm.html",
+    "HRSD": "https://www.servicenow.com/docs/r/zurich/employee-service-management/now-assist-for-hrsd/now-assist-hrsd-ai-agents-use-cases.html?contentId=us8ok5rSQav5mDjbepJMIA",
+    "ITOM": "https://www.servicenow.com/docs/r/zurich/it-operations-management/now-assist-for-it-operations-management/now-assist-itom-ai-agent-workflows.html?contentId=HOP~Gh96JXVsT08iPTvrdg",
+    "ITAM": "https://www.servicenow.com/docs/r/zurich/it-asset-management/now-assist-for-software-asset-management-sam/using-now-assist-sam-ai-agents-usecases.html",
+    "CSM": "https://www.servicenow.com/docs/r/zurich/customer-service-management/now-assist-for-csm/csm-ai-agents-use-cases.html"
+  },
+  "packaged": {
+    "Categorize ITSM incident AI agent": {
+      "code": "ITSM",
+      "name": "Categorize ITSM incident AI agent",
+      "purpose": "Suggest an incident category.",
+      "workflows": [
+        "assign"
+      ],
+      "keywords": [
+        "triage",
+        "categorize",
+        "incident routing"
+      ]
+    },
+    "Classify service and CI AI agent": {
+      "code": "ITSM",
+      "name": "Classify service and CI AI agent",
+      "purpose": "Identify the affected service and configuration item for triage.",
+      "workflows": [
+        "assign"
+      ],
+      "keywords": [
+        "configuration item",
+        "identify service"
+      ]
+    },
+    "On Call Retrieval AI agent": {
+      "code": "ITSM",
+      "name": "On Call Retrieval AI agent",
+      "purpose": "Find the person on duty.",
+      "workflows": [
+        "oncall"
+      ],
+      "keywords": [
+        "on call",
+        "on-call"
+      ]
+    },
+    "Post-incident review AI agent": {
+      "code": "ITSM",
+      "name": "Post-incident review AI agent",
+      "purpose": "Prepare a review after recovery.",
+      "workflows": [
+        "postreview"
+      ],
+      "keywords": [
+        "postmortem",
+        "post incident review"
+      ]
+    },
+    "Change request plans AI agent": {
+      "code": "ITSM",
+      "name": "Change request plans AI agent",
+      "purpose": "Draft change plans for review. Assess conflicts separately.",
+      "workflows": [
+        "change"
+      ],
+      "keywords": [
+        "change plan",
+        "change request"
+      ]
+    },
+    "HR Case Transfer AI Agent": {
+      "code": "HRSD",
+      "name": "HR Case Transfer AI Agent",
+      "purpose": "Transfer a case to the appropriate HR service.",
+      "workflows": [
+        "hrroute"
+      ],
+      "keywords": [
+        "transfer",
+        "route",
+        "assignment"
+      ]
+    },
+    "Interview schedule AI agent": {
+      "code": "HRSD",
+      "name": "Interview schedule AI agent",
+      "purpose": "Coordinate interview scheduling.",
+      "workflows": [
+        "interview"
+      ],
+      "keywords": [
+        "interview"
+      ]
+    },
+    "Ramp up plan generation AI agent": {
+      "code": "HRSD",
+      "name": "Ramp up plan generation AI agent",
+      "purpose": "Prepare a new hire plan. Equipment orders require a separate workflow.",
+      "workflows": [
+        "hire"
+      ],
+      "keywords": [
+        "onboard",
+        "new hire",
+        "induction",
+        "ramp up"
+      ]
+    },
+    "Ramp up plan reviewer AI agent": {
+      "code": "HRSD",
+      "name": "Ramp up plan reviewer AI agent",
+      "purpose": "Review a proposed onboarding plan.",
+      "workflows": [
+        "hire"
+      ],
+      "keywords": [
+        "onboard",
+        "new hire",
+        "ramp up"
+      ]
+    },
+    "Alert analysis AI agent": {
+      "code": "ITOM",
+      "name": "Alert analysis AI agent",
+      "purpose": "Examine alert evidence for triage.",
+      "workflows": [
+        "alerts",
+        "enrich"
+      ],
+      "keywords": [
+        "alert",
+        "event enrichment"
+      ]
+    },
+    "Alert history analysis AI agent": {
+      "code": "ITOM",
+      "name": "Alert history analysis AI agent",
+      "purpose": "Compare historical signals for recurring patterns.",
+      "workflows": [
+        "alerts"
+      ],
+      "keywords": [
+        "alert history",
+        "repeated alert",
+        "correlate alerts"
+      ]
+    },
+    "Alert verification AI agent": {
+      "code": "ITOM",
+      "name": "Alert verification AI agent",
+      "purpose": "Check an alert during investigation.",
+      "workflows": [
+        "alerts"
+      ],
+      "keywords": [
+        "verify alert"
+      ]
+    },
+    "Software removal candidate evaluation AI agent": {
+      "code": "ITAM",
+      "name": "Software removal candidate evaluation AI agent",
+      "purpose": "Assess candidates for software reclamation.",
+      "workflows": [
+        "license"
+      ],
+      "keywords": [
+        "unused license",
+        "reclaim",
+        "software removal"
+      ]
+    },
+    "Customer insight AI Agent": {
+      "code": "CSM",
+      "name": "Customer insight AI Agent",
+      "purpose": "Retrieve customer context for a briefing.",
+      "workflows": [
+        "customerbrief"
+      ],
+      "keywords": [
+        "customer 360",
+        "customer insight",
+        "account summary"
+      ]
+    },
+    "Complaint case triage agent": {
+      "code": "CSM",
+      "name": "Complaint case triage agent",
+      "purpose": "Triage complaints before escalation.",
+      "workflows": [
+        "escalate"
+      ],
+      "keywords": [
+        "complaint"
+      ]
+    },
+    "Complaint case research agent": {
+      "code": "CSM",
+      "name": "Complaint case research agent",
+      "purpose": "Collect supporting evidence for a complaint.",
+      "workflows": [
+        "escalate"
+      ],
+      "keywords": [
+        "complaint"
+      ]
+    }
   }
 }

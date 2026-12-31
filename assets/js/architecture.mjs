@@ -1,6 +1,11 @@
 export function catalogRows(catalog) {
   return Object.entries(catalog.domains).flatMap(([code, domain]) =>
-    domain.cases.map((c) => ({ ...c, code, domain })),
+    domain.cases.map((c) => ({
+      ...c,
+      code,
+      domain,
+      reference: catalog.library.references[c.id],
+    })),
   );
 }
 function words(s) {
@@ -64,7 +69,11 @@ export function matchesFor(rows, text) {
   return rows
     .filter((c) => !domainHint || domainHint === c.code)
     .map((c) => {
-      const scores = [c.title, ...c.aliases].map((label) => {
+      const scores = [
+        c.title,
+        ...c.aliases,
+        ...(c.reference ? [c.reference.title] : []),
+      ].map((label) => {
         const keys = words(label);
         return keys.length && keys.every((k) => terms.has(k)) ? keys.length : 0;
       });
@@ -107,10 +116,41 @@ export function architecture(catalog, c, a) {
           "Facilities · Request a workspace and confirm site readiness.",
       ].filter(Boolean)
     : [];
-  const specialist =
+  const specialistName =
     sap && a.password === "sso" ? "Identity recovery router" : c.specialist;
-  const [pattern, ...roleIds] = catalog.patterns[c.pattern];
-  const roles = roleIds.map((r) => catalog.roles[r]);
+  const [pattern] = catalog.patterns[c.pattern];
+  const agents = packagedFor(catalog, c);
+  const roles = agents.map((r) => [r.name, r.purpose]);
+  const extraWork = {
+    hire: "Reconcile completion of IT and facilities tasks with the HR start date",
+    change:
+      "Compare local blackout windows and service dependencies beyond the packaged change plan",
+    hrroute:
+      "Apply enterprise-specific HR routing exceptions after standard case transfer",
+    assign:
+      "Apply organization-specific assignment rules after incident categorization",
+    escalate:
+      "Apply the local escalation policy to verified complaint evidence",
+  };
+  const gap =
+    c.id === "custom"
+      ? c.gap
+      : sap && a.password === "sso"
+        ? ""
+        : (extraWork[c.id] ?? (roles.length ? "" : c.action));
+  const specialist = gap ? specialistName : "No custom agent proposed";
+  const explanation = gap
+    ? "Proposed custom specialist · " +
+      specialist +
+      " — " +
+      gap +
+      ". Use only if the packaged agents and workflow configuration leave this gap. Verify with this test: " +
+      c.test +
+      "."
+    : "No custom specialist proposed. Validate coverage with the process owner.";
+  const native = roles.length
+    ? "ServiceNow out-of-box candidates · " + roles.map((r) => r[0]).join(", ")
+    : "No named ServiceNow agent verified for this plan in this catalog. Check your instance.";
 
   const blockers = [
     voice &&
@@ -127,6 +167,8 @@ export function architecture(catalog, c, a) {
   ].filter(Boolean);
   return {
     specialist,
+    explanation,
+    gap,
     roles,
     context,
     blockers,
@@ -137,8 +179,8 @@ export function architecture(catalog, c, a) {
         [
           c.code + " · " + d.name + " · " + c.title,
           "Automation pattern — " + pattern,
-          "Specialist — " + specialist,
-          "Common agents — " + roles.map((r) => r[0]).join(", "),
+          native,
+          explanation,
           !blockers.length
             ? "Candidate for a supervised sandbox pilot. No deployment approval implied."
             : "Discovery only. Keep the current manual process.",
@@ -169,8 +211,15 @@ export function architecture(catalog, c, a) {
       [
         "Agents",
         [
-          ...roles.map((r) => "Common · " + r.join(" — ")),
-          "Specialist · " + specialist + " — " + c.action + ".",
+          native,
+          ...roles.map((r) => "ServiceNow OOTB · " + r.join(" — ")),
+          ...(roles.length
+            ? [
+                "Source release · Zurich. Recheck entitlement, installation and permissions for the target release.",
+                catalog.agentSources[c.code],
+              ]
+            : []),
+          explanation,
           "Keep permissions, approvals and state changes in deterministic workflows. Evaluate existing features before adding model calls.",
         ],
       ],
@@ -189,6 +238,17 @@ export function architecture(catalog, c, a) {
               : "Pending verification."),
           "Product overview only. Confirm release, plugins and supported actions with your administrator.",
           d.url,
+          ...(c.reference
+            ? [
+                "Related ServiceNow workflow · " +
+                  c.reference.title +
+                  " (Brazil documentation). Verify the steps covered by your release and license.",
+                c.reference.url,
+              ]
+            : [
+                "AgentAtlas planning example. No specific vendor workflow has been mapped.",
+              ]),
+          catalog.library.url,
         ],
       ],
       [
@@ -294,5 +354,53 @@ export function architecture(catalog, c, a) {
         ],
       ],
     ],
+  };
+}
+
+export function packagedFor(data, c) {
+  return Object.values(data.packaged).filter(
+    (agent) =>
+      agent.code === c.code &&
+      (c.id === "custom"
+        ? c.selected.includes(agent.name)
+        : agent.workflows.includes(c.id)),
+  );
+}
+export function customCase(data, details) {
+  if (
+    !details ||
+    !Object.hasOwn(data.domains, details.code) ||
+    !Object.hasOwn(data.patterns, details.pattern)
+  )
+    return null;
+  const { code, title, action, input, test, pattern, selected, gap, name } =
+    details;
+  if (
+    ![title, action, input, test].every(
+      (value) => typeof value === "string" && value.trim(),
+    ) ||
+    !Array.isArray(selected) ||
+    selected.length > 3 ||
+    new Set(selected).size !== selected.length ||
+    !selected.every(
+      (k) => Object.hasOwn(data.packaged, k) && data.packaged[k].code === code,
+    )
+  )
+    return null;
+  if (typeof gap !== "string" || typeof name !== "string") return null;
+  const domain = data.domains[code];
+  return {
+    id: "custom",
+    code,
+    domain,
+    title,
+    action,
+    input,
+    test,
+    pattern,
+    selected,
+    gap: gap.trim(),
+    specialist: name.trim() || title + " specialist",
+    capability: domain.name,
   };
 }

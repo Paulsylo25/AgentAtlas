@@ -23,7 +23,9 @@ try {
     saved &&
     typeof saved.goal === "string" &&
     saved.answers &&
-    rows.some((c) => c.id === saved.id)
+    (saved.id === "custom"
+      ? customCase(catalog, saved.custom)
+      : rows.some((c) => c.id === saved.id))
   ) {
     state = {
       ...defaults(),
@@ -55,10 +57,12 @@ function go(page) {
   else location.hash = page;
 }
 function current() {
+  if (state.id === "custom") return customCase(catalog, state.custom);
   return rows.find((c) => c.id === state.id);
 }
-function start(c, goal = c.title) {
+function start(c, goal = c.title, custom = null) {
   state = defaults();
+  state.custom = custom;
   state.goal = goal;
   state.id = c.id;
   if (c.id === "hire" && /workday/i.test(goal)) state.answers.source = "0";
@@ -116,6 +120,9 @@ function design() {
   const controls = node(form, "div", "", "buttons");
   const submit = node(controls, "button", "Find a workflow →", "primary");
   submit.type = "submit";
+  button(controls, "Create custom use case", () =>
+    openCustom(area.value.trim()),
+  );
   node(
     controls,
     "small",
@@ -140,6 +147,13 @@ function design() {
         : "Try a more specific task or browse by domain. No plan was selected.",
     );
     list(result, hits, text);
+    if (!hits.length)
+      button(
+        result,
+        "Plan this custom request",
+        () => openCustom(text),
+        "primary",
+      );
     button(result, "Browse all use cases", () => go("library"));
   }
   area.oninput = () => result.replaceChildren();
@@ -179,6 +193,19 @@ function library(code) {
     "Select a scenario to start a new plan. Existing answers are replaced when you choose one.",
   );
   resume();
+  button(root, "Create custom use case", () => openCustom(), "primary");
+  const source = node(root, "div", "", "resume");
+  node(source, "a", "ServiceNow AI Use Case Library ↗").href =
+    catalog.library.url;
+  node(source, "a", "ServiceNow workflow documentation ↗").href =
+    catalog.library.index;
+  node(
+    source,
+    "small",
+    "AgentAtlas plans are independent examples. Related workflows link to Brazil release documentation reviewed " +
+      catalog.library.reviewed +
+      ". Check your instance and licensing.",
+  );
   const filters = node(root, "div", "", "buttons");
   for (const k of ["All", ...Object.keys(catalog.domains)]) {
     const b = button(filters, k, () =>
@@ -190,48 +217,75 @@ function library(code) {
   search.type = "search";
   search.placeholder = "Filter by task, product or capability";
   search.setAttribute("aria-label", search.placeholder);
+  const only = node(root, "label", "", "check");
+  const toggle = node(only, "input");
+  toggle.type = "checkbox";
+  only.append("Only show plans with related ServiceNow documentation");
   const results = node(root, "div");
   search.oninput = () => {
     results.replaceChildren();
     const subset = rows.filter(
       (c) =>
+        (!toggle.checked || c.reference) &&
         (!code || c.code === code) &&
-        [c.title, c.domain.name, c.capability, ...c.aliases]
+        [
+          c.title,
+          c.code,
+          c.domain.name,
+          c.capability,
+          c.reference?.title,
+          ...c.aliases,
+        ]
           .join(" ")
           .toLowerCase()
           .includes(search.value.trim().toLowerCase()),
     );
     node(results, "p", subset.length + " matching workflows");
-    list(results, subset);
+    const cards = node(results, "div", "", "choices sourceCards");
+    for (const c of subset) {
+      const card = node(cards, "div");
+      node(
+        card,
+        "small",
+        c.reference ? "Related ServiceNow workflow" : "AgentAtlas example",
+      );
+      button(card, c.code + " · " + c.title + " →", () => start(c));
+      if (c.reference)
+        node(card, "a", c.reference.title + " ↗").href = c.reference.url;
+    }
+    if (!subset.length)
+      node(
+        results,
+        "p",
+        "Try another domain or clear the filter. You can also browse ServiceNow’s library above.",
+      );
   };
+  toggle.onchange = search.oninput;
   search.oninput();
 }
 function registry(page) {
   const agents = page === "agents";
   heading(
     "Architecture reference",
-    agents ? "Common agents" : "Platform capabilities",
+    agents ? "ServiceNow out-of-box agents" : "Platform capabilities",
     agents
-      ? "Open a proposed role to see where it can be reused."
+      ? "Documented Zurich agents only. Check availability for your release. Workflow matches are planning suggestions."
       : "Check product availability with your administrator. The links lead to ServiceNow product overviews.",
   );
   resume();
   for (const [id, d] of Object.entries(
-    agents ? catalog.roles : catalog.domains,
+    agents ? catalog.packaged : catalog.domains,
   )) {
     const group = node(root, "details", "", "panel");
     const cases = rows.filter((c) =>
-      agents
-        ? catalog.patterns[c.pattern].slice(1).includes(id)
-        : c.code === id,
+      agents ? d.workflows.includes(c.id) : c.code === id,
     );
-    node(
-      group,
-      "summary",
-      (agents ? d[0] : d.name) + " · " + cases.length + " workflows",
-    );
-    if (agents) node(group, "p", d[1]);
-    else {
+    node(group, "summary", d.name + " · " + cases.length + " workflows");
+    if (agents) {
+      node(group, "p", d.purpose);
+      node(group, "a", d.code + " · ServiceNow documentation ↗").href =
+        catalog.agentSources[d.code];
+    } else {
       node(
         group,
         "p",
@@ -246,6 +300,8 @@ function questions(c) {
   const a = state.answers,
     d = c.discovery || c.domain;
   heading(c.code + "   /   Step 2 of 3", c.title, state.goal);
+  if (c.id === "custom")
+    button(root, "Edit custom use case", () => openCustom());
   const form = node(root, "form", "", "panel");
   function field(name, title, options) {
     const label = node(form, "label", title);
@@ -352,16 +408,11 @@ function workspace(c) {
   plan.sections
     .find(([name]) => name === "FinOps")[1]
     .push(...productionReport(state.answers));
-  if (state.answers.skills?.length)
-    plan.sections
-      .find(([name]) => name === "Agents")[1]
-      .push(
-        "Roles suggested by selected skills · Check for overlap with existing agents.",
-        ...forecast(state.answers).agents,
-      );
   heading(c.code + "   /   Step 3 of 3", c.title, state.goal);
   const controls = node(root, "div", "", "buttons");
   button(controls, "Edit answers", () => go("questions"));
+  if (c.id === "custom")
+    button(controls, "Edit custom use case", () => openCustom());
   button(
     controls,
     "Download blueprint",
@@ -404,17 +455,44 @@ function workspace(c) {
     for (const item of items)
       if (item === c.domain.url)
         node(panel, "a", "ServiceNow product reference ↗").href = item;
+      else if (item === catalog.agentSources[c.code])
+        node(panel, "a", "ServiceNow agent documentation · Zurich ↗").href =
+          item;
+      else if (item === catalog.library.url)
+        node(panel, "a", "ServiceNow AI Use Case Library ↗").href = item;
+      else if (item === c.reference?.url)
+        node(panel, "a", c.reference.title + " ↗").href = item;
       else node(panel, "p", item);
     if (i === 0 || i === 1) {
       const flow = node(panel, "div", "", "planFlow");
       drawSankey(
         flow,
-        ["Request", "Capability", "Common agents", "Specialist", "Review"],
+        [
+          "Request",
+          "Capability",
+          "ServiceNow OOTB",
+          "Custom specialist",
+          "Review",
+        ],
         [
           [[c.title, c.code, state.goal]],
           [[c.capability, "Candidate", plan.context]],
-          plan.roles.map(([name, detail]) => [name, "Reusable", detail]),
-          [[plan.specialist, "Proposed", c.action]],
+          plan.roles.length
+            ? plan.roles.map(([name, detail]) => [name, "OOTB", detail])
+            : [
+                [
+                  "No verified match",
+                  "Check coverage",
+                  "Confirm available agents with your instance administrator.",
+                ],
+              ],
+          [
+            [
+              plan.specialist,
+              plan.gap ? "Custom proposal" : "Review",
+              plan.explanation,
+            ],
+          ],
           [[c.domain.owner, "Human approval", c.test]],
         ],
       );
@@ -438,7 +516,8 @@ function renderPage() {
     if (a.hash === "#" + (page || "design"))
       a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
-  if (page === "calculator") calculator();
+  if (page === "custom") customForm();
+  else if (page === "calculator") calculator();
   else if (page === "library") library(code);
   else if (["agents", "platform"].includes(page)) registry(page);
   else if ((page === "questions" || page === "workspace") && current())

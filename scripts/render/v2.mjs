@@ -59,6 +59,43 @@ export function validateArchitecture(data) {
       c.id,
     );
   }
+  const library = data.library;
+  assert(library.url === "https://www.servicenow.com/ai/use-cases.html");
+  assert(
+    library.index ===
+      "https://www.servicenow.com/docs/r/intelligent-experiences/sn-aia-use-cases-list.html",
+  );
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(library.reviewed));
+  for (const [id, ref] of Object.entries(library.references)) {
+    assert(
+      ids.has(id) &&
+        valid(ref.title) &&
+        /^https:\/\/www\.servicenow\.com\/docs\/[A-Za-z0-9?&:._=~%-]+$/.test(
+          ref.url,
+        ),
+      id + " invalid ServiceNow reference",
+    );
+  }
+  for (const [id, agent] of Object.entries(data.packaged)) {
+    assert(
+      id === agent.name &&
+        valid(agent.purpose) &&
+        agent.keywords.length &&
+        agent.keywords.every(valid),
+    );
+    assert(
+      Object.hasOwn(data.domains, agent.code) &&
+        agent.workflows.length &&
+        agent.workflows.every((w) =>
+          data.domains[agent.code].cases.some((c) => c.id === w),
+        ),
+    );
+    assert(
+      data.agentSources[agent.code]?.startsWith(
+        "https://www.servicenow.com/docs/r/zurich/",
+      ),
+    );
+  }
   return data;
 }
 export function renderV2() {
@@ -67,7 +104,7 @@ export function renderV2() {
   );
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentAtlas V2 · ServiceNow solution designer</title><style>${tokens}\n${read("assets/css/v2.css")}</style></head>
 <body class="v2"><header><nav><a href="#design" class="wordmark"><span>AgentAtlas <small>V2</small><span class="tagline">Aatruppadai</span></span></a><a href="#design">Design solution</a><a href="#library">Use cases</a><a href="#agents">Agents</a><a href="#platform">Capabilities</a><a href="#calculator">Tokenomics</a><a href="#workspace">My blueprint</a><a href="../">V1 ↗</a></nav></header>
-<main id="app">${["design", "library", "agents", "platform", "calculator", "workspace", "questions"].map((k) => `<div id="${k}" hidden></div>`).join("")}<noscript>Enable JavaScript to design a solution.</noscript></main><footer><a href="../#creator">Paul Chandru</a> · Operation AI Santa · Planning estimates · No instance connection</footer>
+<main id="app">${["design", "custom", "library", "agents", "platform", "calculator", "workspace", "questions"].map((k) => `<div id="${k}" hidden></div>`).join("")}<noscript>Enable JavaScript to design a solution.</noscript></main><footer><a href="../#creator">Paul Chandru</a> · Operation AI Santa · Planning estimates · No instance connection</footer>
 <script type="module">
 ${read("assets/js/architecture.mjs")}
 ${read("assets/js/sankey.mjs")}
@@ -75,6 +112,7 @@ const catalog=${JSON.stringify(data).replaceAll("<", "\\u003c")};
 ${read("assets/js/assists.mjs")}
 ${read("assets/js/impact.mjs")}
 ${read("assets/js/assist-ui.js")}
+${read("assets/js/custom-case.js")}
 ${read("assets/js/v2.js")}
 </script></body></html>`;
 }

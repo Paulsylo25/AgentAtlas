@@ -86,14 +86,29 @@ try {
     assert.match(fs.readFileSync(await file.path(), "utf8"), /25,000 Assists/);
     assert.match(
       fs.readFileSync(await file.path(), "utf8"),
-      /Workflow coordinator/,
+      /Ramp up plan generation AI agent/,
     );
     assert.match(
       fs.readFileSync(await file.path(), "utf8"),
       /1,800,000–5,400,000 estimated model tokens/,
     );
     await p.click("nav a[href='#library']");
-    await p.locator("#library input").fill("change risk");
+    assert.match(
+      fs.readFileSync(await file.path(), "utf8"),
+      /onboarding-ramp-up-plan/,
+    );
+    await p.locator("#library input[type=checkbox]").check();
+    assert.equal(await p.locator(".sourceCards button").count(), 25);
+    assert.equal(
+      await p.locator("#library a").first().getAttribute("href"),
+      "https://www.servicenow.com/ai/use-cases.html",
+    );
+    await p.locator("#library input[type=search]").fill("interview scheduling");
+    await check();
+    await click("HRSD · Schedule candidate interviews →");
+    await p.waitForSelector("#questions select");
+    await p.click("nav a[href='#library']");
+    await p.locator("#library input[type=search]").fill("change risk");
     await click("ITSM · Review change risk →");
     await p.waitForSelector("#questions select");
     assert.equal(await p.locator("[name=laptop]").count(), 0);
@@ -108,6 +123,35 @@ try {
     assert.match(await p.innerText("#workspace"), /callback with consent/);
     await click("FinOps");
     assert.match(await p.innerText("#workspace"), /\$100.00/);
+    await check();
+    await p.click("nav a[href='#design']");
+    await click("Create custom use case");
+    await p.selectOption("#custom [name=code]", "HRSD");
+    for (const [name, value] of Object.entries({
+      title: "Laptop readiness",
+      action: "Onboard employees",
+      input: "Start date",
+      test: "Confirm delivery",
+      gap: "Match delivery to hire date",
+      name: "Delivery coordinator",
+    }))
+      await p.fill("#custom [name=" + name + "]", value);
+    await p.getByLabel(/Ramp up plan generation AI agent/).check();
+    await check();
+    await click("Continue to planning →");
+    await click("Build my blueprint →");
+    await click("Agents");
+    await p.reload();
+    const agentText = await p.innerText("#workspace");
+    assert.match(
+      agentText,
+      /ServiceNow OOTB · Ramp up plan generation AI agent/,
+    );
+    assert.match(
+      agentText,
+      /Proposed custom specialist · Delivery coordinator/,
+    );
+    assert.match(agentText, /Match delivery to hire date/);
     await check();
     console.log(width, failures);
     assert.deepEqual(failures, []);

@@ -173,7 +173,7 @@ export function forecast(a) {
     agents.add(p.agent + " — " + p.task);
     if (p.low !== null)
       details.push(
-        p.agent +
+        row.id +
           " · " +
           fmt(executions) +
           " executions × " +
@@ -189,7 +189,7 @@ export function forecast(a) {
     saved = Math.max(saved, tickets * minutes);
     {
       details.push(
-        p.agent +
+        row.id +
           " · " +
           fmt(tickets) +
           " eligible tickets × " +
